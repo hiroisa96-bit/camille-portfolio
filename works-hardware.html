@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Компьютерное оборудование и периферийные устройства — CAMILLE</title>
+    <meta name="description" content="Комплектующие ПК, диагностика, обслуживание, ремонт периферии и сборка компьютеров.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-works-hardware hall-hero-compact hall-hero-framed">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <a href="works.html">Works</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">III</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Учебные работы · III</p>
+                    <h1>Компьютерное оборудование и периферийные устройства</h1>
+                    <p class="hall-hero-lead">
+                        Комплектующие ПК, диагностика, обслуживание, ремонт периферии и
+                        сборка компьютеров.
+                    </p>
+                    <div class="theme-switcher">
+                        <button class="button button-small" id="toggle-all" type="button" data-state="closed">Развернуть все</button>
+                        <a class="button button-outline button-small" href="works.html">Все работы</a>
+                    </div>
+                </div>
+
+                <figure class="plate hall-hero-frame">
+                    <picture>
+                    <source srcset="assets/images/design/arch-obidos.webp" type="image/webp">
+                    <img src="assets/images/design/arch-obidos.jpg" alt="Арка, облицованная синей плиткой, с балконом" width="351" height="351">
+                    </picture>
+                    <span class="plate-caption">Tav. III · Óbidos</span>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <article>
+                    <details class="work" id="work-06">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Инструкция по безопасной замене картриджа принтера</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Обслуживание и ремонт</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм и список</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Общие меры безопасности (для всех принтеров):</strong></p>
+                            <ul class="list">
+                                <li>Перед работой прочитать руководство к конкретной модели: порядок замены у разных моделей отличается.</li>
+                                <li>Не разбирать принтер дальше, чем предусмотрено для замены картриджа.</li>
+                                <li>Подготовить подходящую модель картриджа. Использовать только совместимые и исправные картриджи.</li>
+                            </ul>
+                            <p><strong>Струйный принтер:</strong></p>
+                            <ol class="steps">
+                                <li>Убедиться, что принтер включён и не печатает.</li>
+                                <li>Открыть крышку. Каретка обычно сама перемещается в положение замены (так задумано производителем; питание не отключать, пока каретка не остановится).</li>
+                                <li>Нажать фиксатор и аккуратно вынуть использованный картридж. Не трогать контакты и сопла.</li>
+                                <li>Достать новый картридж из упаковки и снять защитную плёнку или заглушку, как указано на упаковке.</li>
+                                <li>Установить картридж в своё гнездо (цвет и обозначение должны совпасть), нажать до щелчка.</li>
+                                <li>Закрыть крышку, дождаться окончания инициализации принтера.</li>
+                                <li>При необходимости выполнить юстировку или напечатать тестовую страницу.</li>
+                                <li>Использованный картридж положить в пакет и сдать на утилизацию.</li>
+                            </ol>
+                            <p><strong>Лазерный принтер:</strong></p>
+                            <ol class="steps">
+                                <li>Завершить печать, выключить принтер и отсоединить шнур питания от розетки.</li>
+                                <li>Подождать 15–30 минут: узел закрепления («печка») сильно нагревается.</li>
+                                <li>Открыть крышку, аккуратно извлечь старый картридж. Не касаться барабана (светочувствительного вала), не оставлять картридж на свету.</li>
+                                <li>Достать новый картридж, осторожно покачать для равномерного распределения тонера, удалить защитные ленты и упаковку.</li>
+                                <li>Вставить картридж по направляющим до фиксации.</li>
+                                <li>Закрыть крышку, подключить шнур, включить принтер, напечатать тестовую страницу.</li>
+                            </ol>
+                            <p><strong>Меры предосторожности:</strong></p>
+                            <ul class="list">
+                                <li>Тонер нельзя вдыхать. Если он рассыпался, собрать влажной салфеткой (не пылесосом без специального фильтра). Руки мыть холодной водой.</li>
+                                <li>Не вскрывать картридж, не нагревать, держать подальше от огня.</li>
+                                <li>Остатки тонера и чернил на одежде удалять по рекомендации производителя.</li>
+                            </ul>
+                            <p><strong>Вывод.</strong> Безопасная замена зависит от типа принтера, остывания узлов и аккуратности с тонером и чернилами.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-14">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Таблица внутренних и внешних устройств персонального компьютера с указанием их назначения</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Оборудование</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>№</th>
+                                            <th>Устройство</th>
+                                            <th>Тип</th>
+                                            <th>Назначение</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Системная (материнская) плата</td>
+                                            <td>Внутреннее</td>
+                                            <td>Объединяет все компоненты ПК</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Центральный процессор</td>
+                                            <td>Внутреннее</td>
+                                            <td>Выполняет вычисления и команды</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Система охлаждения (кулер, радиатор)</td>
+                                            <td>Внутреннее</td>
+                                            <td>Отводит тепло от процессора</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Оперативная память (ОЗУ)</td>
+                                            <td>Внутреннее</td>
+                                            <td>Временное хранение данных во время работы</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Накопитель (HDD, SSD)</td>
+                                            <td>Внутреннее</td>
+                                            <td>Долговременное хранение данных и ОС</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Видеокарта (дискретная или встроенная)</td>
+                                            <td>Внутреннее</td>
+                                            <td>Формирует изображение для монитора</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Блок питания</td>
+                                            <td>Внутреннее</td>
+                                            <td>Преобразует сетевое напряжение для компонентов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Сетевая карта</td>
+                                            <td>Внутреннее</td>
+                                            <td>Подключение к сети</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Звуковая карта</td>
+                                            <td>Внутреннее</td>
+                                            <td>Обработка звука</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>Оптический привод (если есть)</td>
+                                            <td>Внутреннее</td>
+                                            <td>Чтение и запись дисков</td>
+                                        </tr>
+                                        <tr>
+                                            <td>11</td>
+                                            <td>Монитор</td>
+                                            <td>Внешнее</td>
+                                            <td>Вывод изображения</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12</td>
+                                            <td>Клавиатура</td>
+                                            <td>Внешнее</td>
+                                            <td>Ввод текста и команд</td>
+                                        </tr>
+                                        <tr>
+                                            <td>13</td>
+                                            <td>Мышь</td>
+                                            <td>Внешнее</td>
+                                            <td>Управление указателем</td>
+                                        </tr>
+                                        <tr>
+                                            <td>14</td>
+                                            <td>Принтер</td>
+                                            <td>Внешнее</td>
+                                            <td>Печать документов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>15</td>
+                                            <td>Сканер</td>
+                                            <td>Внешнее</td>
+                                            <td>Оцифровка документов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>16</td>
+                                            <td>МФУ</td>
+                                            <td>Внешнее</td>
+                                            <td>Печать, сканирование, копирование</td>
+                                        </tr>
+                                        <tr>
+                                            <td>17</td>
+                                            <td>Колонки / наушники</td>
+                                            <td>Внешнее</td>
+                                            <td>Вывод звука</td>
+                                        </tr>
+                                        <tr>
+                                            <td>18</td>
+                                            <td>Микрофон / гарнитура</td>
+                                            <td>Внешнее</td>
+                                            <td>Ввод звука</td>
+                                        </tr>
+                                        <tr>
+                                            <td>19</td>
+                                            <td>Веб-камера</td>
+                                            <td>Внешнее</td>
+                                            <td>Видеосвязь, запись видео</td>
+                                        </tr>
+                                        <tr>
+                                            <td>20</td>
+                                            <td>Внешний накопитель (флешка, внешний диск)</td>
+                                            <td>Внешнее</td>
+                                            <td>Хранение и перенос данных</td>
+                                        </tr>
+                                        <tr>
+                                            <td>21</td>
+                                            <td>Источник бесперебойного питания (ИБП)</td>
+                                            <td>Внешнее</td>
+                                            <td>Кратковременное питание при отключении сети</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-15">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Схема системной платы с обозначением основных компонентов и интерфейсов</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Оборудование</span>
+                        </div>
+                        <div class="work-body">
+                            <p>Схема обобщённая: на реальных платах расположение элементов отличается.</p>
+                            <div class="schema">
+                                <div class="schema-title">Системная плата (обобщённая схема)</div>
+                                <div class="schema-grid cols-3">
+                                    <div class="schema-cell">Задняя панель (I/O): USB, HDMI/DisplayPort, Ethernet, аудиоразъёмы</div>
+                                    <div class="schema-cell">Радиаторы VRM (питание процессора)</div>
+                                    <div class="schema-cell">Сокет процессора</div>
+                                    <div class="schema-cell">Слоты ОЗУ (DIMM)</div>
+                                    <div class="schema-cell">Разъём питания процессора 4/8 pin</div>
+                                    <div class="schema-cell">Чипсет</div>
+                                    <div class="schema-cell">Разъём питания 24 pin ATX</div>
+                                    <div class="schema-cell">Слот PCIe x16 (видеокарта)</div>
+                                    <div class="schema-cell">Слот M.2 (быстрый SSD)</div>
+                                    <div class="schema-cell">Порты SATA</div>
+                                    <div class="schema-cell">Слот PCIe x1</div>
+                                    <div class="schema-cell">Микросхема BIOS/UEFI</div>
+                                    <div class="schema-cell">Разъёмы вентиляторов (FAN)</div>
+                                    <div class="schema-cell">Батарейка CMOS (CR2032)</div>
+                                    <div class="schema-cell">Разъёмы USB и аудио для передних портов</div>
+                                    <div class="schema-cell">Фронтальная панель (Front Panel)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-16">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Сравнительная характеристика основных параметров современных центральных процессоров</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Оборудование</span>
+                        </div>
+                        <div class="work-body">
+                            <p>Конкретные числа зависят от модели. Для итоговой работы нужно выбрать две-три модели с сайтов производителей (intel.com, amd.com) и внести данные во вторую таблицу.</p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Параметр</th>
+                                            <th>Что означает</th>
+                                            <th>Влияние на работу</th>
+                                            <th>Intel Core</th>
+                                            <th>AMD Ryzen</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Ядра и потоки</td>
+                                            <td>Число независимых вычислительных блоков</td>
+                                            <td>Больше ядер: быстрее многопоточные задачи</td>
+                                            <td>Гибридная архитектура: производительные (P) и энергоэффективные (E) ядра</td>
+                                            <td>Равноценные ядра, многопоточность SMT</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Тактовая частота (базовая и Boost)</td>
+                                            <td>Скорость работы ядер, ГГц</td>
+                                            <td>Влияет на скорость в однопоточных задачах</td>
+                                            <td>Высокие частоты в Boost</td>
+                                            <td>Высокие частоты в Boost</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Кэш-память (L1, L2, L3)</td>
+                                            <td>Быстрая память внутри процессора</td>
+                                            <td>Ускоряет доступ к данным</td>
+                                            <td>Зависит от модели</td>
+                                            <td>У моделей серии X3D значительно увеличен L3-кэш</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Тепловыделение (TDP)</td>
+                                            <td>Мощность, которую нужно отводить</td>
+                                            <td>Определяет требования к охлаждению</td>
+                                            <td>Зависит от модели</td>
+                                            <td>Зависит от модели</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Сокет</td>
+                                            <td>Тип разъёма на плате</td>
+                                            <td>Определяет совместимость</td>
+                                            <td>LGA (например, LGA1700, LGA1851)</td>
+                                            <td>AM4 (DDR4), AM5 (DDR5)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Поддержка памяти</td>
+                                            <td>Тип ОЗУ (DDR4/DDR5) и максимальный объём</td>
+                                            <td>Определяет скорость и совместимость</td>
+                                            <td>Зависит от поколения</td>
+                                            <td>AM4: DDR4; AM5: DDR5</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Встроенная графика</td>
+                                            <td>Видео без отдельной карты</td>
+                                            <td>Позволяет работать без видеокарты</td>
+                                            <td>Есть у большинства моделей (кроме индекса F)</td>
+                                            <td>Есть у части моделей</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Техпроцесс (нм)</td>
+                                            <td>Размер элементов</td>
+                                            <td>Влияет на энергоэффективность</td>
+                                            <td>Зависит от поколения</td>
+                                            <td>Зависит от поколения</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Разгон</td>
+                                            <td>Возможность повысить частоту</td>
+                                            <td>Рост скорости, но и нагрева</td>
+                                            <td>Модели с индексом K</td>
+                                            <td>Большинство моделей Ryzen поддерживает</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Таблица для данных конкретных моделей (заполнить по сайтам производителей):</strong></p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Модель</th>
+                                            <th>Ядра/потоки</th>
+                                            <th>Частота</th>
+                                            <th>Кэш</th>
+                                            <th>TDP</th>
+                                            <th>Сокет</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>(например, Intel Core i5)</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>(например, AMD Ryzen 5)</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод.</strong> При выборе процессора учитывают задачи, совместимость с платой и памятью, тепловыделение и цену.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-17">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Таблица основных характеристик модулей оперативной памяти</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Оборудование</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>№</th>
+                                            <th>Характеристика</th>
+                                            <th>Что означает</th>
+                                            <th>Примеры значений</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Тип памяти</td>
+                                            <td>Поколение стандарта</td>
+                                            <td>DDR4, DDR5 (между собой несовместимы)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Объём модуля</td>
+                                            <td>Сколько данных помещается</td>
+                                            <td>4, 8, 16, 32 ГБ и более</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Частота (скорость передачи)</td>
+                                            <td>Скорость обмена данными</td>
+                                            <td>DDR4: от 2133 до 3600 МТ/с и выше; DDR5: от 4800 МТ/с и выше</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Пропускная способность</td>
+                                            <td>Объём данных в секунду</td>
+                                            <td>Маркировка вида PC4-25600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Тайминги (CL и др.)</td>
+                                            <td>Задержки при доступе</td>
+                                            <td>Например, CL16, CL36; чем ниже, тем быстрее при равной частоте</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Напряжение питания</td>
+                                            <td>Рабочее напряжение</td>
+                                            <td>DDR4 около 1,2 В; DDR5 около 1,1 В</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Форм-фактор</td>
+                                            <td>Размер и вид модуля</td>
+                                            <td>DIMM для ПК, SO-DIMM для ноутбуков</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Количество контактов</td>
+                                            <td>Число контактов модуля</td>
+                                            <td>DDR4 DIMM: 288; DDR4 SO-DIMM: 260</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Многоканальность</td>
+                                            <td>Работа нескольких модулей одновременно</td>
+                                            <td>Двухканальный режим: пары модулей</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>ECC</td>
+                                            <td>Коррекция ошибок</td>
+                                            <td>Используется в серверах и рабочих станциях</td>
+                                        </tr>
+                                        <tr>
+                                            <td>11</td>
+                                            <td>Радиатор и подсветка</td>
+                                            <td>Охлаждение и дизайн</td>
+                                            <td>Есть или нет</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод.</strong> При подборе ОЗУ важно совпадение типа памяти с материнской платой и процессором.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-18">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Последовательность действий по диагностике состояния накопителя информации</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Диагностика</span>
+                        </div>
+                        <div class="work-body">
+                            <p>Результат проверки зависит от конкретного диска, поэтому здесь описана только методика.</p>
+                            <ol class="steps">
+                                <li>Скопировать важные данные на другой носитель (при подозрении на неисправность это делается в первую очередь).</li>
+                                <li>Осмотреть накопитель и подключение. Для HDD прислушаться, нет ли стуков, скрежета и щелчков. Проверить, плотно ли подключены разъёмы SATA и питания (только при выключенном ПК и с разрешения).</li>
+                                <li>Проверить, определяется ли накопитель в BIOS/UEFI.</li>
+                                <li>Открыть «Управление дисками» (Win+X): виден ли диск, нет ли пометок «Не инициализирован» и «Не распределён».</li>
+                                <li>Проверить состояние по данным S.M.A.R.T. утилитой (например, CrystalDiskInfo, с разрешения на запуск). Обратить внимание на статус (Хорошо, Тревога, Плохо), переназначенные и нестабильные секторы, температуру.</li>
+                                <li>Проверить файловую систему, например в командной строке от администратора: «chkdsk C: /scan» (проверка без исправления). Исправление (ключ /f) запускать только с разрешения и после резервной копии.</li>
+                                <li>Проверить скорость чтения и записи специальной утилитой. Резкое падение скорости может говорить о проблемах.</li>
+                                <li>Проверить температуру и нагрев накопителя.</li>
+                                <li>Сделать вывод: всё в норме, продолжать работу; есть предупреждения, сделать копию данных и вызвать специалиста; статус «Плохо» или посторонние звуки, прекратить использование и заменить накопитель.</li>
+                                <li>Записать результаты в журнал.</li>
+                            </ol>
+                            <!-- МЕСТО ПОД ФОТО: slot-03. Файл: assets/images/works/slot-03-drive-diagnostics.png (или .jpg / .jpeg). Расширение укажите в js/photo-slots.js -->
+                            <figure class="shot-slot" data-photo-slot="slot-03">
+                                <div class="shot-slot-placeholder">
+                                    <span class="shot-slot-plus">+</span>
+                                    <span class="shot-slot-title">Добавить скриншот</span>
+                                    <span class="shot-slot-file">slot-03-drive-diagnostics</span>
+                                </div>
+                                <figcaption>Скриншот диагностики накопителя. Относится к работе «Последовательность действий по диагностике состояния накопителя информации».</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-19">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Алгоритм диагностики неисправности клавиатуры или компьютерной мыши</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Диагностика</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Клавиатура:</strong></p>
+                            <ol class="steps">
+                                <li>Проверить подключение кабеля или USB-приёмника. Для беспроводной клавиатуры проверить батарейки и включение.</li>
+                                <li>Переподключить в другой USB-порт.</li>
+                                <li>Осмотреть клавиатуру: загрязнение, следы жидкости, повреждение кабеля.</li>
+                                <li>Проверить в «Блокноте», работает ли ввод.</li>
+                                <li>Определить характер неисправности: не работает вся клавиатура, отдельные клавиши или вводятся неверные символы.</li>
+                                <li>При неверных символах проверить раскладку, Num Lock, Caps Lock и функцию залипания клавиш.</li>
+                                <li>Проверить «Диспетчер устройств»: нет ли предупреждающих значков; при необходимости переустановить драйвер.</li>
+                                <li>Подключить другую клавиатуру. Если она работает, неисправна первая.</li>
+                                <li>Если клавиатура работает в BIOS, но не в Windows, причина программная.</li>
+                                <li>Результат: очистка, замена или передача специалисту.</li>
+                            </ol>
+                            <p><strong>Мышь:</strong></p>
+                            <ol class="steps">
+                                <li>Проверить подключение, батарейки, переключатель питания.</li>
+                                <li>Проверить другой порт.</li>
+                                <li>Осмотреть сенсор на загрязнение, кабель на перегибы.</li>
+                                <li>Проверить поверхность: мышь может не работать на стекле и глянце, использовать коврик.</li>
+                                <li>Проверить настройки указателя в параметрах мыши (скорость, кнопки).</li>
+                                <li>Проверить «Диспетчер устройств» и драйвер.</li>
+                                <li>Подключить другую мышь для сравнения.</li>
+                                <li>Результат: очистка, замена батареек или замена мыши.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-20">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Алгоритм настройки подключённого принтера или монитора</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Обслуживание и ремонт</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Принтер:</strong></p>
+                            <ol class="steps">
+                                <li>Убедиться, что принтер включён, в нём есть бумага и расходные материалы.</li>
+                                <li>Подключить принтер по USB или сети.</li>
+                                <li>Установить драйвер (при необходимости с официального сайта производителя или штатными средствами Windows) с разрешения администратора.</li>
+                                <li>Открыть «Параметры → Bluetooth и устройства → Принтеры и сканеры» и убедиться, что принтер виден.</li>
+                                <li>Выбрать принтер «по умолчанию».</li>
+                                <li>Задать параметры печати: формат бумаги, ориентация, качество, цветной или чёрно-белый режим.</li>
+                                <li>Напечатать тестовую страницу.</li>
+                                <li>Оценить результат: нет полос, пятен, обрезки.</li>
+                                <li>При необходимости выполнить юстировку или прочистку печатающей головки штатной функцией.</li>
+                            </ol>
+                            <p><strong>Монитор:</strong></p>
+                            <ol class="steps">
+                                <li>Подключить монитор кабелем (HDMI, DisplayPort, VGA) и питание, включить его.</li>
+                                <li>Выбрать нужный источник сигнала в меню монитора.</li>
+                                <li>В «Параметрах экрана» задать рекомендуемое разрешение и частоту обновления.</li>
+                                <li>Настроить масштаб и ориентацию.</li>
+                                <li>Настроить яркость и контрастность по освещению.</li>
+                                <li>При использовании нескольких мониторов выбрать режим (дублирование или расширение).</li>
+                                <li>Проверить цветопередачу и отсутствие искажений.</li>
+                                <li>Сохранить настройки.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-21">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Перечень основных операций профилактического обслуживания персонального компьютера</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Обслуживание и ремонт</span>
+                            <span class="work-tag">Формат: список</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Перед любой работой внутри корпуса:</strong> разрешение преподавателя или администратора, выключение ПК и отсоединение сетевого шнура.</p>
+                            <p><strong>Ежедневно / перед работой:</strong></p>
+                            <ul class="list">
+                                <li>Осмотр техники, проводов и разъёмов.</li>
+                                <li>Проверка исправности работы, отсутствия посторонних шумов.</li>
+                                <li>Правильное выключение компьютера.</li>
+                            </ul>
+                            <p><strong>Еженедельно:</strong></p>
+                            <ul class="list">
+                                <li>Протирание корпуса, монитора (специальной салфеткой), клавиатуры и мыши.</li>
+                                <li>Проверка антивирусом, очистка временных файлов.</li>
+                                <li>Проверка свободного места на диске.</li>
+                            </ul>
+                            <p><strong>Ежемесячно:</strong></p>
+                            <ul class="list">
+                                <li>Установка обновлений Windows и антивирусных баз.</li>
+                                <li>Проверка резервных копий.</li>
+                                <li>Проверка состояния накопителя (S.M.A.R.T.).</li>
+                                <li>Проверка кабелей и разъёмов.</li>
+                            </ul>
+                            <p><strong>Раз в 6–12 месяцев (по регламенту):</strong></p>
+                            <ul class="list">
+                                <li>Чистка системного блока от пыли (ПК выключен и отключён от сети, сжатый воздух, вентиляторы фиксировать от раскручивания, антистатические меры).</li>
+                                <li>Проверка работы вентиляторов и температуры.</li>
+                                <li>Проверка контактов оперативной памяти и плат расширения.</li>
+                            </ul>
+                            <p><strong>Только специалист:</strong></p>
+                            <ul class="list">
+                                <li>Замена термопасты, ремонт и чистка блока питания.</li>
+                                <li>Ремонт плат, замена компонентов.</li>
+                                <li>Дефрагментация выполняется только для HDD; SSD дефрагментировать не нужно.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-22">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Алгоритм первичной диагностики неисправного периферийного устройства</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Диагностика</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <ol class="steps">
+                                <li>Зафиксировать симптом: что не работает и когда началось.</li>
+                                <li>Проверить безопасность: нет ли дыма, запаха, нагрева, повреждений. При опасности обесточить и вызвать специалиста.</li>
+                                <li>Проверить питание: включено ли устройство, горят ли индикаторы, исправна ли розетка.</li>
+                                <li>Проверить кабель и разъёмы: плотность подключения, повреждения.</li>
+                                <li>Переподключить в другой порт или другим кабелем.</li>
+                                <li>Проверить на другом компьютере. Если там работает, проблема в ПК или настройках.</li>
+                                <li>Проверить, видит ли система устройство («Диспетчер устройств», «Параметры»).</li>
+                                <li>Проверить драйвер и настройки, при необходимости переустановить драйвер.</li>
+                                <li>Перезагрузить компьютер и устройство.</li>
+                                <li>Проверить расходные материалы (для принтера: бумага, тонер) и батарейки.</li>
+                                <li>Если не помогло, записать результаты и передать устройство специалисту.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-23">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Таблица неисправностей монитора, их признаков и возможных причин возникновения</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Обслуживание и ремонт</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>№</th>
+                                            <th>Неисправность</th>
+                                            <th>Признаки</th>
+                                            <th>Возможные причины</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Нет изображения, индикатор не горит</td>
+                                            <td>Монитор не включается</td>
+                                            <td>Нет питания, неисправный шнур или блок питания, кнопка</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Нет изображения, индикатор горит</td>
+                                            <td>Чёрный экран</td>
+                                            <td>Неисправный кабель, не тот источник сигнала, сбой видеокарты, неисправная подсветка</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Сообщение «Нет сигнала»</td>
+                                            <td>Монитор включён, сигнала нет</td>
+                                            <td>Кабель не подключён, неверный источник, не работает видеокарта</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Мерцание</td>
+                                            <td>Экран дрожит</td>
+                                            <td>Неправильная частота обновления, плохой кабель, помехи, неисправность подсветки</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Полосы на экране</td>
+                                            <td>Вертикальные или горизонтальные линии</td>
+                                            <td>Повреждение матрицы или шлейфа, неисправная видеокарта, кабель</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Битые пиксели</td>
+                                            <td>Точки, не меняющие цвет</td>
+                                            <td>Дефект матрицы</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Искажение цвета</td>
+                                            <td>Неверный оттенок, пятна</td>
+                                            <td>Настройки, кабель, износ матрицы</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Очень тёмное изображение при включённом мониторе</td>
+                                            <td>Картинка едва видна</td>
+                                            <td>Неисправна подсветка или инвертор</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Самопроизвольное отключение</td>
+                                            <td>Монитор гаснет</td>
+                                            <td>Перегрев, неисправный блок питания, плохой контакт</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>Нечёткое изображение</td>
+                                            <td>Размытие</td>
+                                            <td>Неверное разрешение, повреждённый или некачественный кабель</td>
+                                        </tr>
+                                        <tr>
+                                            <td>11</td>
+                                            <td>Пятна, трещины</td>
+                                            <td>Видимые повреждения экрана</td>
+                                            <td>Механическое воздействие, давление на экран</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12</td>
+                                            <td>Свист, треск</td>
+                                            <td>Посторонние звуки</td>
+                                            <td>Неисправность блока питания, конденсаторов</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Важно:</strong> вскрытие монитора и блока питания выполняет только специалист.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-24">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Перечень типовых неисправностей микрофона, колонок и гарнитуры</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Обслуживание и ремонт</span>
+                            <span class="work-tag">Формат: список</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Микрофон:</strong></p>
+                            <ul class="list">
+                                <li><strong>Нет звука:</strong> микрофон отключён кнопкой или в системе, выбрано неверное устройство ввода, обрыв кабеля, разъём не вставлен.</li>
+                                <li><strong>Тихий звук:</strong> низкий уровень записи, микрофон слишком далеко от рта.</li>
+                                <li><strong>Шум, фон:</strong> помехи, плохой кабель, слишком высокий уровень усиления.</li>
+                                <li><strong>Хрипы и обрывы:</strong> повреждение провода или разъёма.</li>
+                                <li><strong>Не определяется системой:</strong> проблема драйвера, порта, разрешений приложения.</li>
+                            </ul>
+                            <p><strong>Колонки:</strong></p>
+                            <ul class="list">
+                                <li><strong>Нет звука:</strong> выключены, не подключено питание или аудиокабель, регулятор на минимуме, не выбрано устройство вывода.</li>
+                                <li><strong>Искажённый звук, хрипы:</strong> слишком высокая громкость, повреждение динамика, плохой контакт.</li>
+                                <li><strong>Фон и гул:</strong> плохое заземление, помехи, неисправность усилителя.</li>
+                                <li><strong>Работает только одна колонка:</strong> плохой контакт, обрыв провода, неверный баланс.</li>
+                                <li><strong>Не включаются:</strong> повреждение блока питания.</li>
+                            </ul>
+                            <p><strong>Гарнитура:</strong></p>
+                            <ul class="list">
+                                <li><strong>Нет звука или работает один наушник:</strong> плохой разъём, обрыв, неверное устройство вывода.</li>
+                                <li><strong>Микрофон не работает:</strong> раздельные разъёмы, отключён микрофон в системе.</li>
+                                <li><strong>Беспроводная не подключается:</strong> разряжена или не в режиме сопряжения; <strong>связь прерывается:</strong> расстояние, помехи.</li>
+                                <li><strong>Быстро разряжается:</strong> износ аккумулятора.</li>
+                                <li><strong>Не определяется системой:</strong> драйвер или порт.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-25">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Перечень типовых неисправностей веб-камер и способов их устранения</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Обслуживание и ремонт</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>№</th>
+                                            <th>Неисправность</th>
+                                            <th>Способ устранения</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Камера не определяется</td>
+                                            <td>Проверить подключение и USB-порт, перезагрузить, проверить «Диспетчер устройств», обновить драйвер</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Нет изображения (чёрный экран)</td>
+                                            <td>Проверить, не закрыта ли шторка, включена ли камера в параметрах конфиденциальности, не занята ли другим приложением</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Размытое изображение</td>
+                                            <td>Протереть объектив мягкой тканью, настроить фокус (если есть)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Тёмное изображение</td>
+                                            <td>Улучшить освещение, настроить яркость и экспозицию</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Изображение мерцает или имеет рябь</td>
+                                            <td>Изменить частоту (50/60 Гц) в настройках, проверить кабель и порт</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Зависает, пропадает</td>
+                                            <td>Подключить в другой порт, избегать USB-хабов, обновить драйвер</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Не работает микрофон камеры</td>
+                                            <td>Выбрать устройство ввода, проверить разрешения приложения</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Камера не работает в программе</td>
+                                            <td>Выбрать нужную камеру в настройках программы, закрыть другие программы, использующие камеру</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Перевёрнутое или зеркальное изображение</td>
+                                            <td>Изменить настройки в приложении</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>Физическое повреждение (кабель, корпус)</td>
+                                            <td>Замена камеры или ремонт специалистом</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-26">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Комплексный алгоритм выявления неисправности, проведения ремонта и проверки работоспособности периферийного устройства</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Обслуживание и ремонт</span>
+                            <span class="work-tag">Формат: таблица, пошаговый алгоритм и список</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Этап 1. Выявление неисправности (пользователь)</strong></p>
+                            <ol class="steps">
+                                <li>Зафиксировать симптомы и условия.</li>
+                                <li>Проверить безопасность (дым, запах, нагрев). При опасности обесточить и вызвать специалиста.</li>
+                                <li>Проверить питание, кабели, разъёмы.</li>
+                                <li>Проверить на другом порту или ПК.</li>
+                                <li>Проверить драйверы и настройки, перезагрузить.</li>
+                                <li>Сделать вывод: простая причина (устраняется пользователем) или аппаратная (нужен специалист).</li>
+                            </ol>
+                            <p><strong>Этап 2. Устранение</strong></p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Действия пользователя</th>
+                                            <th>Действия специалиста</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Переподключение, замена кабеля или батареек</td>
+                                            <td>Ремонт или замена внутренних узлов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Чистка внешних частей</td>
+                                            <td>Замена блока питания, шлейфов, плат</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Переустановка драйвера</td>
+                                            <td>Диагностика прибором (тестером)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Настройка параметров</td>
+                                            <td>Обжим разъёмов, пайка</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p>Вскрытие корпуса и ремонт под напряжением самостоятельно не выполняются. Все работы по ремонту проводятся при отключённом питании.</p>
+                            <p><strong>Этап 3. Проверка работоспособности</strong></p>
+                            <ol class="steps">
+                                <li>Подключить устройство, включить.</li>
+                                <li>Проверить основные функции (печать, звук, изображение и др.).</li>
+                                <li>Выполнить тест (тестовая страница, тест звука, проверка камеры).</li>
+                                <li>Понаблюдать за устройством некоторое время: нет ли нагрева, шума, сбоев.</li>
+                                <li>Если проблема осталась, вернуться к этапу 1 или передать устройство на дальнейший ремонт.</li>
+                            </ol>
+                            <p><strong>Этап 4. Документирование</strong></p>
+                            <ul class="list">
+                                <li>Записать неисправность, причину, выполненные действия и результат в журнал.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-70">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Сборка комплекта ПК для трёх пользователей: студент, бухгалтер, веб-разработчик</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Сборка ПК</span>
+                            <span class="work-tag">Формат: таблица, пошаговый алгоритм и список</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="notice">
+                                Как читать цены. Строки с пометкой «e-katalog.kz (цена «от»)» взяты с каталога e-katalog.kz по Казахстану на 11.11.2026 (минимальные предложения магазинов; для нескольких модулей цена умножена). Строки с пометкой «ориентир» оценены приблизительно, их нужно сверить с интернет-магазином (например, Shop.kz, Sulpak, Technodom, Alfa.kz) в день покупки. Операционная система и платные программы в сумму не входят.
+                            </div>
+                            <p><strong>Выбор платформы.</strong> Для всех трёх ПК выбран сокет AM5 (современная платформа AMD с памятью DDR5). Процессоры серии G имеют встроенную графику, поэтому отдельная видеокарта не нужна: это снижает цену и количество проблем при сборке. Память DDR5 сейчас дорогая, поэтому объём подобран по задачам.</p>
+                            <p><strong>1. ПК студента (учёба, офисные программы, интернет, видеосвязь, базовое программирование)</strong></p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>№</th>
+                                            <th>Компонент</th>
+                                            <th>Модель / описание</th>
+                                            <th>Цена</th>
+                                            <th>Источник цены</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Процессор</td>
+                                            <td>AMD Ryzen 5 8500G OEM (сокет AM5, 6 ядер / 12 потоков, графика Radeon 740M)</td>
+                                            <td>66 945 тг</td>
+                                            <td>e-katalog.kz (цена «от»)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Кулер</td>
+                                            <td>Недорогой башенный кулер для AM5 (у OEM-процессора кулера в комплекте нет)</td>
+                                            <td>12 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Материнская плата</td>
+                                            <td>mATX на чипсете A620, сокет AM5, HDMI, слот M.2</td>
+                                            <td>50 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Оперативная память</td>
+                                            <td>Patriot Signature PSD516G560081, DDR5-5600, 16 ГБ (1 модуль)</td>
+                                            <td>114 728 тг</td>
+                                            <td>e-katalog.kz (цена «от»)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>SSD</td>
+                                            <td>Kingston NV3 SNV3S/1000G, 1 ТБ, M.2 2280 NVMe PCIe 4.0</td>
+                                            <td>70 931 тг</td>
+                                            <td>e-katalog.kz (цена «от»)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Блок питания</td>
+                                            <td>ATX 450–500 Вт, сертификат 80 Plus</td>
+                                            <td>22 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Корпус</td>
+                                            <td>mATX с вентилятором</td>
+                                            <td>20 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Монитор</td>
+                                            <td>24″ IPS, Full HD, вход HDMI</td>
+                                            <td>55 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Клавиатура и мышь</td>
+                                            <td>Проводной комплект</td>
+                                            <td>8 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>Наушники с микрофоном</td>
+                                            <td>Для онлайн-занятий</td>
+                                            <td>10 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>11</td>
+                                            <td>Кабели и фильтр</td>
+                                            <td>HDMI-кабель, сетевой фильтр, сетевой кабель</td>
+                                            <td>10 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td></td>
+                                            <td><strong>ИТОГО</strong></td>
+                                            <td></td>
+                                            <td><strong>439 604 тг</strong></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Почему так.</strong> Ryzen 5 8500G с встроенной графикой достаточно для документов, браузера и конференций. 16 ГБ памяти хватает для учёбы. SSD на 1 ТБ даёт быструю загрузку и запас места.</p>
+                            <p><strong>2. ПК бухгалтера (офисный пакет, 1С, документы, электронная подпись, печать)</strong></p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>№</th>
+                                            <th>Компонент</th>
+                                            <th>Модель / описание</th>
+                                            <th>Цена</th>
+                                            <th>Источник цены</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Процессор</td>
+                                            <td>AMD Ryzen 5 8600G OEM (AM5, 6 ядер / 12 потоков, графика Radeon 760M)</td>
+                                            <td>85 950 тг</td>
+                                            <td>e-katalog.kz (цена «от»)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Кулер</td>
+                                            <td>Недорогой башенный кулер для AM5</td>
+                                            <td>12 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Материнская плата</td>
+                                            <td>mATX на чипсете A620, сокет AM5, два видеовыхода, слот M.2</td>
+                                            <td>50 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Оперативная память</td>
+                                            <td>Patriot Signature PSD516G560081, DDR5-5600, 16 ГБ</td>
+                                            <td>114 728 тг</td>
+                                            <td>e-katalog.kz (цена «от»)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>SSD</td>
+                                            <td>Kingston NV3 SNV3S/1000G, 1 ТБ, M.2 2280</td>
+                                            <td>70 931 тг</td>
+                                            <td>e-katalog.kz (цена «от»)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Блок питания</td>
+                                            <td>ATX 450–500 Вт, 80 Plus</td>
+                                            <td>22 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Корпус</td>
+                                            <td>mATX</td>
+                                            <td>20 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Мониторы (2 шт.)</td>
+                                            <td>Два монитора 24″ IPS Full HD (по 55 000 тг)</td>
+                                            <td>110 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Клавиатура и мышь</td>
+                                            <td>Проводные, клавиатура с цифровым блоком</td>
+                                            <td>8 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>ИБП</td>
+                                            <td>Источник бесперебойного питания 600–800 ВА</td>
+                                            <td>25 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>11</td>
+                                            <td>МФУ</td>
+                                            <td>Лазерное монохромное МФУ (печать, копия, скан), USB и сеть</td>
+                                            <td>95 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12</td>
+                                            <td>Кабели и фильтр</td>
+                                            <td>Два видеокабеля, кабель USB для МФУ, сетевой кабель, фильтр</td>
+                                            <td>12 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td></td>
+                                            <td><strong>ИТОГО</strong></td>
+                                            <td></td>
+                                            <td><strong>625 609 тг</strong></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Почему так.</strong> Нагрузка небольшая, но важны стабильность и надёжность. Два монитора ускоряют работу с таблицами и документами. ИБП сохраняет данные при отключении электричества (важно для баз 1С). МФУ нужно для печати и сканирования документов.</p>
+                            <p><strong>3. ПК веб-разработчика (редакторы кода, браузеры, виртуальные машины и контейнеры, графика)</strong></p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>№</th>
+                                            <th>Компонент</th>
+                                            <th>Модель / описание</th>
+                                            <th>Цена</th>
+                                            <th>Источник цены</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Процессор</td>
+                                            <td>AMD Ryzen 5 8600G OEM (AM5, 6 ядер / 12 потоков, графика Radeon 760M)</td>
+                                            <td>85 950 тг</td>
+                                            <td>e-katalog.kz (цена «от»)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Кулер</td>
+                                            <td>Башенный кулер для AM5 с запасом по охлаждению</td>
+                                            <td>15 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Материнская плата</td>
+                                            <td>mATX на чипсете B650, сокет AM5, два слота M.2, больше портов USB</td>
+                                            <td>75 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Оперативная память</td>
+                                            <td>2 модуля Patriot Signature PSD516G560081 по 16 ГБ (всего 32 ГБ, двухканальный режим), 2 × 114 728 тг</td>
+                                            <td>229 456 тг</td>
+                                            <td>e-katalog.kz (цена «от»)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>SSD</td>
+                                            <td>Kingston NV3 SNV3S/1000G, 1 ТБ, M.2 2280 (второй M.2 свободен под расширение)</td>
+                                            <td>70 931 тг</td>
+                                            <td>e-katalog.kz (цена «от»)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Блок питания</td>
+                                            <td>ATX 550 Вт, 80 Plus Bronze или выше</td>
+                                            <td>25 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Корпус</td>
+                                            <td>mATX с хорошей вентиляцией</td>
+                                            <td>20 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Мониторы (2 шт.)</td>
+                                            <td>27″ QHD (85 000 тг) и 24″ Full HD (55 000 тг)</td>
+                                            <td>140 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Клавиатура и мышь</td>
+                                            <td>Механическая клавиатура и эргономичная мышь</td>
+                                            <td>25 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>Веб-камера и гарнитура</td>
+                                            <td>Для созвонов</td>
+                                            <td>25 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td>11</td>
+                                            <td>Кабели и фильтр</td>
+                                            <td>DisplayPort и HDMI кабели, сетевой кабель, фильтр</td>
+                                            <td>12 000 тг</td>
+                                            <td>ориентир</td>
+                                        </tr>
+                                        <tr>
+                                            <td></td>
+                                            <td><strong>ИТОГО</strong></td>
+                                            <td></td>
+                                            <td><strong>723 337 тг</strong></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Почему так.</strong> 32 ГБ памяти нужны для браузера, редактора, контейнеров и виртуальных машин. Двухканальный режим ускоряет и память, и встроенную графику. Плата B650 даёт два слота M.2 и больше портов. Два монитора разного размера удобны для кода и просмотра результата.</p>
+                            <p><strong>Итоговый бюджет (без операционной системы и платных лицензий)</strong></p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ПК</th>
+                                            <th>Сумма</th>
+                                            <th>Что ещё нужно учесть</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Студент</td>
+                                            <td>439 604 тг</td>
+                                            <td>Лицензия Windows (или бесплатная Ubuntu); офисный пакет по учебной подписке колледжа или бесплатный LibreOffice</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Бухгалтер</td>
+                                            <td>625 609 тг</td>
+                                            <td>Лицензии Windows, Microsoft Office и 1С оформляются организацией по договору с поставщиком</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Веб-разработчик</td>
+                                            <td>723 337 тг</td>
+                                            <td>Лицензия Windows (или Linux); основные инструменты бесплатны</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Всего</td>
+                                            <td><strong>1 788 550 тг</strong></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Совместимость компонентов.</strong></p>
+                            <ul class="list">
+                                <li><strong>Процессор и плата:</strong> Ryzen 8000G (сокет AM5) работает на платах A620 и B650. На старых партиях плат для процессоров серии G может потребоваться обновление BIOS: проверьте список поддерживаемых процессоров на сайте производителя платы.</li>
+                                <li><strong>Память и плата:</strong> DDR5 подходит только к платам AM5. По данным каталога, процессоры 8500G и 8600G официально работают с памятью до DDR5-5200, поэтому модули DDR5-5600 будут работать на скорости, которую поддерживает процессор и плата.</li>
+                                <li><strong>Накопитель и плата:</strong> M.2 NVMe PCIe 4.0 подходит к слоту M.2 платы. Нужно убедиться, что слот поддерживает формат 2280 и NVMe.</li>
+                                <li><strong>Корпус и плата:</strong> mATX-плата устанавливается в корпус mATX или ATX.</li>
+                                <li><strong>Блок питания:</strong> есть разъёмы 24-pin для платы и 8-pin (4+4) для процессора; мощности хватает, так как отдельной видеокарты нет.</li>
+                                <li><strong>Кулер и процессор:</strong> кулер совместим с креплением AM5 (подходят кулеры, у которых указана поддержка AM5).</li>
+                                <li><strong>Видеовыходы:</strong> монитор подключается к HDMI/DisplayPort на материнской плате, потому что графика встроена в процессор.</li>
+                            </ul>
+                            <p><strong>Как устройства взаимодействуют.</strong></p>
+                            <ol class="steps">
+                                <li>Блок питания преобразует сетевое напряжение 220 В и подаёт питание на плату (24-pin), процессор (8-pin) и накопители.</li>
+                                <li>Процессор выполняет программы и через встроенный контроллер обменивается данными с оперативной памятью.</li>
+                                <li>Операционная система и данные лежат на SSD, который подключён к процессору и чипсету по шине PCIe.</li>
+                                <li>Встроенная графика процессора формирует изображение и передаёт его через видеовыход платы на монитор.</li>
+                                <li>Клавиатура, мышь, гарнитура, МФУ подключаются к портам USB и аудио платы.</li>
+                                <li>Сетевой кабель соединяет плату с маршрутизатором, чтобы работали обновления, облако и конференции.</li>
+                                <li>ИБП (у бухгалтера) стоит между розеткой и ПК и питает его при отключении сети.</li>
+                            </ol>
+                            <p><strong>Возможные проблемы при сборке и способы их решения.</strong></p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Проблема</th>
+                                            <th>Причина</th>
+                                            <th>Решение</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>ПК не включается</td>
+                                            <td>Не подключены питание процессора (8-pin) или кабели передней панели</td>
+                                            <td>Проверить разъёмы 24-pin и 8-pin, подключение кнопки питания по схеме платы</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Нет изображения</td>
+                                            <td>Монитор подключён не к плате, неверный источник сигнала, память не до конца вставлена</td>
+                                            <td>Подключить кабель к видеовыходу платы, выбрать источник, переустановить модули памяти до щелчка</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Плата не видит процессор или не запускается</td>
+                                            <td>Нужна более новая версия BIOS</td>
+                                            <td>Обновить BIOS (функция BIOS Flashback, если есть) или обратиться к продавцу</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Не видно SSD при установке системы</td>
+                                            <td>Накопитель не закреплён, не включён режим, нужен драйвер</td>
+                                            <td>Закрепить SSD винтом, проверить в BIOS, при необходимости загрузить драйвер</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Память работает на меньшей частоте</td>
+                                            <td>Ограничения процессора и платы</td>
+                                            <td>Это нормально; включить профиль EXPO/XMP при наличии</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Перегрев процессора</td>
+                                            <td>Плохо закреплён кулер, не снята плёнка с подошвы кулера, нет термопасты</td>
+                                            <td>Переустановить кулер, снять защитную плёнку, нанести термопасту</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Не установилась Windows 11</td>
+                                            <td>Отключены TPM или Secure Boot</td>
+                                            <td>Включить fTPM и Secure Boot в BIOS</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Нет сети или звука после установки</td>
+                                            <td>Нет драйверов</td>
+                                            <td>Скачать драйверы с сайта производителя платы на другом ПК и перенести флешкой</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Статическое электричество</td>
+                                            <td>Касание компонентов заряженными руками</td>
+                                            <td>Касаться металлического корпуса перед работой, не собирать на ковре</td>
+                                        </tr>
+                                        <tr>
+                                            <td>МФУ не печатает</td>
+                                            <td>Не установлен драйвер или неверный кабель</td>
+                                            <td>Установить драйвер с сайта производителя и проверить подключение</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Необходимые кабели.</strong> Сетевой шнур питания C13 (обычно в комплекте с блоком питания), HDMI или DisplayPort для монитора, сетевой кабель Ethernet (Cat5e/Cat6), USB-кабель для МФУ, кабели питания мониторов, сетевой фильтр или ИБП.</p>
+                            <p><strong>Операционная система и программы.</strong></p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Программа</th>
+                                            <th>Для кого</th>
+                                            <th>Откуда установить</th>
+                                            <th>Как установить</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Windows 11</td>
+                                            <td>Все</td>
+                                            <td>Официальный сайт microsoft.com</td>
+                                            <td>Скачать средство создания носителя, записать флешку, загрузиться с неё и установить (см. работы «Создание загрузочного USB-накопителя» и «Установка операционной системы Windows»)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Драйверы чипсета и графики</td>
+                                            <td>Все</td>
+                                            <td>Сайт производителя платы и amd.com</td>
+                                            <td>Скачать установщик с официального сайта, запустить от имени администратора, перезагрузить ПК</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Microsoft Office / Microsoft 365</td>
+                                            <td>Студент, бухгалтер</td>
+                                            <td>office.com (по учебной подписке или лицензии организации)</td>
+                                            <td>Войти в учётную запись, нажать «Установить приложения», запустить файл, дождаться завершения, проверить активацию</td>
+                                        </tr>
+                                        <tr>
+                                            <td>LibreOffice (бесплатная замена)</td>
+                                            <td>Студент</td>
+                                            <td>libreoffice.org</td>
+                                            <td>Скачать установщик для Windows, запустить, выбрать «Обычная» установку, завершить</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Браузер (Chrome, Firefox, Edge)</td>
+                                            <td>Все</td>
+                                            <td>Сайт разработчика браузера</td>
+                                            <td>Скачать установщик, запустить, войти в аккаунт для синхронизации закладок</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7-Zip</td>
+                                            <td>Все</td>
+                                            <td>7-zip.org</td>
+                                            <td>Скачать установщик, запустить, нажать «Install»</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Adobe Acrobat Reader</td>
+                                            <td>Студент, бухгалтер</td>
+                                            <td>Официальный сайт Adobe</td>
+                                            <td>Скачать установщик, снять галочки с дополнительных предложений, установить</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Zoom или Microsoft Teams</td>
+                                            <td>Студент, разработчик</td>
+                                            <td>zoom.us или microsoft.com</td>
+                                            <td>Скачать клиент, установить, войти, проверить камеру и микрофон</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Антивирус</td>
+                                            <td>Все</td>
+                                            <td>Встроенный Microsoft Defender или официальный сайт выбранного антивируса</td>
+                                            <td>Проверить статус в «Безопасность Windows» или установить по алгоритму из работы «Установка антивирусной программы»</td>
+                                        </tr>
+                                        <tr>
+                                            <td>1С:Предприятие</td>
+                                            <td>Бухгалтер</td>
+                                            <td>Через организацию-поставщика (партнёра 1С)</td>
+                                            <td>Установка и лицензирование выполняются по инструкции поставщика и по лицензии организации</td>
+                                        </tr>
+                                        <tr>
+                                            <td>NCALayer (работа с электронной подписью)</td>
+                                            <td>Бухгалтер</td>
+                                            <td>Сайт Национального удостоверяющего центра РК (pki.gov.kz)</td>
+                                            <td>Скачать, установить, подключить носитель с ключом, проверить подпись; порядок уточнить по требованиям организации</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Visual Studio Code</td>
+                                            <td>Разработчик</td>
+                                            <td>code.visualstudio.com</td>
+                                            <td>Скачать установщик, отметить «Добавить в PATH», установить, добавить расширения</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Git</td>
+                                            <td>Разработчик</td>
+                                            <td>git-scm.com</td>
+                                            <td>Скачать для Windows, установить с параметрами по умолчанию, настроить имя и e-mail командой git config</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Node.js (LTS)</td>
+                                            <td>Разработчик</td>
+                                            <td>nodejs.org</td>
+                                            <td>Скачать версию LTS, установить, проверить командой node -v</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Python</td>
+                                            <td>Разработчик</td>
+                                            <td>python.org</td>
+                                            <td>Скачать, при установке отметить «Add Python to PATH», проверить командой python --version</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Docker Desktop и WSL</td>
+                                            <td>Разработчик</td>
+                                            <td>docker.com</td>
+                                            <td>Включить виртуализацию в BIOS, установить WSL командой wsl --install (от администратора), затем Docker Desktop; условия лицензии для организаций уточнить</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Postman</td>
+                                            <td>Разработчик</td>
+                                            <td>postman.com</td>
+                                            <td>Скачать установщик, установить, войти в учётную запись</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Резервное копирование</td>
+                                            <td>Все</td>
+                                            <td>Встроенные средства Windows, OneDrive</td>
+                                            <td>Настроить по плану из работы «План резервного копирования»</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод.</strong> Платформа AM5 с встроенной графикой даёт недорогой и современный компьютер без отдельной видеокарты. Студенту нужен базовый комплект, бухгалтеру добавляются ИБП и МФУ, разработчику больше памяти и мониторов.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-71">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Диагностика ПК или ноутбука: таблица устройств, драйверов, конфигураций и приложений</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Диагностика</span>
+                        </div>
+                        <div class="work-body">
+                            <p>Ниже дана таблица для описания устройств, драйверов и приложений. В столбце «Свойства» после слов «Моё значение» вносятся данные, которые показывают системные утилиты. Остальные столбцы заполнены.</p>
+                            <p><strong>Порядок сбора данных:</strong></p>
+                            <ol class="steps">
+                                <li>Нажать Win + R, ввести msinfo32 и нажать Enter: откроются «Сведения о системе» (материнская плата, BIOS, процессор, память, диски, драйверы).</li>
+                                <li>Нажать Win + R, ввести dxdiag и нажать Enter: проверка видео- и аудиосистемы. При первом запуске на вопрос о проверке цифровой подписи драйверов можно ответить «Нет».</li>
+                                <li>Нажать Win + R, ввести devmgmt.msc и нажать Enter: «Диспетчер устройств» (устройства, порты, драйверы).</li>
+                                <li>Открыть «Панель управления → Программы → Программы и компоненты»: список установленных приложений.</li>
+                                <li>Для каждого пункта таблицы записать значения со своего ПК.</li>
+                            </ol>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Устройство / драйвер / приложение</th>
+                                            <th>Его свойства (источник и что записать)</th>
+                                            <th>Что означают свойства и чем полезны</th>
+                                            <th>Возможные поломки и их исправление</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Материнская плата и система (msinfo32)</td>
+                                            <td>Изготовитель и модель системы; версия и дата BIOS; режим BIOS (UEFI или устаревший); безопасная загрузка. Моё значение: ____________</td>
+                                            <td>Модель нужна для поиска драйверов и совместимости. Версия BIOS показывает, нужно ли обновление. Режим UEFI и Secure Boot нужны для Windows 11</td>
+                                            <td>Старый BIOS даёт сбои и несовместимость с новыми процессорами: обновить BIOS с сайта производителя. Secure Boot отключён: включить в BIOS</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Операционная система (msinfo32, winver)</td>
+                                            <td>Название, версия, сборка, тип системы (x64), дата установки, язык. Моё значение: ____________</td>
+                                            <td>Определяет, какие программы и драйверы подходят; сборка важна для обновлений и поддержки</td>
+                                            <td>Не обновляется или не активирована: проверить интернет, запустить средство устранения неполадок, проверить лицензию</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Процессор (msinfo32)</td>
+                                            <td>Модель, число ядер и логических процессоров, базовая частота. Моё значение: ____________</td>
+                                            <td>Показывает вычислительную мощность и поддержку функций (виртуализация)</td>
+                                            <td>Перегрев и замедление частоты: почистить от пыли, проверить кулер (замену термопасты выполняет специалист)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Оперативная память (msinfo32)</td>
+                                            <td>Установленная и доступная физическая память, виртуальная память. Моё значение: ____________</td>
+                                            <td>Определяет, сколько программ работает одновременно без замедления</td>
+                                            <td>Синие экраны и зависания: проверить средством диагностики памяти Windows (mdsched.exe), переставить модули; неисправный модуль заменить</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Накопитель (msinfo32 → Хранилище; «Управление дисками»)</td>
+                                            <td>Модель, объём, тип (SSD/HDD), стиль раздела GPT/MBR, свободное место. Моё значение: ____________</td>
+                                            <td>Показывает, где хранятся система и данные, хватает ли места</td>
+                                            <td>Мало места: очистить диск. Ошибки или износ (S.M.A.R.T.): сохранить данные, заменить накопитель</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Видеокарта и экран (dxdiag → Дисплей)</td>
+                                            <td>Название, память, версия и дата драйвера, версия DirectX, разрешение. Моё значение: ____________</td>
+                                            <td>Определяет качество изображения и возможности игр и графики</td>
+                                            <td>Артефакты, мерцание, нет изображения: обновить или откатить драйвер, проверить кабель, температуру</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Звук (dxdiag → Звук)</td>
+                                            <td>Устройства воспроизведения и записи, драйвер, версия. Моё значение: ____________</td>
+                                            <td>Показывает, какое устройство выводит и записывает звук</td>
+                                            <td>Нет звука: выбрать нужное устройство, проверить громкость, обновить драйвер</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Сетевые адаптеры (devmgmt.msc)</td>
+                                            <td>Названия адаптеров Ethernet и Wi-Fi, драйвер, статус. Моё значение: ____________</td>
+                                            <td>Определяют способ подключения к сети</td>
+                                            <td>Нет сети: включить адаптер, обновить драйвер, перезагрузить роутер, выполнить сброс сети в параметрах</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Мониторы (devmgmt.msc)</td>
+                                            <td>Название монитора, разрешение, частота обновления (в параметрах экрана). Моё значение: ____________</td>
+                                            <td>Нужны для настройки чёткого изображения и плавности</td>
+                                            <td>Мерцание, размытое изображение: выбрать рекомендуемое разрешение и частоту, проверить кабель</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Клавиатуры, мыши (devmgmt.msc)</td>
+                                            <td>Названия устройств, тип подключения (USB, Bluetooth). Моё значение: ____________</td>
+                                            <td>Подтверждают, что устройства ввода определяются системой</td>
+                                            <td>Не работают клавиши или мышь: переподключить, сменить порт, переустановить драйвер, проверить батарейки</td>
+                                        </tr>
+                                        <tr>
+                                            <td>USB-контроллеры и порты (devmgmt.msc)</td>
+                                            <td>Список контроллеров и корневых концентраторов. Моё значение: ____________</td>
+                                            <td>Обеспечивают работу флешек и периферии</td>
+                                            <td>Порт не определяет устройство: другой порт, перезагрузка, драйвер чипсета, осмотр порта на повреждения</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Принтеры и очереди печати (devmgmt.msc, «Принтеры и сканеры»)</td>
+                                            <td>Названия принтеров, драйвер, порт, принтер по умолчанию. Моё значение: ____________</td>
+                                            <td>Показывают, какие устройства печати доступны</td>
+                                            <td>Не печатает: очистить очередь, проверить подключение и драйвер, напечатать тестовую страницу</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Драйверы (devmgmt.msc → свойства → «Драйвер»; msinfo32 → Программная среда → Системные драйверы)</td>
+                                            <td>Поставщик, дата, версия, цифровая подпись, состояние. Моё значение: ____________</td>
+                                            <td>Показывают, насколько свежие и корректные драйверы стоят на устройствах</td>
+                                            <td>Значок с восклицательным знаком или код ошибки: обновить, откатить или переустановить драйвер с сайта производителя</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Установленные приложения («Программы и компоненты»)</td>
+                                            <td>Название, издатель, версия, дата установки, размер. Моё значение: ____________</td>
+                                            <td>Помогают найти устаревшие, лишние и подозрительные программы</td>
+                                            <td>Программа не запускается: исправить или переустановить. Лишние и неизвестные программы: проверить и удалить с разрешения</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Автозагрузка и службы (msinfo32 → Программная среда)</td>
+                                            <td>Список программ, запускающихся с системой. Моё значение: ____________</td>
+                                            <td>Влияют на скорость загрузки компьютера</td>
+                                            <td>Медленный запуск: отключить лишние программы в автозагрузке</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Батарея (только ноутбук; powercfg /batteryreport в командной строке)</td>
+                                            <td>Проектная и текущая ёмкость, число циклов. Моё значение: ____________</td>
+                                            <td>Показывает износ аккумулятора</td>
+                                            <td>Быстрая разрядка, вздутие: заменить батарею у специалиста, не использовать вздутую</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод (заполнить после проверки).</strong> Опишите: какие устройства определяются без ошибок, есть ли значки с восклицательным знаком, какие драйверы нужно обновить, какие программы лишние.</p>
+                            <!-- МЕСТО ПОД ФОТО: slot-08. Файл: assets/images/works/slot-08-system-info.png (или .jpg / .jpeg). Расширение укажите в js/photo-slots.js -->
+                            <figure class="shot-slot" data-photo-slot="slot-08">
+                                <div class="shot-slot-placeholder">
+                                    <span class="shot-slot-plus">+</span>
+                                    <span class="shot-slot-title">Добавить скриншот</span>
+                                    <span class="shot-slot-file">slot-08-system-info</span>
+                                </div>
+                                <figcaption>Скриншот сведений о системе (msinfo32). Относится к работе «Диагностика ПК или ноутбука: таблица устройств, драйверов, конфигураций и приложений».</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-72">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Тест периферии: клавиатура и мышь</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Диагностика</span>
+                        </div>
+                        <div class="work-body">
+                            <p>Ниже приведены порядок проведения тестов и протокол для заполнения. Результаты вносятся только фактические, полученные на собственном компьютере.</p>
+                            <p><strong>Порядок проведения:</strong></p>
+                            <ol class="steps">
+                                <li>Открыть браузер и найти бесплатный онлайн-тест клавиатуры (запрос «keyboard tester online»). Выбрать известный сайт, не скачивать никаких программ.</li>
+                                <li>Нажимать по очереди каждую клавишу: на экране нажатая клавиша должна подсветиться. Отметить клавиши, которые не подсветились.</li>
+                                <li>Проверить одновременное нажатие 3–4 клавиш (например, Ctrl + Shift + A или W + A + Space + Shift): подсветиться должны все нажатые клавиши.</li>
+                                <li>Проверить залипание: удерживать клавишу и отпускать; убедиться, что нет ложных повторов и «застрявших» клавиш.</li>
+                                <li>Открыть онлайн-тест мыши (запрос «mouse test online» или «double click test»).</li>
+                                <li>Выполнить серию из 30 кликов левой кнопкой, затем правой, затем колёсиком. Следить, нет ли двойных срабатываний от одного клика.</li>
+                                <li>Проверить прокрутку колеса вверх и вниз, боковые кнопки (если есть) и плавность движения курсора.</li>
+                                <li>Записать результаты в протокол.</li>
+                            </ol>
+                            <p><strong>Протокол проверки клавиатуры (заполнить):</strong></p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Группа клавиш</th>
+                                            <th>Результат</th>
+                                            <th>Замечания</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Буквы и цифры</td>
+                                            <td>☐ все сработали   ☐ есть проблемы</td>
+                                            <td>Какие клавиши: ______</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Функциональные F1–F12</td>
+                                            <td>☐ все сработали   ☐ есть проблемы</td>
+                                            <td>______</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Служебные (Ctrl, Alt, Shift, Win, Caps Lock, Tab, Esc)</td>
+                                            <td>☐ все сработали   ☐ есть проблемы</td>
+                                            <td>______</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Стрелки и блок Insert/Delete/Home/End</td>
+                                            <td>☐ все сработали   ☐ есть проблемы</td>
+                                            <td>______</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Цифровой блок (Num Lock)</td>
+                                            <td>☐ все сработали   ☐ есть проблемы</td>
+                                            <td>______</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Одновременное нажатие 3 клавиш</td>
+                                            <td>☐ все определились   ☐ нет</td>
+                                            <td>______</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Одновременное нажатие 4 клавиш</td>
+                                            <td>☐ все определились   ☐ нет</td>
+                                            <td>______</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Залипание и ложные повторы</td>
+                                            <td>☐ не обнаружено   ☐ обнаружено</td>
+                                            <td>______</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Протокол проверки мыши (заполнить):</strong></p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Проверка</th>
+                                            <th>Результат</th>
+                                            <th>Замечания</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Левая кнопка: серия из 30 кликов</td>
+                                            <td>Засчитано кликов: ____ из 30. ☐ ложных двойных срабатываний нет   ☐ есть</td>
+                                            <td>______</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Правая кнопка: серия из 30 кликов</td>
+                                            <td>Засчитано кликов: ____ из 30. ☐ ложных двойных срабатываний нет   ☐ есть</td>
+                                            <td>______</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Колесо (нажатие)</td>
+                                            <td>☐ работает   ☐ нет</td>
+                                            <td>______</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Прокрутка вверх и вниз</td>
+                                            <td>☐ плавно   ☐ рывками</td>
+                                            <td>______</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Боковые кнопки (если есть)</td>
+                                            <td>☐ работают   ☐ нет</td>
+                                            <td>______</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Движение курсора</td>
+                                            <td>☐ плавное   ☐ рывки или зависания</td>
+                                            <td>______</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Что означают возможные проблемы:</strong></p>
+                            <ul class="list">
+                                <li><strong>Клавиша не срабатывает:</strong> загрязнение, износ контакта или залитие жидкостью. Очистить, при необходимости заменить клавиатуру.</li>
+                                <li><strong>Не определяются 3–4 клавиши одновременно:</strong> у простых клавиатур ограничено число одновременно распознаваемых нажатий (анти-фантомное нажатие, «n-key rollover»). Для обычной работы это не критично.</li>
+                                <li><strong>Ложный двойной клик:</strong> характерен для изношенной микропереключателя кнопки мыши (дребезг контакта). Решения: почистить, заменить мышь или ремонт у специалиста.</li>
+                                <li><strong>Курсор дёргается:</strong> загрязнён сенсор или неподходящая поверхность. Протереть сенсор, использовать коврик.</li>
+                            </ul>
+                            <p><strong>Вывод (заполнить).</strong> Кратко: все ли клавиши сработали корректно и не было ли у мыши ложных двойных срабатываний.</p>
+                            <!-- МЕСТО ПОД ФОТО: slot-09. Файл: assets/images/works/slot-09-keyboard-test.png (или .jpg / .jpeg). Расширение укажите в js/photo-slots.js -->
+                            <figure class="shot-slot" data-photo-slot="slot-09">
+                                <div class="shot-slot-placeholder">
+                                    <span class="shot-slot-plus">+</span>
+                                    <span class="shot-slot-title">Добавить скриншот</span>
+                                    <span class="shot-slot-file">slot-09-keyboard-test</span>
+                                </div>
+                                <figcaption>Скриншот результата теста клавиатуры. Относится к работе «Тест периферии: клавиатура и мышь».</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                </article>
+
+                <nav class="theme-nav" aria-label="Другие темы">
+                    <a href="works-os.html">← Операционные системы и программное обеспечение</a>
+                    <a href="works-infosec.html">Информационная безопасность →</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+</body>
+</html>

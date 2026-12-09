@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript — CAMILLE</title>
+    <meta name="description" content="Какие функции JavaScript реализованы на сайте и как они работают.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-javascript hall-hero-compact">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">JavaScript</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Технологии</p>
+                    <h1>JavaScript</h1>
+                    <p class="hall-hero-lead">
+                        Скрипты отвечают за поведение сайта: тему, меню, поиск, галерею,
+                        формы и обмен данными с базой. Анимации здесь второстепенны.
+                    </p>
+                    <div class="hall-hero-actions">
+                        <a class="button" href="#live">Живые примеры →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-tint">
+            <div class="container split">
+                <div class="reveal">
+                    <span class="eyebrow">Попробуйте</span>
+                    <h2 id="live">Живые <em>примеры</em></h2>
+                    <p>Вкладки и счётчик ниже управляются теми же приёмами, что и остальной сайт: события, обработчики, изменение элементов.</p>
+                </div>
+                <div class="reveal">
+                    <div class="demo-live" data-tabs>
+                        <h3>Вкладки</h3>
+                        <div class="tabs" role="tablist">
+                            <button class="chip is-active" type="button" role="tab" aria-selected="true" data-tab="tab-events">События</button>
+                            <button class="chip" type="button" role="tab" aria-selected="false" data-tab="tab-dom">DOM</button>
+                            <button class="chip" type="button" role="tab" aria-selected="false" data-tab="tab-fetch">fetch</button>
+                        </div>
+                        <div class="tab-panel" id="tab-events" role="tabpanel">Событие — это действие пользователя: клик, ввод, отправка формы. Обработчик реагирует на него.</div>
+                        <div class="tab-panel" id="tab-dom" role="tabpanel" hidden>DOM — дерево элементов страницы. Скрипт находит нужный элемент и меняет его текст, класс или атрибут.</div>
+                        <div class="tab-panel" id="tab-fetch" role="tabpanel" hidden>fetch отправляет запрос на сервер. Так сайт получает данные из базы и отправляет сообщения.</div>
+                    </div>
+                    <div class="demo-live">
+                        <h3>Счётчик</h3>
+                        <div class="counter">
+                            <button class="icon-button" id="counter-minus" type="button" aria-label="Уменьшить">−</button>
+                            <output id="counter-output" aria-live="polite">0</output>
+                            <button class="icon-button" id="counter-plus" type="button" aria-label="Увеличить">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Что <em>управляется</em> скриптами</h2>
+                <ul class="tag-cloud">
+                    <li class="chip">Меню музея и карта залов</li>
+                    <li class="chip">Меню и выпадающие списки</li>
+                    <li class="chip">Поиск и фильтры работ</li>
+                    <li class="chip">Раскрытие работ</li>
+                    <li class="chip">Окно увеличения картинок</li>
+                    <li class="chip">Кнопки «Копировать»</li>
+                    <li class="chip">Форма обратной связи</li>
+                    <li class="chip">Словарь из базы данных</li>
+                    <li class="chip">Панель владельца</li>
+                    <li class="chip">Лёгкий параллакс на главной</li>
+                </ul>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">Функция · main.js</span>
+                        <h2 class="tech-name">toggleTheme()</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Меняет атрибут data-theme у страницы и запоминает выбор. CSS-переменные тёмной темы подхватываются автоматически.</p>
+                        <p><span class="tech-label">Проще говоря</span>Функция вызывается, когда пользователь выполняет действие, и сразу меняет страницу.</p>
+                        <p><span class="tech-label">На этом сайте</span>Файл js/main.js.</p>
+                <pre class="code-block"><code>function toggleTheme() {
+            const nextTheme = getCurrentTheme() === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", nextTheme);
+
+            try {
+                localStorage.setItem("camille-theme", nextTheme);
+            } catch (error) {
+                /* Если хранилище недоступно, тема просто не запомнится */
+            }
+
+            updateThemeButton();
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">Функция · main.js</span>
+                        <h2 class="tech-name">toggleMenu()</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Открывает и закрывает панель меню на телефоне и обновляет подпись кнопки.</p>
+                        <p><span class="tech-label">Проще говоря</span>Функция вызывается, когда пользователь выполняет действие, и сразу меняет страницу.</p>
+                        <p><span class="tech-label">На этом сайте</span>Файл js/main.js.</p>
+                <pre class="code-block"><code>function toggleMenu() {
+            const nav = document.getElementById("site-nav");
+            const button = document.getElementById("menu-button");
+            const isOpen = nav.classList.toggle("is-open");
+            button.setAttribute("aria-expanded", String(isOpen));
+            button.textContent = isOpen ? "✕" : "☰";
+            document.body.style.overflow = isOpen ? "hidden" : "";
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">Функция · main.js</span>
+                        <h2 class="tech-name">applyWorksFilter()</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Сравнивает введённый текст и выбранную тему с данными каждой работы и скрывает несовпавшие.</p>
+                        <p><span class="tech-label">Проще говоря</span>Функция вызывается, когда пользователь выполняет действие, и сразу меняет страницу.</p>
+                        <p><span class="tech-label">На этом сайте</span>Файл js/main.js.</p>
+                <pre class="code-block"><code>function applyWorksFilter() {
+            const searchText = document.getElementById("works-search").value.trim().toLowerCase();
+            const activeChip = document.querySelector(".chip[data-filter].is-active");
+            const theme = activeChip ? activeChip.dataset.filter : "all";
+            let visibleCount = 0;
+
+            getWorkItems().forEach(function (item) {
+                const matchesText = item.dataset.search.includes(searchText);
+                const matchesTheme = theme === "all" || item.dataset.theme === theme;
+                const isVisible = matchesText &amp;&amp; matchesTheme;
+                item.hidden = !isVisible;
+                if (isVisible) {
+                    visibleCount += 1;
+                }
+            });
+
+            document.getElementById("works-count").textContent = "Найдено работ: " + visibleCount;
+            document.getElementById("works-empty").hidden = visibleCount !== 0;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">Функция · main.js</span>
+                        <h2 class="tech-name">sortWorkItems()</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Переставляет элементы списка по порядку, по названию или по теме.</p>
+                        <p><span class="tech-label">Проще говоря</span>Функция вызывается, когда пользователь выполняет действие, и сразу меняет страницу.</p>
+                        <p><span class="tech-label">На этом сайте</span>Файл js/main.js.</p>
+                <pre class="code-block"><code>function sortWorkItems(mode) {
+            const list = document.getElementById("works-list");
+            const items = getWorkItems();
+
+            items.sort(function (first, second) {
+                if (mode === "title") {
+                    return first.dataset.title.localeCompare(second.dataset.title, "ru");
+                }
+                if (mode === "theme") {
+                    return first.dataset.themeName.localeCompare(second.dataset.themeName, "ru")
+                        || Number(first.dataset.order) - Number(second.dataset.order);
+                }
+                return Number(first.dataset.order) - Number(second.dataset.order);
+            });
+
+            items.forEach(function (item) {
+                list.append(item);
+            });
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">Функция · gallery.js</span>
+                        <h2 class="tech-name">showImage()</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Показывает изображение в увеличенном окне: подпись берётся из figcaption, листание идёт по кругу.</p>
+                        <p><span class="tech-label">Проще говоря</span>Функция вызывается, когда пользователь выполняет действие, и сразу меняет страницу.</p>
+                        <p><span class="tech-label">На этом сайте</span>Файл js/gallery.js.</p>
+                <pre class="code-block"><code>function showImage(index) {
+            if (galleryImages.length === 0) {
+                return;
+            }
+            galleryIndex = (index + galleryImages.length) % galleryImages.length;
+            const source = galleryImages[galleryIndex];
+            const figure = source.closest("figure");
+            const caption = figure ? figure.querySelector("figcaption") : null;
+
+            document.getElementById("lightbox-image").src = source.currentSrc || source.src;
+            document.getElementById("lightbox-image").alt = source.alt;
+            document.getElementById("lightbox-caption").textContent = caption ? caption.textContent : source.alt;
+
+            const hasSeveral = galleryImages.length &gt; 1;
+            document.getElementById("lightbox-prev").hidden = !hasSeveral;
+            document.getElementById("lightbox-next").hidden = !hasSeveral;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">Функция · main.js</span>
+                        <h2 class="tech-name">copyText()</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Копирует текст блока кода в буфер обмена.</p>
+                        <p><span class="tech-label">Проще говоря</span>Функция вызывается, когда пользователь выполняет действие, и сразу меняет страницу.</p>
+                        <p><span class="tech-label">На этом сайте</span>Файл js/main.js.</p>
+                <pre class="code-block"><code>async function copyText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch (error) {
+                return false;
+            }
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">Функция · photo-slots.js</span>
+                        <h2 class="tech-name">fillPhotoSlot()</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Если для места указано расширение файла, заменяет заглушку изображением.</p>
+                        <p><span class="tech-label">Проще говоря</span>Функция вызывается, когда пользователь выполняет действие, и сразу меняет страницу.</p>
+                        <p><span class="tech-label">На этом сайте</span>Файл js/photo-slots.js.</p>
+                <pre class="code-block"><code>function fillPhotoSlot(slot) {
+            if (slot.ext === "") {
+                return;
+            }
+
+            const places = document.querySelectorAll('[data-photo-slot="' + slot.id + '"]');
+
+            places.forEach(function (place) {
+                const picture = document.createElement("picture");
+
+                if (slot.webp) {
+                    const source = document.createElement("source");
+                    source.srcset = slot.folder + slot.name + ".webp";
+                    source.type = "image/webp";
+                    picture.append(source);
+                }
+
+                const image = document.createElement("img");
+                image.src = slot.folder + slot.name + "." + slot.ext;
+                image.alt = slot.alt;
+                image.className = "zoomable";
+                image.tabIndex = 0;
+                if (slot.width &amp;&amp; slot.height) {
+                    image.width = slot.width;
+                    image.height = slot.height;
+                }
+                picture.append(image);
+
+                /* Если файл не найден, остаётся заглушка */
+                image.addEventListener("load", function () {
+                    const placeholder = place.querySelector(".shot-slot-placeholder, .portrait-placeholder");
+                    if (placeholder) {
+                        placeholder.replaceWith(picture);
+                    }
+                });
+            });
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">Функция · database.js</span>
+                        <h2 class="tech-name">sendRequest()</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Единая функция обращения к Supabase: добавляет ключ и токен владельца, проверяет ответ.</p>
+                        <p><span class="tech-label">Проще говоря</span>Функция вызывается, когда пользователь выполняет действие, и сразу меняет страницу.</p>
+                        <p><span class="tech-label">На этом сайте</span>Файл js/database.js.</p>
+                <pre class="code-block"><code>async function sendRequest(path, method, body, extraHeaders) {
+            const response = await fetch(SUPABASE_URL + path, {
+                method: method,
+                headers: buildHeaders(extraHeaders),
+                body: body ? JSON.stringify(body) : undefined
+            });
+
+            if (!response.ok) {
+                const error = new Error("Ошибка запроса: " + response.status);
+                error.status = response.status;
+                throw error;
+            }
+
+            const text = await response.text();
+            return text ? JSON.parse(text) : null;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">Функция · database.js</span>
+                        <h2 class="tech-name">getVisibleTerms()</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Берёт записи, полученные из базы, и применяет поиск, фильтр по категории и сортировку.</p>
+                        <p><span class="tech-label">Проще говоря</span>Функция вызывается, когда пользователь выполняет действие, и сразу меняет страницу.</p>
+                        <p><span class="tech-label">На этом сайте</span>Файл js/database.js.</p>
+                <pre class="code-block"><code>function getVisibleTerms() {
+            const searchText = document.getElementById("glossary-search").value.trim().toLowerCase();
+            const category = document.getElementById("glossary-category").value;
+            const sortMode = document.getElementById("glossary-sort").value;
+
+            const filtered = allTerms.filter(function (term) {
+                const matchesText = (term.term + " " + term.description).toLowerCase().includes(searchText);
+                const matchesCategory = category === "all" || term.category === category;
+                return matchesText &amp;&amp; matchesCategory;
+            });
+
+            filtered.sort(function (first, second) {
+                if (sortMode === "za") {
+                    return second.term.localeCompare(first.term, "ru");
+                }
+                if (sortMode === "new") {
+                    return new Date(second.created_at) - new Date(first.created_at);
+                }
+                return first.term.localeCompare(second.term, "ru");
+            });
+
+            return filtered;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">Функция · database.js</span>
+                        <h2 class="tech-name">validateContactForm()</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Проверяет имя, почту, тему и текст сообщения и показывает ошибки у полей.</p>
+                        <p><span class="tech-label">Проще говоря</span>Функция вызывается, когда пользователь выполняет действие, и сразу меняет страницу.</p>
+                        <p><span class="tech-label">На этом сайте</span>Файл js/database.js.</p>
+                <pre class="code-block"><code>function validateContactForm() {
+            const name = document.getElementById("contact-name").value.trim();
+            const email = document.getElementById("contact-email").value.trim();
+            const subject = document.getElementById("contact-subject").value.trim();
+            const message = document.getElementById("contact-message").value.trim();
+            let isValid = true;
+
+            setFieldError("contact-name", "");
+            setFieldError("contact-email", "");
+            setFieldError("contact-subject", "");
+            setFieldError("contact-message", "");
+
+            if (name.length &lt; 2) {
+                setFieldError("contact-name", "Введите имя (не короче 2 символов).");
+                isValid = false;
+            }
+            if (!EMAIL_PATTERN.test(email)) {
+                setFieldError("contact-email", "Введите корректную электронную почту.");
+                isValid = false;
+            }
+            if (subject === "") {
+                setFieldError("contact-subject", "Выберите тему обращения.");
+                isValid = false;
+            }
+            if (message.length &lt; 10) {
+                setFieldError("contact-message", "Сообщение должно содержать не менее 10 символов.");
+                isValid = false;
+            }
+
+            return isValid;
+        }</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+</body>
+</html>

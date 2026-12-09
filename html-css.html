@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML и CSS — CAMILLE</title>
+    <meta name="description" content="HTML-элементы и CSS-свойства, использованные на сайте, с реальными примерами кода.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-html-css">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">HTML и CSS</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Технологии</p>
+                    <h1>HTML <em>и CSS</em></h1>
+                    <p class="hall-hero-lead">
+                        Элементы и свойства, из которых собран этот сайт. Все фрагменты кода
+                        взяты из реальных файлов проекта.
+                    </p>
+                    <div class="hall-hero-actions">
+                        <a class="button" href="#html">HTML: структура</a>
+                        <a class="button button-outline" href="#css">CSS: оформление</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 id="html">HTML: <em>структура</em></h2>
+                <p>15 групп элементов с примерами. HTML отвечает за смысл и структуру страницы.</p>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;header&gt;</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Шапка страницы: логотип, меню и кнопки.</p>
+                        <p><span class="tech-label">Проще говоря</span>Верхняя часть, которая повторяется на каждой странице.</p>
+                        <p><span class="tech-label">На этом сайте</span>Шапка всех страниц сайта.</p>
+                <pre class="code-block"><code>&lt;header class="header"&gt;
+            &lt;div class="container header-inner"&gt;
+                &lt;a class="logo" href="index.html" aria-label="CAMILLE — на главную"&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;nav&gt;</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Блок основной навигации.</p>
+                        <p><span class="tech-label">Проще говоря</span>Сообщает браузеру и программам чтения: здесь главное меню.</p>
+                        <p><span class="tech-label">На этом сайте</span>Меню в шапке и список разделов в подвале.</p>
+                <pre class="code-block"><code>&lt;nav class="nav" id="site-nav" aria-label="Основная навигация"&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;main&gt;</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Основное содержимое страницы.</p>
+                        <p><span class="tech-label">Проще говоря</span>Всё, ради чего человек пришёл, без шапки и подвала.</p>
+                        <p><span class="tech-label">На этом сайте</span>На каждой странице он один, к нему ведёт ссылка «Перейти к содержимому».</p>
+                <pre class="code-block"><code>&lt;main id="main"&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;section&gt;</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Тематический раздел страницы.</p>
+                        <p><span class="tech-label">Проще говоря</span>Крупный смысловой блок с собственным заголовком.</p>
+                        <p><span class="tech-label">На этом сайте</span>Главный экран, «Навыки», «Избранное» и другие разделы главной.</p>
+                <pre class="code-block"><code>&lt;section class="hero"&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;article&gt;</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Самостоятельный фрагмент, который имеет смысл сам по себе.</p>
+                        <p><span class="tech-label">Проще говоря</span>Карточка, которую можно вынести отдельно.</p>
+                        <p><span class="tech-label">На этом сайте</span>Каждая учебная работа на тематических страницах.</p>
+                <pre class="code-block"><code>&lt;article&gt;
+            &lt;details class="work" id="work-02"&gt;
+                &lt;summary&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;h1&gt;</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Главный заголовок страницы.</p>
+                        <p><span class="tech-label">Проще говоря</span>Название страницы, на странице оно одно.</p>
+                        <p><span class="tech-label">На этом сайте</span>Слово CAMILLE на главной.</p>
+                <pre class="code-block"><code>&lt;h1 class="hero-title"&gt;CAMILLE&lt;/h1&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;p&gt;</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Абзац текста.</p>
+                        <p><span class="tech-label">Проще говоря</span>Обычный блок текста.</p>
+                        <p><span class="tech-label">На этом сайте</span>Описания и пояснения во всех разделах.</p>
+                <pre class="code-block"><code>&lt;p class="hero-text"&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;a&gt;</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Ссылка.</p>
+                        <p><span class="tech-label">Проще говоря</span>Нажимаешь и переходишь на другую страницу или раздел.</p>
+                        <p><span class="tech-label">На этом сайте</span>Кнопка «Смотреть работы» на главном экране.</p>
+                <pre class="code-block"><code>&lt;a class="button" href="works.html"&gt;Смотреть работы →&lt;/a&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;figure&gt;  и figcaption</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Иллюстрация с подписью.</p>
+                        <p><span class="tech-label">Проще говоря</span>Картинка и её подпись связаны в один блок.</p>
+                        <p><span class="tech-label">На этом сайте</span>Места под скриншоты внутри учебных работ.</p>
+                <pre class="code-block"><code>&lt;figure class="shot-slot" data-photo-slot="slot-01"&gt;
+            &lt;div class="shot-slot-placeholder"&gt;
+                &lt;span class="shot-slot-plus"&gt;+&lt;/span&gt;
+                &lt;span class="shot-slot-title"&gt;Добавить скриншот&lt;/span&gt;
+                &lt;span class="shot-slot-file"&gt;slot-01-workplace-check&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;figcaption&gt;Фото рабочего места при проверке по чек-листу. Относится к работе «Анализ рабочего места пользователя и соответствие требованиям техники безопасности».&lt;/figcaption&gt;
+        &lt;/figure&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;details&gt;  и summary</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Раскрывающийся блок.</p>
+                        <p><span class="tech-label">Проще говоря</span>Заголовок, по клику на который показывается содержимое.</p>
+                        <p><span class="tech-label">На этом сайте</span>Каждая учебная работа раскрывается без JavaScript.</p>
+                <pre class="code-block"><code>&lt;details class="work" id="work-02"&gt;
+            &lt;summary&gt;
+                &lt;span class="work-index" aria-hidden="true"&gt;✦&lt;/span&gt;
+                &lt;h2 class="work-title"&gt;Анализ рабочего места пользователя и соответствие требованиям техники безопасности&lt;/h2&gt;
+                &lt;span class="work-sign" aria-hidden="true"&gt;+&lt;/span&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;table&gt;</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Таблица.</p>
+                        <p><span class="tech-label">Проще говоря</span>Данные в строках и столбцах.</p>
+                        <p><span class="tech-label">На этом сайте</span>Таблицы в учебных работах: операционные системы, процессоры, память.</p>
+                <pre class="code-block"><code>&lt;table&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;№&lt;/th&gt;
+                    &lt;th&gt;Файл / программа&lt;/th&gt;
+                    &lt;th&gt;Для чего предназначен&lt;/th&gt;
+                    &lt;th&gt;Почему можно удалить&lt;/th&gt;
+                &lt;/tr&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;form,&gt;  label, input</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Форма для отправки данных.</p>
+                        <p><span class="tech-label">Проще говоря</span>Поля для ввода и подписи к ним.</p>
+                        <p><span class="tech-label">На этом сайте</span>Форма обратной связи на странице «Контакты».</p>
+                <pre class="code-block"><code>&lt;form class="form reveal" id="contact-form" novalidate&gt;
+            &lt;div class="form-row"&gt;
+                &lt;div class="field"&gt;
+                    &lt;label class="field-required" for="contact-name"&gt;Имя&lt;/label&gt;
+                    &lt;input class="field-input" id="contact-name" name="name" type="text" maxlength="100" autocomplete="name"&gt;
+                    &lt;span class="field-error" id="contact-name-error" role="alert"&gt;&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="field"&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;button&gt;</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Кнопка.</p>
+                        <p><span class="tech-label">Проще говоря</span>Элемент, который запускает действие.</p>
+                        <p><span class="tech-label">На этом сайте</span>Переключатель светлой и тёмной темы в шапке.</p>
+                <pre class="code-block"><code>&lt;button class="icon-button" id="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false"&gt;☾&lt;/button&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;picture&gt;  и source</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Изображение с выбором формата.</p>
+                        <p><span class="tech-label">Проще говоря</span>Браузер берёт лёгкий WebP, а если он не поддерживается, обычный PNG или JPG.</p>
+                        <p><span class="tech-label">На этом сайте</span>Марки и скриншоты проектов.</p>
+                <pre class="code-block"><code>&lt;picture&gt;
+            &lt;source srcset="assets/images/design/stamp-rome.webp" type="image/webp"&gt;
+            &lt;img src="assets/images/design/stamp-rome.jpg" alt="Почтовая марка с видом на Колизей" width="560" height="580"&gt;
+        &lt;/picture&gt;</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">HTML-элемент</span>
+                        <h2 class="tech-name">&lt;footer&gt;</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Подвал страницы.</p>
+                        <p><span class="tech-label">Проще говоря</span>Нижняя часть с данными автора и ссылками.</p>
+                        <p><span class="tech-label">На этом сайте</span>Подвал всех страниц.</p>
+                <pre class="code-block"><code>&lt;footer class="footer"&gt;</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section-tint">
+            <div class="container">
+                <h2 id="css">CSS: <em>оформление</em></h2>
+                <p>16 свойств и правил. CSS отвечает за внешний вид и расположение.</p>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">display: flex</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Включает гибкую раскладку: дочерние элементы выстраиваются в ряд.</p>
+                        <p><span class="tech-label">Проще говоря</span>Элементы шапки стоят в строку и распределяются по краям.</p>
+                        <p><span class="tech-label">На этом сайте</span>Шапка сайта.</p>
+                <pre class="code-block"><code>.header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            min-height: var(--header-height);
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">grid-template-columns</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Задаёт столбцы сетки.</p>
+                        <p><span class="tech-label">Проще говоря</span>Раздел делится на две неравные колонки: узкая с заголовком и широкая с текстом.</p>
+                        <p><span class="tech-label">На этом сайте</span>Разделы «Обо мне», «Учебные работы» и другие на главной.</p>
+                <pre class="code-block"><code>.split {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: clamp(32px, 6vw, 96px);
+            align-items: start;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">gap</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Промежуток между элементами сетки или flex-ряда.</p>
+                        <p><span class="tech-label">Проще говоря</span>Расстояния между кнопками без лишних отступов у каждой.</p>
+                        <p><span class="tech-label">На этом сайте</span>Ряд кнопок на главном экране.</p>
+                <pre class="code-block"><code>.hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 30px;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">padding</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Внутренний отступ.</p>
+                        <p><span class="tech-label">Проще говоря</span>Воздух между текстом кнопки и её краем.</p>
+                        <p><span class="tech-label">На этом сайте</span>Кнопки по всему сайту.</p>
+                <pre class="code-block"><code>.button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 30px;
+            background: var(--button-bg);
+            border: 1.5px solid var(--button-text);
+            border-radius: var(--radius-pill);
+            color: var(--button-text);
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">font-family и font-size</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Шрифт и его размер. Функция clamp задаёт размер, который плавно растёт с шириной экрана.</p>
+                        <p><span class="tech-label">Проще говоря</span>Заголовок огромный на мониторе и умещается на телефоне.</p>
+                        <p><span class="tech-label">На этом сайте</span>Название CAMILLE.</p>
+                <pre class="code-block"><code>.hero-title {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            color: var(--heading);
+            font-size: clamp(3.3rem, 12.5vw, 11.5rem);
+            font-weight: 500;
+            line-height: 0.9;
+            letter-spacing: 0.01em;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">font-family: var(--font-accent)</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Подключение выразительного шрифта через переменную.</p>
+                        <p><span class="tech-label">Проще говоря</span>Курсивная Playfair под названием выделяется среди основного шрифта.</p>
+                        <p><span class="tech-label">На этом сайте</span>Курсивная строка на главной.</p>
+                <pre class="code-block"><code>.hero-script {
+            display: block;
+            margin: 0 0 24px;
+            color: var(--brick);
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.2;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">CSS-переменные и color</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Цвета хранятся в переменных, а темам достаточно подменить значения.</p>
+                        <p><span class="tech-label">Проще говоря</span>Один раз записали цвет и пользуемся им везде.</p>
+                        <p><span class="tech-label">На этом сайте</span>Переключение тёмной темы.</p>
+                <pre class="code-block"><code>:root[data-theme="dark"] {
+            --bg: var(--night);
+            --surface: #16244F;
+            --surface-strong: #1D2E63;
+            --text: var(--cream);
+            --text-muted: #B9C0DC;
+            --heading: var(--cobalt-light);
+            --accent: var(--lemon);
+            --accent-text: var(--cobalt-light);
+            --line: rgba(157, 176, 255, 0.5);
+            --line-soft: rgba(243, 238, 223, 0.2);
+            --button-bg: var(--lemon);
+            --button-text: var(--night);
+            --success: #8FD0B6;
+            --danger: #F0A0A0;
+            --ornament: var(--cobalt-light);
+            --code-bg: #0A1026;
+            --texture-opacity: 0.07;
+            --damask-opacity: 0.08;
+            --photo-filter: brightness(0.88);
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">background</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Фон элемента.</p>
+                        <p><span class="tech-label">Проще говоря</span>Заливка цветом, градиентом или картинкой.</p>
+                        <p><span class="tech-label">На этом сайте</span>Синяя полоса с цитатой.</p>
+                <pre class="code-block"><code>.quote-band {
+            position: relative;
+            padding: clamp(56px, 8vw, 110px) 0;
+            background: var(--cobalt);
+            color: var(--cream);
+            text-align: center;
+            overflow: hidden;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">border-radius</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Скругление углов.</p>
+                        <p><span class="tech-label">Проще говоря</span>Значение 999px превращает рамку в пилюлю.</p>
+                        <p><span class="tech-label">На этом сайте</span>Фильтры и теги.</p>
+                <pre class="code-block"><code>.chip {
+            display: inline-block;
+            padding: 6px 15px;
+            background: transparent;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-pill);
+            color: var(--text);
+            font: inherit;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">position: sticky</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Липкое позиционирование: элемент прокручивается вместе со страницей, пока не дойдёт до границы, и затем остаётся на месте.</p>
+                        <p><span class="tech-label">Проще говоря</span>Шапка всегда под рукой.</p>
+                        <p><span class="tech-label">На этом сайте</span>Шапка сайта.</p>
+                <pre class="code-block"><code>.header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: color-mix(in srgb, var(--bg) 80%, transparent);
+            backdrop-filter: blur(10px);
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">object-fit</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Как изображение вписывается в рамку.</p>
+                        <p><span class="tech-label">Проще говоря</span>Значение cover обрезает лишнее и сохраняет пропорции.</p>
+                        <p><span class="tech-label">На этом сайте</span>Портрет в арке.</p>
+                <pre class="code-block"><code>.portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 60%;
+            filter: var(--photo-filter);
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">transition</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Плавное изменение свойств.</p>
+                        <p><span class="tech-label">Проще говоря</span>Картинка плавно увеличивается при наведении, а не прыгает.</p>
+                        <p><span class="tech-label">На этом сайте</span>Карточки «Избранное».</p>
+                <pre class="code-block"><code>.feature-media img {
+            width: 100%;
+            transition: transform 0.6s ease;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">line-height</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Межстрочный интервал.</p>
+                        <p><span class="tech-label">Проще говоря</span>Чем больше значение, тем просторнее читается текст.</p>
+                        <p><span class="tech-label">На этом сайте</span>Весь основной текст.</p>
+                <pre class="code-block"><code>body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 1.0625rem;
+            line-height: 1.7;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">letter-spacing и text-transform</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Расстояние между буквами и регистр.</p>
+                        <p><span class="tech-label">Проще говоря</span>Мелкие надписи прописными с разреженными буквами выглядят по-журнальному.</p>
+                        <p><span class="tech-label">На этом сайте</span>Надписи над заголовками.</p>
+                <pre class="code-block"><code>.eyebrow {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: var(--text-muted);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">aspect-ratio</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Соотношение сторон блока.</p>
+                        <p><span class="tech-label">Проще говоря</span>Рамка портрета всегда 4 к 5, даже пока фото не добавлено.</p>
+                        <p><span class="tech-label">На этом сайте</span>Арка с портретом.</p>
+                <pre class="code-block"><code>.portrait {
+            position: relative;
+            z-index: 2;
+            margin: 0;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background: var(--surface-strong);
+            border: 2px solid var(--cobalt);
+            border-radius: var(--radius-arch);
+            box-shadow: 0 0 0 6px var(--bg), 0 0 0 7.5px var(--cobalt);
+        }</code></pre>
+                    </div>
+                </article>
+                <article class="tech-entry reveal">
+                    <div>
+                        <span class="tech-kind">CSS-свойство</span>
+                        <h2 class="tech-name">@media</h2>
+                    </div>
+                    <div class="tech-body">
+                        <p><span class="tech-label">Назначение</span>Правила для определённых условий, например для очень широких экранов.</p>
+                        <p><span class="tech-label">Проще говоря</span>Основа адаптивности: на мониторе шире 1600 пикселей контейнер и шрифт увеличиваются.</p>
+                        <p><span class="tech-label">На этом сайте</span>Файл responsive.css.</p>
+                <pre class="code-block"><code>@media (min-width: 1600px) {
+            :root {
+                --container: 1420px;
+            }
+
+            body {
+                font-size: 1.125rem;
+            }
+        }</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+</body>
+</html>

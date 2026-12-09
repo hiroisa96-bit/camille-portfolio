@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель владельца — CAMILLE</title>
+    <meta name="description" content="Панель управления данными сайта.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-admin hall-hero-short">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">Admin</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Для владельца</p>
+                    <h1>Панель <em>управления</em></h1>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="setup-box" id="admin-setup" hidden>
+                    <h3>База данных не подключена</h3>
+                    <p>Откройте файл js/config.js и вставьте адрес проекта Supabase и публичный ключ. Подробная инструкция в README.md.</p>
+                </div>
+
+                <div class="admin-wrap door-login" id="admin-login">
+                    <div class="door-image" aria-hidden="true">
+                        <picture>
+                            <source srcset="assets/images/design/door-blue.webp" type="image/webp">
+                            <img src="assets/images/design/door-blue.jpg" alt="" width="356" height="554" loading="lazy">
+                        </picture>
+                    </div>
+                    <form class="form" id="admin-login-form" novalidate>
+                        <div class="field">
+                            <label for="login-email">Почта владельца</label>
+                            <input class="field-input" id="login-email" type="email" autocomplete="username">
+                        </div>
+                        <div class="field">
+                            <label for="login-password">Пароль</label>
+                            <input class="field-input" id="login-password" type="password" autocomplete="current-password">
+                        </div>
+                        <div class="message-box" id="login-status" role="status" aria-live="polite"></div>
+                        <div>
+                            <button class="button door-handle" type="submit">Войти</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="admin-panel" hidden>
+                    <div class="admin-bar">
+                        <span>Вы вошли как <strong id="admin-email"></strong></span>
+                        <div class="admin-actions">
+                            <button class="button button-outline button-small" id="admin-refresh" type="button">Обновить данные</button>
+                            <button class="button button-outline button-small" id="admin-logout" type="button">Выйти</button>
+                        </div>
+                    </div>
+                    <div class="message-box" id="admin-status" role="status" aria-live="polite"></div>
+
+                    <div class="admin-panel">
+                        <h2>Сообщения</h2>
+                        <p class="results-note" id="messages-count">Сообщений: 0</p>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Дата</th>
+                                        <th>Имя</th>
+                                        <th>Почта</th>
+                                        <th>Тема</th>
+                                        <th>Текст</th>
+                                        <th>Статус</th>
+                                        <th>Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="messages-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="admin-panel">
+                        <h2>Словарь терминов</h2>
+                        <form class="form" id="term-form" novalidate>
+                            <input id="term-id" type="hidden">
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="term-name">Термин</label>
+                                    <input class="field-input" id="term-name" type="text" maxlength="80">
+                                </div>
+                                <div class="field">
+                                    <label for="term-category">Категория</label>
+                                    <select class="field-select" id="term-category">
+                                        <option value="HTML">HTML</option>
+                                        <option value="CSS">CSS</option>
+                                        <option value="JavaScript">JavaScript</option>
+                                        <option value="Дизайн">Дизайн</option>
+                                        <option value="База данных">База данных</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="term-description">Описание</label>
+                                <textarea class="field-textarea" id="term-description" maxlength="600"></textarea>
+                            </div>
+                            <div class="admin-actions">
+                                <button class="button" id="term-submit" type="submit">Добавить термин</button>
+                                <button class="button button-outline" id="term-cancel" type="button" hidden>Отмена</button>
+                            </div>
+                        </form>
+
+                        <p class="results-note" id="terms-count">Терминов: 0</p>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Термин</th>
+                                        <th>Категория</th>
+                                        <th>Описание</th>
+                                        <th>Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="terms-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+</body>
+</html>

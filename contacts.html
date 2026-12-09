@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — CAMILLE</title>
+    <meta name="description" content="Форма обратной связи: сообщение сохраняется в базе данных.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-contacts">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">Guestbook</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Контакты</p>
+                    <h1>Напишите <em>мне</em></h1>
+                    <p class="hall-hero-lead">
+                        Вопрос, идея или отзыв о сайте: сообщение попадёт владельцу
+                        портфолио.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="postcard reveal">
+                    <div class="postcard-letter">
+                        <form class="form reveal" id="contact-form" novalidate>
+                            <div class="form-row">
+                                <div class="field">
+                                    <label class="field-required" for="contact-name">Имя</label>
+                                    <input class="field-input" id="contact-name" name="name" type="text" maxlength="100" autocomplete="name">
+                                    <span class="field-error" id="contact-name-error" role="alert"></span>
+                                </div>
+                                <div class="field">
+                                    <label class="field-required" for="contact-email">Электронная почта</label>
+                                    <input class="field-input" id="contact-email" name="email" type="email" maxlength="200" autocomplete="email">
+                                    <span class="field-error" id="contact-email-error" role="alert"></span>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label class="field-required" for="contact-subject">Тема обращения</label>
+                                <select class="field-select" id="contact-subject" name="subject">
+                                    <option value="">Выберите тему</option>
+                                    <option value="Вопрос по проекту">Вопрос по проекту</option>
+                                    <option value="Сотрудничество">Сотрудничество</option>
+                                    <option value="Отзыв о сайте">Отзыв о сайте</option>
+                                    <option value="Другое">Другое</option>
+                                </select>
+                                <span class="field-error" id="contact-subject-error" role="alert"></span>
+                            </div>
+
+                            <div class="field">
+                                <label class="field-required" for="contact-message">Сообщение</label>
+                                <textarea class="field-textarea" id="contact-message" name="message" maxlength="2000"></textarea>
+                                <span class="field-error" id="contact-message-error" role="alert"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="contact-extra">Дополнительно (необязательно)</label>
+                                <input class="field-input" id="contact-extra" name="extra" type="text" maxlength="500">
+                            </div>
+
+                            <div class="visually-hidden" aria-hidden="true">
+                                <label for="contact-website">Не заполняйте это поле</label>
+                                <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                            </div>
+
+                            <div class="message-box" id="contact-status" role="status" aria-live="polite"></div>
+                            <div>
+                                <button class="button" id="contact-submit" type="submit">Отправить сообщение</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <aside class="postcard-side">
+                        <div class="postcard-stamps" aria-hidden="true">
+                            <div class="stamp">
+                                <div class="stamp-inner">
+                                <picture>
+                                    <source srcset="assets/images/design/stamp-venice-letter.webp" type="image/webp">
+                                    <img src="assets/images/design/stamp-venice-letter.jpg" alt="Старая марка с Венецией на конверте" width="420" height="600" loading="lazy">
+                                </picture>
+                                </div>
+                            </div>
+                            <div class="stamp">
+                                <div class="stamp-inner">
+                                <picture>
+                                    <source srcset="assets/images/design/stamp-oranges.webp" type="image/webp">
+                                    <img src="assets/images/design/stamp-oranges.jpg" alt="Почтовая марка с апельсинами" width="233" height="335" loading="lazy">
+                                </picture>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="postcard-postmark" aria-hidden="true"></div>
+                        <div class="postcard-address">
+                            <p>Кому: владельцу портфолио</p>
+                            <p>Куда: в базу данных сайта</p>
+                            <p>Видно: только владельцу</p>
+                        </div>
+                        <p>Поля, отмеченные звёздочкой, обязательны. Адрес почты нужен только для ответа и нигде не публикуется.</p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+</body>
+</html>

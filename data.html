@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Данные и интерактивность — CAMILLE</title>
+    <meta name="description" content="Словарь терминов из базы данных Supabase с поиском, фильтром и сортировкой.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-data">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">Data</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Данные и интерактивность</p>
+                    <h1>Настоящая <em>база данных</em></h1>
+                    <p class="hall-hero-lead">
+                        Словарь ниже не записан в HTML: страница запрашивает записи из базы
+                        данных Supabase. Владелец сайта добавляет, меняет и удаляет их в
+                        защищённой панели.
+                    </p>
+                    <div class="hall-hero-actions">
+                        <a class="button" href="#glossary">К словарю →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="glossary">
+            <div class="container">
+                <div class="data-toolbar">
+                    <div class="field">
+                        <label for="glossary-search">Поиск</label>
+                        <input class="field-input" id="glossary-search" type="search" placeholder="Например: flex, API, иерархия" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label for="glossary-category">Категория</label>
+                        <select class="field-select" id="glossary-category">
+                            <option value="all">Все категории</option>
+                            <option value="HTML">HTML</option>
+                            <option value="CSS">CSS</option>
+                            <option value="JavaScript">JavaScript</option>
+                            <option value="Дизайн">Дизайн</option>
+                            <option value="База данных">База данных</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="glossary-sort">Сортировка</label>
+                        <select class="field-select" id="glossary-sort">
+                            <option value="az">По алфавиту (А–Я)</option>
+                            <option value="za">По алфавиту (Я–А)</option>
+                            <option value="new">Сначала новые</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="message-box" id="glossary-status" role="status" aria-live="polite"></div>
+                <ul class="data-list" id="glossary-list"></ul>
+            </div>
+        </section>
+
+        <section class="section section-tint">
+            <div class="container">
+                <span class="eyebrow">Как это устроено</span>
+                <h2>Операции <em>с данными</em></h2>
+                <div class="table-wrap reveal">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Операция</th>
+                                <th>HTTP-запрос</th>
+                                <th>Функция</th>
+                                <th>Кто может</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Получение словаря</td><td>GET</td><td>getTerms()</td><td>Любой посетитель</td></tr>
+                            <tr><td>Добавление термина</td><td>POST</td><td>addTerm()</td><td>Только владелец</td></tr>
+                            <tr><td>Обновление термина</td><td>PATCH</td><td>updateTerm()</td><td>Только владелец</td></tr>
+                            <tr><td>Удаление термина</td><td>DELETE</td><td>deleteTerm()</td><td>Только владелец</td></tr>
+                            <tr><td>Отправка сообщения</td><td>POST</td><td>addMessage()</td><td>Любой посетитель (только добавление)</td></tr>
+                            <tr><td>Чтение, статус и удаление сообщений</td><td>GET, PATCH, DELETE</td><td>getMessages(), updateMessage(), deleteMessage()</td><td>Только владелец</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>
+                    Защита работает на стороне сервера: в базе включён Row Level Security. Сообщения
+                    посетителей никогда не показываются на сайте, а в браузере нет секретных ключей.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+</body>
+</html>

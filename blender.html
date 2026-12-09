@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blender: Музыкальная студия — CAMILLE</title>
+    <meta name="description" content="3D-сцена «Музыкальная студия» в Blender: рабочая зона и кабина звукозаписи.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-blender">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">Blender</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Blender · 3D-моделирование</p>
+                    <h1>Музыкальная <em>студия</em></h1>
+                    <p class="hall-hero-lead">
+                        Трёхмерная сцена домашней студии звукозаписи: рабочая зона с
+                        компьютером и инструментами и отдельная кабина для записи вокала за
+                        стеклянной перегородкой.
+                    </p>
+                    <div class="hall-hero-actions">
+                        <a class="button" href="#render">Смотреть сцену →</a>
+                        <a class="button button-outline" href="assets/blender/MusicStudio_final2.blend" download>Скачать .blend</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="render">
+            <div class="container">
+                <figure class="arch-frame reveal">
+                    <picture>
+                        <source srcset="assets/images/blender/music-studio-render.webp" type="image/webp">
+                        <img class="zoomable" src="assets/images/blender/music-studio-render.png" alt="Музыкальная студия в Blender, общий вид сверху: слева рабочая зона со столом, креслом и гитарой, справа кабина для записи с микрофоном и табуретом" width="1030" height="590">
+                    </picture>
+                    <figcaption>Общий вид сцены: рабочая зона слева, кабина для записи справа.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section section-tint">
+            <div class="container split">
+                <div class="reveal">
+                    <span class="eyebrow">О проекте</span>
+                    <h2>Что <em>внутри</em></h2>
+                </div>
+                <div class="about-text reveal">
+                    <p class="lead">
+                        Сцена собрана из отдельных объектов: от стен, пола и окна до клавиш синтезатора,
+                        винила на проигрывателе и книг на полках.
+                    </p>
+                    <p>
+                        <strong>Рабочая зона.</strong> Стол с монитором, системным блоком, клавиатурой и мышью,
+                        студийные мониторы, кресло на колёсиках, комод, акустические панели на стене,
+                        настенные полки с книгами, гитара на стойке, синтезатор на стойке, проигрыватель
+                        с пластинками, лампа, растения, шторы и окно.
+                    </p>
+                    <p>
+                        <strong>Кабина записи.</strong> Отделена стеклянной перегородкой с дверью. Внутри
+                        микрофон на стойке с поп-фильтром, табурет, ковёр, акустические клинья на стенах,
+                        крючок с наушниками.
+                    </p>
+                    <p>
+                        <strong>Цель работы.</strong> Создать законченную трёхмерную сцену интерьера с материалами,
+                        освещением и несколькими камерами и показать её с разных ракурсов.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <span class="eyebrow">Сцена в цифрах</span>
+                <h2>Состав <em>файла</em></h2>
+                <div class="spec-grid reveal">
+                    <div class="spec">
+                        <span class="spec-number">≈290</span>
+                        <span class="spec-label">объектов в сцене</span>
+                    </div>
+                    <div class="spec">
+                        <span class="spec-number">≈30</span>
+                        <span class="spec-label">материалов</span>
+                    </div>
+                    <div class="spec">
+                        <span class="spec-number">7</span>
+                        <span class="spec-label">источников света</span>
+                    </div>
+                    <div class="spec">
+                        <span class="spec-number">5</span>
+                        <span class="spec-label">камер</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-tint">
+            <div class="container split">
+                <div class="reveal">
+                    <span class="eyebrow">Ракурсы</span>
+                    <h2>Четыре <em>вида</em></h2>
+                    <p>
+                        Окно Blender в режиме «Планировка»: вид сверху, пользовательская перспектива,
+                        вид спереди и вид справа. Сверху хорошо читается план двух зон, спереди видно
+                        оформление стены и расположение мебели.
+                    </p>
+                    <div class="stamp about-stamp">
+                        <div class="stamp-inner">
+                            <picture>
+                                <source srcset="assets/images/design/arch-obidos.webp" type="image/webp">
+                                <img src="assets/images/design/arch-obidos.jpg" alt="Арка, облицованная синей плиткой, с балконом" width="351" height="351" loading="lazy">
+                            </picture>
+                        </div>
+                    </div>
+                </div>
+                <figure class="media-frame reveal">
+                    <picture>
+                        <source srcset="assets/images/blender/music-studio-four-views.webp" type="image/webp">
+                        <img class="zoomable" src="assets/images/blender/music-studio-four-views.png" alt="Окно Blender с четырьмя видами сцены: сверху, пользовательская перспектива, спереди и справа" width="1571" height="1004" loading="lazy">
+                    </picture>
+                    <figcaption>Виды сверху, в перспективе, спереди и справа.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container split">
+                <div class="reveal">
+                    <span class="eyebrow">Этапы работы</span>
+                    <h2>Из чего <em>собрана</em> сцена</h2>
+                </div>
+                <ol class="stage-list reveal">
+                    <li><span><strong>Планировка.</strong> Помещение разделено на две зоны: рабочую комнату и кабину записи с перегородкой из стекла, стоек и нижних панелей.</span></li>
+                    <li><span><strong>Оболочка.</strong> Стены, пол из паркета, плинтусы, окно с рамой и подоконником, дверь.</span></li>
+                    <li><span><strong>Мебель и оборудование.</strong> Стол, кресло, комод, полки, стойки, компьютер, мониторы, акустические системы, синтезатор, проигрыватель, гитара, микрофон.</span></li>
+                    <li><span><strong>Декор.</strong> Растения, шторы, книги, пластинки, постер, рамка, кружка, свеча, ваза, акустические панели.</span></li>
+                    <li><span><strong>Материалы.</strong> Дерево, ткань, стекло, металл, керамика, пластик, листва, винил и светящиеся материалы.</span></li>
+                    <li><span><strong>Свет и камеры.</strong> Источники света для стола, окна и кабины, светодиодные ленты, пять камер для разных ракурсов.</span></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section section-tint">
+            <div class="container">
+                <div class="split">
+                    <div class="reveal">
+                        <span class="eyebrow">Инструменты Blender</span>
+                        <h2>Что <em>использовано</em></h2>
+                        <p>Перечень составлен по содержимому файла сцены.</p>
+                    </div>
+                    <div class="reveal">
+                        <ul class="tag-cloud">
+                            <li class="chip">Модификатор Bevel (фаски)</li>
+                            <li class="chip">Модификатор Solidify (толщина)</li>
+                            <li class="chip">Материалы Principled BSDF</li>
+                            <li class="chip">Эмиссионные материалы</li>
+                            <li class="chip">Источники света</li>
+                            <li class="chip">Камеры</li>
+                            <li class="chip">Коллекция сцены</li>
+                            <li class="chip">Рендер EEVEE</li>
+                        </ul>
+                        <dl class="facts-dl">
+                            <dt>Материалы</dt>
+                            <dd>
+                                Паркет (Floor_Oak), орех (Wood_Walnut), дерево гитары (Wood_Guitar), ткань штор,
+                                ковра и акустических панелей, прозрачное стекло, латунь и тёмный металл, белая
+                                керамика, матовый пластик, пластик клавиш, чёрный винил, поролон, листва,
+                                терракотовый горшок, тёмный грунт, стены в синих тонах (Wall_Navy, Wall_Slate),
+                                обложки книг четырёх цветов.
+                            </dd>
+                            <dt>Светящиеся материалы</dt>
+                            <dd>Светодиодные ленты голубого, тёплого и пурпурного оттенков (LED_Cyan, LED_Warm, LED_Magenta) и экран монитора (Screen_Emissive).</dd>
+                            <dt>Освещение</dt>
+                            <dd>
+                                Семь источников: основной свет спереди (Light_Key_Front), заполняющий тёплый,
+                                холодный свет окна, лампа на столе, три источника для кабины записи
+                                (Light_Booth_Front, Light_Booth_Mic, Light_Booth_Warm).
+                            </dd>
+                            <dt>Камеры</dt>
+                            <dd>Cam_Overview (общий план), Cam_Desk (рабочий стол), Cam_Instruments (инструменты), Cam_Booth (кабина), Cam_Detail (детали).</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container split">
+                <div class="reveal">
+                    <span class="eyebrow">Результат</span>
+                    <h2>Готовая <em>сцена</em></h2>
+                </div>
+                <div class="reveal">
+                    <p class="lead">
+                        Получилась цельная интерьерная сцена в тёмно-синей гамме с тёплым паркетом
+                        и цветными светодиодными акцентами.
+                    </p>
+                    <p>Файл проекта можно скачать и открыть в Blender.</p>
+                    <a class="button" href="assets/blender/MusicStudio_final2.blend" download>Скачать .blend</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+</body>
+</html>

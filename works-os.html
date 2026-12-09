@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Операционные системы и программное обеспечение — CAMILLE</title>
+    <meta name="description" content="Установка и настройка систем, драйверы, прикладные программы, лицензирование и виртуальные машины.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-works-os hall-hero-compact hall-hero-framed">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <a href="works.html">Works</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">II</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Учебные работы · II</p>
+                    <h1>Операционные системы и программное обеспечение</h1>
+                    <p class="hall-hero-lead">
+                        Установка и настройка систем, драйверы, прикладные программы,
+                        лицензирование и виртуальные машины.
+                    </p>
+                    <div class="theme-switcher">
+                        <button class="button button-small" id="toggle-all" type="button" data-state="closed">Развернуть все</button>
+                        <a class="button button-outline button-small" href="works.html">Все работы</a>
+                    </div>
+                </div>
+
+                <figure class="plate hall-hero-frame">
+                    <picture>
+                    <source srcset="assets/images/design/facade-porto.webp" type="image/webp">
+                    <img src="assets/images/design/facade-porto.jpg" alt="Фасад, облицованный синей плиткой азулежу, с двумя окнами" width="730" height="550">
+                    </picture>
+                    <span class="plate-caption">Tav. II · Porto, azulejo</span>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <article>
+                    <details class="work" id="work-01">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Проверить и выписать, какие файлы и программы можно удалить</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Программное обеспечение</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Важно:</strong> ничего не удаляется. Выполняется только осмотр и запись. Ниже образец заполнения; перед сдачей его нужно сверить с тем, что реально найдено на компьютере.</p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>№</th>
+                                            <th>Файл / программа</th>
+                                            <th>Для чего предназначен</th>
+                                            <th>Почему можно удалить</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Временные файлы в папке Temp (расширения .tmp, ~$*)</td>
+                                            <td>Программы хранят в них промежуточные данные во время работы</td>
+                                            <td>После закрытия программы не нужны, занимают место</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Кэш браузера (временные файлы интернета)</td>
+                                            <td>Ускоряет повторную загрузку сайтов</td>
+                                            <td>Создаётся заново, место занимает зря</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Содержимое «Корзины»</td>
+                                            <td>Хранит удалённые файлы до окончательной очистки</td>
+                                            <td>Файлы уже признаны ненужными</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Старые установщики в «Загрузках» (.exe, .msi)</td>
+                                            <td>Использовались для установки программ</td>
+                                            <td>Программа уже установлена, установщик не нужен</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Дубликаты пользовательских файлов (например, «Реферат (копия).docx»)</td>
+                                            <td>Случайные копии документов</td>
+                                            <td>Дублируют оригинал</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Резервные и черновые файлы (.bak, .old) старых работ</td>
+                                            <td>Страховочные копии документов</td>
+                                            <td>Устарели, если есть актуальная версия</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Неиспользуемые программы (игры, лишние панели браузера, демо-версии)</td>
+                                            <td>Развлечение, реклама, ознакомление</td>
+                                            <td>Не нужны для учёбы, нагружают систему</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Ярлыки на несуществующие программы и файлы</td>
+                                            <td>Быстрый запуск</td>
+                                            <td>Ссылаются на удалённый объект и не работают</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Личные файлы прошлых пользователей (фото, видео, музыка)</td>
+                                            <td>Личные данные</td>
+                                            <td>Не относятся к учебному процессу (только с разрешения преподавателя)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Что удалять нельзя:</strong> системные папки (Windows, Program Files, System32), драйверы, антивирус, офисные пакеты и учебное ПО (по списку колледжа), файлы с неизвестным назначением.</p>
+                            <p><strong>Вывод.</strong> Лишними чаще всего оказываются временные файлы, кэш, старые установщики, дубликаты и неиспользуемые программы. Системные файлы и учебное ПО остаются нетронутыми.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-13">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Проверить и удалить ненужные файлы с учебных компьютеров</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Программное обеспечение</span>
+                        </div>
+                        <div class="work-body">
+                            <p>Это реальная очистка, поэтому действовать нужно осторожно. Ниже безопасная последовательность.</p>
+                            <p><strong>Перед началом:</strong></p>
+                            <ol class="steps">
+                                <li>Получить <strong>разрешение преподавателя или администратора</strong> учебных компьютеров и уточнить, что можно удалять.</li>
+                                <li>Изучить правила кабинета и список обязательного учебного ПО.</li>
+                            </ol>
+                            <p><strong>Различайте файлы:</strong></p>
+                            <ul class="list">
+                                <li><strong>Пользовательские</strong> (документы, загрузки, фото). Удалять можно, если они ненужные и это разрешено.</li>
+                                <li><strong>Системные и служебные</strong> (папки Windows, драйверы, программы). <strong>Не трогать:</strong> ими занимается администратор.</li>
+                            </ul>
+                            <p><strong>Порядок действий:</strong></p>
+                            <ol class="steps">
+                                <li>Просмотреть «Загрузки», «Рабочий стол», «Документы» и найти кандидатов на удаление.</li>
+                                <li><strong>Открыть и проверить содержимое</strong> файла или папки. Если непонятно, что это, не удалять.</li>
+                                <li>Убедиться, что файл не нужен другим (например, лабораторные работы); при необходимости скопировать его на накопитель.</li>
+                                <li>Удалить пользовательские ненужные файлы: дубликаты, временные файлы, старые установщики.</li>
+                                <li>Для временных файлов использовать штатное средство Windows («Очистка диска» или «Параметры → Система → Память»), выбирая только понятные пункты.</li>
+                                <li>Очистить «Корзину» после проверки.</li>
+                                <li>Деинсталлировать ненужные программы только через «Программы и компоненты» и только с разрешения.</li>
+                                <li>Перезагрузить компьютер, убедиться, что всё работает.</li>
+                                <li>Сообщить преподавателю о результатах.</li>
+                            </ol>
+                            <p><strong>Не делать:</strong> не удалять файлы из системных папок, не использовать «чистильщики реестра», не удалять незнакомые программы и драйверы.</p>
+                            <!-- МЕСТО ПОД ФОТО: slot-02. Файл: assets/images/works/slot-02-file-cleanup.png (или .jpg / .jpeg). Расширение укажите в js/photo-slots.js -->
+                            <figure class="shot-slot" data-photo-slot="slot-02">
+                                <div class="shot-slot-placeholder">
+                                    <span class="shot-slot-plus">+</span>
+                                    <span class="shot-slot-title">Добавить скриншот</span>
+                                    <span class="shot-slot-file">slot-02-file-cleanup</span>
+                                </div>
+                                <figcaption>Скриншот очистки временных файлов. Относится к работе «Проверить и удалить ненужные файлы с учебных компьютеров».</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-27">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Сравнительная таблица основных операционных систем</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Операционные системы</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Параметр</th>
+                                            <th>Windows 11</th>
+                                            <th>Windows 10</th>
+                                            <th>macOS</th>
+                                            <th>Linux (на примере Ubuntu)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Разработчик</td>
+                                            <td>Microsoft</td>
+                                            <td>Microsoft</td>
+                                            <td>Apple</td>
+                                            <td>Сообщество и компании (Ubuntu: Canonical)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Лицензия</td>
+                                            <td>Платная (обычно входит в цену ПК)</td>
+                                            <td>Платная</td>
+                                            <td>Входит в цену устройства Apple</td>
+                                            <td>Свободная и бесплатная</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Устройства</td>
+                                            <td>ПК и ноутбуки, соответствующие требованиям</td>
+                                            <td>ПК и ноутбуки</td>
+                                            <td>Только компьютеры Apple</td>
+                                            <td>Почти любые ПК, серверы, мини-ПК</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Интерфейс</td>
+                                            <td>Современный, меню «Пуск» по центру</td>
+                                            <td>Классический «Пуск» с плитками</td>
+                                            <td>Строка меню и Dock</td>
+                                            <td>Зависит от оболочки (GNOME, KDE, Cinnamon)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Программы и игры</td>
+                                            <td>Самый широкий выбор</td>
+                                            <td>Самый широкий выбор</td>
+                                            <td>Много профессиональных программ, меньше игр</td>
+                                            <td>Много свободных программ; часть Windows-программ работает через Wine</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Безопасность</td>
+                                            <td>Защитник Windows, TPM, Secure Boot</td>
+                                            <td>Защитник Windows</td>
+                                            <td>Встроенные механизмы защиты, проверка приложений</td>
+                                            <td>Разграничение прав, быстрые обновления; вирусов меньше, но не ноль</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Поддержка</td>
+                                            <td>Обновляется</td>
+                                            <td>Обычная поддержка завершилась 14.10.2025; дальше только платная программа расширенных обновлений</td>
+                                            <td>Обновляется для поддерживаемых моделей</td>
+                                            <td>Зависит от выпуска (у LTS-версий Ubuntu обновления в течение 5 лет)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Для кого удобно</td>
+                                            <td>Большинство пользователей, офис, учёба, игры</td>
+                                            <td>Старые ПК, не подходящие для Windows 11 (с ограничениями по поддержке)</td>
+                                            <td>Дизайнеры, разработчики, пользователи Apple</td>
+                                            <td>Разработчики, администраторы, старые ПК, те, кто хочет бесплатную систему</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод.</strong> Для учёбы и офиса чаще всего выбирают Windows 11, для разработки и серверов подходит Linux, macOS привязана к технике Apple.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-28">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Схема основных функций операционной системы</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Операционные системы</span>
+                            <span class="work-tag">Формат: схема и таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="schema">
+                                <div class="schema-title">ОПЕРАЦИОННАЯ СИСТЕМА</div>
+                                <div class="schema-grid cols-3">
+                                    <div class="schema-cell">Управление процессами и процессором</div>
+                                    <div class="schema-cell">Управление оперативной памятью</div>
+                                    <div class="schema-cell">Управление файлами и файловой системой</div>
+                                    <div class="schema-cell">Управление устройствами (драйверы)</div>
+                                    <div class="schema-cell">Пользовательский интерфейс (графический и командная строка)</div>
+                                    <div class="schema-cell">Безопасность и учётные записи</div>
+                                    <div class="schema-cell">Сетевые функции</div>
+                                    <div class="schema-cell">Запуск и загрузка системы</div>
+                                    <div class="schema-cell">Системные утилиты и обслуживание</div>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Функция</th>
+                                            <th>Что делает</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Процессы и процессор</td>
+                                            <td>Запускает программы, распределяет время процессора между ними, завершает зависшие задачи</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Память</td>
+                                            <td>Выделяет оперативную память программам, использует файл подкачки, не даёт программам мешать друг другу</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Файлы</td>
+                                            <td>Хранит данные в виде файлов и папок на накопителе, контролирует доступ к ним</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Устройства</td>
+                                            <td>Через драйверы связывает программы с оборудованием: принтером, видеокартой, мышью</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Интерфейс</td>
+                                            <td>Позволяет пользователю работать с ПК: окна, меню, значки, командная строка</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Безопасность</td>
+                                            <td>Учётные записи, пароли, права доступа, брандмауэр, защита от вредоносного ПО</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Сеть</td>
+                                            <td>Подключение к Wi-Fi и Ethernet, доступ в интернет, общие папки</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Загрузка</td>
+                                            <td>Загрузчик запускает ядро системы после включения питания и проверки оборудования</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Утилиты</td>
+                                            <td>Диспетчер задач, проверка диска, обновления, восстановление</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-29">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Таблица системных требований современных операционных систем</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Операционные системы</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Требование</th>
+                                            <th>Windows 11</th>
+                                            <th>Windows 10</th>
+                                            <th>Ubuntu Desktop 24.04 LTS</th>
+                                            <th>macOS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Процессор</td>
+                                            <td>1 ГГц и выше, 2 и более ядер, 64-бит, из списка совместимых</td>
+                                            <td>1 ГГц и выше</td>
+                                            <td>2 ГГц, двухъядерный</td>
+                                            <td>Зависит от модели Mac (Apple Silicon или поддерживаемый Intel)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Оперативная память</td>
+                                            <td>4 ГБ</td>
+                                            <td>1 ГБ (32 бит) или 2 ГБ (64 бит)</td>
+                                            <td>4 ГБ</td>
+                                            <td>Зависит от версии и модели</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Место на диске</td>
+                                            <td>64 ГБ</td>
+                                            <td>16 ГБ (32 бит) или 32 ГБ (64 бит)</td>
+                                            <td>25 ГБ</td>
+                                            <td>Зависит от версии</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Прошивка</td>
+                                            <td>UEFI с поддержкой Secure Boot</td>
+                                            <td>BIOS или UEFI</td>
+                                            <td>BIOS или UEFI</td>
+                                            <td>Только на компьютерах Apple</td>
+                                        </tr>
+                                        <tr>
+                                            <td>TPM</td>
+                                            <td>Версия 2.0</td>
+                                            <td>Не обязателен</td>
+                                            <td>Не обязателен</td>
+                                            <td>Не используется в таком виде</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Видео</td>
+                                            <td>DirectX 12, драйвер WDDM 2.0</td>
+                                            <td>DirectX 9, драйвер WDDM 1.0</td>
+                                            <td>Экран 1024×768</td>
+                                            <td>Встроенное в Mac</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Дисплей</td>
+                                            <td>Диагональ более 9 дюймов, HD (720p)</td>
+                                            <td>800×600</td>
+                                            <td>1024×768</td>
+                                            <td>Встроенный или внешний</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="notice">
+                                Это минимальные требования. Для комфортной работы с Windows 11 лучше 8 ГБ ОЗУ и SSD. Для macOS проверяйте список совместимых моделей на сайте apple.com.
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-30">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Алгоритм подготовки персонального компьютера к установке операционной системы</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Установка и настройка ОС</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <ol class="steps">
+                                <li>Определить, какая система нужна, и сверить с ней системные требования (см. работу «Системные требования операционных систем»).</li>
+                                <li>Сохранить важные данные на внешний накопитель или в облако. Установка с форматированием диска удалит всё.</li>
+                                <li>Записать ключ или проверить цифровую лицензию, если она нужна.</li>
+                                <li>Проверить оборудование: оперативная память, накопитель (S.M.A.R.T.), температура, надёжность питания. Для ноутбука подключить зарядное устройство.</li>
+                                <li>Скачать установочный образ только с официального сайта разработчика.</li>
+                                <li>Сверить контрольную сумму образа, если она указана на сайте.</li>
+                                <li>Создать загрузочный USB-накопитель (см. работу «Создание загрузочного USB-накопителя»).</li>
+                                <li>Заранее скачать драйверы сети и чипсета на отдельную флешку.</li>
+                                <li>Отключить лишние устройства: внешние диски, принтер, второй накопитель, чтобы не выбрать не тот диск.</li>
+                                <li>Войти в BIOS/UEFI и настроить параметры (см. работу «Параметры BIOS и UEFI»).</li>
+                                <li>Выбрать режим установки: чистая установка или обновление поверх старой системы.</li>
+                                <li>Начать установку.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-31">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Сравнительная характеристика способов установки операционных систем</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Установка и настройка ОС</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Способ</th>
+                                            <th>Как работает</th>
+                                            <th>Плюсы</th>
+                                            <th>Минусы</th>
+                                            <th>Когда применяют</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>С USB-накопителя</td>
+                                            <td>Загрузка с флешки с установочным образом</td>
+                                            <td>Быстро, дёшево, подходит почти всем ПК</td>
+                                            <td>Нужна флешка и настройка BIOS</td>
+                                            <td>Основной способ для одного ПК</td>
+                                        </tr>
+                                        <tr>
+                                            <td>С DVD-диска</td>
+                                            <td>Загрузка с оптического диска</td>
+                                            <td>Привычный способ</td>
+                                            <td>Медленно, приводов всё меньше</td>
+                                            <td>На старых ПК с приводом</td>
+                                        </tr>
+                                        <tr>
+                                            <td>По сети (PXE)</td>
+                                            <td>ПК загружает установщик с сервера</td>
+                                            <td>Можно ставить на десятки ПК без носителей</td>
+                                            <td>Нужны сервер и настроенная сеть</td>
+                                            <td>Компьютерные классы, организации</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Из образа в виртуальной машине</td>
+                                            <td>Образ ISO подключается к ВМ</td>
+                                            <td>Безопасно, не затрагивает основной диск</td>
+                                            <td>Работает медленнее настоящего ПК</td>
+                                            <td>Обучение и тестирование</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Обновление поверх старой системы</td>
+                                            <td>Запуск установщика из работающей системы</td>
+                                            <td>Сохраняются программы и файлы</td>
+                                            <td>Могут остаться старые ошибки</td>
+                                            <td>Переход на новую версию Windows</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Развёртывание готового образа</td>
+                                            <td>На диск копируется заранее настроенный образ</td>
+                                            <td>Очень быстро, одинаковые настройки</td>
+                                            <td>Нужен эталонный образ и инструменты</td>
+                                            <td>Массовая установка в организациях</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-32">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Инструкция по созданию загрузочного USB-накопителя</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Установка и настройка ОС</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Что нужно:</strong> флешка не менее 8 ГБ (все данные на ней будут удалены), ПК с интернетом, права администратора.</p>
+                            <p><strong>Способ 1. Windows через средство создания носителя Microsoft (Media Creation Tool):</strong></p>
+                            <ol class="steps">
+                                <li>Сохранить с флешки нужные файлы.</li>
+                                <li>Скачать средство создания носителя с официального сайта microsoft.com и запустить его.</li>
+                                <li>Принять условия лицензии, выбрать язык, выпуск и архитектуру (по умолчанию подходят рекомендуемые параметры).</li>
+                                <li>Выбрать «USB-устройство флэш-памяти» и указать нужную флешку.</li>
+                                <li>Дождаться загрузки и записи. Нажать «Готово».</li>
+                            </ol>
+                            <p><strong>Способ 2. Через программу Rufus (подходит и для Windows, и для Linux):</strong></p>
+                            <ol class="steps">
+                                <li>Скачать Rufus с официального сайта rufus.ie и образ ISO с сайта разработчика системы.</li>
+                                <li>Запустить Rufus, в списке «Устройство» выбрать флешку.</li>
+                                <li>Нажать «Выбрать» и указать файл ISO.</li>
+                                <li>Выбрать схему раздела: GPT для UEFI или MBR для старого BIOS. Файловая система выбирается автоматически.</li>
+                                <li>Нажать «Старт», подтвердить удаление данных и дождаться завершения.</li>
+                            </ol>
+                            <p><strong>Проверка:</strong> флешка должна определяться с файлами установщика. Реальная проверка выполняется загрузкой компьютера с неё.</p>
+                            <p><strong>Загрузка с флешки:</strong> вставить накопитель, перезагрузить ПК и при запуске нажать клавишу вызова меню загрузки (часто F12, F11, Esc или F8, зависит от производителя) либо выставить порядок загрузки в BIOS/UEFI.</p>
+                            <div class="notice warning">
+                                Не используйте образы с неофициальных сайтов и торрентов: в них могут быть вредоносные программы.
+                            </div>
+                            <!-- МЕСТО ПОД ФОТО: slot-04. Файл: assets/images/works/slot-04-bootable-usb.png (или .jpg / .jpeg). Расширение укажите в js/photo-slots.js -->
+                            <figure class="shot-slot" data-photo-slot="slot-04">
+                                <div class="shot-slot-placeholder">
+                                    <span class="shot-slot-plus">+</span>
+                                    <span class="shot-slot-title">Добавить скриншот</span>
+                                    <span class="shot-slot-file">slot-04-bootable-usb</span>
+                                </div>
+                                <figcaption>Скриншот создания загрузочной флешки. Относится к работе «Инструкция по созданию загрузочного USB-накопителя».</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-33">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Перечень основных параметров BIOS и UEFI, используемых при установке операционной системы</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Установка и настройка ОС</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Параметр</th>
+                                            <th>Что означает</th>
+                                            <th>Что обычно задают при установке</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Boot Mode (UEFI / Legacy, CSM)</td>
+                                            <td>Режим загрузки</td>
+                                            <td>UEFI для современных систем (Windows 11 требует UEFI)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Boot Priority / Boot Option</td>
+                                            <td>Порядок загрузки устройств</td>
+                                            <td>Первым выбрать флешку, после установки вернуть системный диск</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Boot Menu</td>
+                                            <td>Разовый выбор устройства загрузки клавишей при старте</td>
+                                            <td>Удобно, чтобы не менять порядок в BIOS</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Secure Boot</td>
+                                            <td>Защита от загрузки неподписанных загрузчиков</td>
+                                            <td>Включён для Windows 11; для некоторых дистрибутивов Linux может понадобиться особая настройка</td>
+                                        </tr>
+                                        <tr>
+                                            <td>SATA Mode (AHCI / RAID)</td>
+                                            <td>Режим работы контроллера накопителей</td>
+                                            <td>AHCI; режим RAID или Intel RST/VMD требует драйвера при установке</td>
+                                        </tr>
+                                        <tr>
+                                            <td>TPM (fTPM / PTT)</td>
+                                            <td>Доверенный модуль платформы</td>
+                                            <td>Включить для Windows 11</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Virtualization (VT-x / SVM)</td>
+                                            <td>Аппаратная виртуализация</td>
+                                            <td>Включить, если планируется работа с виртуальными машинами</td>
+                                        </tr>
+                                        <tr>
+                                            <td>USB Legacy / XHCI Handoff</td>
+                                            <td>Поддержка USB-устройств при загрузке</td>
+                                            <td>Включено, иначе клавиатура или флешка могут не работать</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Date and Time</td>
+                                            <td>Системное время платы</td>
+                                            <td>Установить правильные дату и время</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Fast Boot</td>
+                                            <td>Ускоренная загрузка</td>
+                                            <td>Можно отключить, если плата не видит флешку</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Administrator Password</td>
+                                            <td>Пароль на вход в BIOS</td>
+                                            <td>Не задавать на учебном ПК без согласования</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p>Клавиша входа в BIOS зависит от производителя (чаще Del, F2, F10, Esc). Названия пунктов отличаются в разных версиях.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-34">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Схема возможной структуры разделов системного накопителя</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Установка и настройка ОС</span>
+                            <span class="work-tag">Формат: схема</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="schema">
+                                <div class="schema-title">GPT + UEFI, Windows (порядок на диске)</div>
+                                <div class="schema-grid cols-2">
+                                    <div class="schema-cell">Раздел восстановления среды (Recovery), примерно 0,5–1 ГБ, NTFS</div>
+                                    <div class="schema-cell">Системный раздел EFI (ESP), примерно 100–260 МБ, FAT32</div>
+                                    <div class="schema-cell">Зарезервированный раздел Microsoft (MSR), 16 МБ</div>
+                                    <div class="schema-cell">Основной раздел Windows (диск C:), NTFS, весь остальной объём</div>
+                                </div>
+                            </div>
+                            <div class="schema">
+                                <div class="schema-title">GPT + UEFI, Linux (вариант)</div>
+                                <div class="schema-grid cols-2">
+                                    <div class="schema-cell">EFI (ESP), около 512 МБ, FAT32, /boot/efi</div>
+                                    <div class="schema-cell">Корневой раздел «/», ext4, от 25 ГБ</div>
+                                    <div class="schema-cell">Домашний раздел «/home», ext4, пользовательские данные (по желанию)</div>
+                                    <div class="schema-cell">Раздел подкачки swap или файл подкачки (по желанию)</div>
+                                </div>
+                            </div>
+                            <p><strong>Пояснение.</strong> Стиль разделов GPT нужен для UEFI и дисков больше 2 ТБ, MBR используется со старым BIOS и допускает не более четырёх основных разделов. Для данных удобно выделить отдельный раздел или диск: при переустановке системы личные файлы останутся.</p>
+                            <p>Конкретные размеры разделов Windows создаёт установщик автоматически и они зависят от версии.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-35">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Сравнительная характеристика основных файловых систем</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Операционные системы</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Файловая система</th>
+                                            <th>Размер файла и тома</th>
+                                            <th>Где используется</th>
+                                            <th>Особенности</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>FAT32</td>
+                                            <td>Файл до 4 ГБ (минус 1 байт); том обычно до 2 ТБ</td>
+                                            <td>Небольшие флешки, карты памяти, раздел EFI</td>
+                                            <td>Совместима почти со всем; нет журналирования и прав доступа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>exFAT</td>
+                                            <td>Практически без ограничений для обычных задач</td>
+                                            <td>Флешки и внешние диски большого объёма</td>
+                                            <td>Работает в Windows и macOS, подходит для больших файлов; нет журнала</td>
+                                        </tr>
+                                        <tr>
+                                            <td>NTFS</td>
+                                            <td>Очень большие файлы и тома</td>
+                                            <td>Системный диск Windows</td>
+                                            <td>Журналирование, права доступа, шифрование (EFS), сжатие, квоты</td>
+                                        </tr>
+                                        <tr>
+                                            <td>ext4</td>
+                                            <td>Файл до 16 ТБ, том до 1 ЭБ</td>
+                                            <td>Linux</td>
+                                            <td>Журналирование, надёжность, права доступа; в Windows без доп. программ не читается</td>
+                                        </tr>
+                                        <tr>
+                                            <td>APFS</td>
+                                            <td>Очень большие объёмы</td>
+                                            <td>macOS и iOS</td>
+                                            <td>Оптимизирована под SSD, снимки, шифрование</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод.</strong> Для системы Windows выбирают NTFS, для Linux ext4, для флешки, которую используют на разных ОС, exFAT.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-36">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Пошаговый алгоритм установки операционной системы Windows</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Установка и настройка ОС</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <ol class="steps">
+                                <li>Подготовить ПК и загрузочную флешку (см. работы «Подготовка ПК к установке ОС» и «Создание загрузочного USB-накопителя»), вставить флешку и включить компьютер.</li>
+                                <li>Выбрать загрузку с USB через меню загрузки. При запросе «Press any key to boot from USB» нажать любую клавишу.</li>
+                                <li>В окне установщика выбрать язык, формат времени и раскладку клавиатуры, нажать «Далее», затем «Установить».</li>
+                                <li>Ввести ключ продукта. Если лицензия цифровая или ключа нет, выбрать «У меня нет ключа продукта» (активация возможна позже).</li>
+                                <li>Выбрать выпуск Windows (например, Домашняя или Pro) и принять условия лицензии.</li>
+                                <li>Выбрать тип установки: «Выборочная» для чистой установки.</li>
+                                <li>Выбрать диск и разметку: удалить старые разделы только если данные уже сохранены; выбрать незанятое место и нажать «Далее». Установщик создаст нужные разделы.</li>
+                                <li>Дождаться копирования файлов. Компьютер перезагрузится несколько раз; флешку после первой перезагрузки лучше вынуть.</li>
+                                <li>На этапе первоначальной настройки выбрать регион, раскладку, подключиться к сети.</li>
+                                <li>Создать учётную запись (Microsoft или локальную), установить пароль или ПИН-код.</li>
+                                <li>Выбрать параметры конфиденциальности и дождаться загрузки рабочего стола.</li>
+                                <li>Выполнить первоначальную настройку системы (см. работу «Первоначальная настройка ОС»).</li>
+                            </ol>
+                            <!-- МЕСТО ПОД ФОТО: slot-05. Файл: assets/images/works/slot-05-os-install.png (или .jpg / .jpeg). Расширение укажите в js/photo-slots.js -->
+                            <figure class="shot-slot" data-photo-slot="slot-05">
+                                <div class="shot-slot-placeholder">
+                                    <span class="shot-slot-plus">+</span>
+                                    <span class="shot-slot-title">Добавить скриншот</span>
+                                    <span class="shot-slot-file">slot-05-os-install</span>
+                                </div>
+                                <figcaption>Скриншот этапа установки Windows. Относится к работе «Пошаговый алгоритм установки операционной системы Windows».</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-37">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Сравнительная характеристика двух дистрибутивов Linux</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Операционные системы</span>
+                        </div>
+                        <div class="work-body">
+                            <p>Для сравнения выбраны Ubuntu и Linux Mint: оба подходят новичкам.</p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Параметр</th>
+                                            <th>Ubuntu Desktop</th>
+                                            <th>Linux Mint</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Основа</td>
+                                            <td>Debian</td>
+                                            <td>Ubuntu LTS</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Графическая оболочка</td>
+                                            <td>GNOME</td>
+                                            <td>Cinnamon (также MATE, Xfce)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Внешний вид</td>
+                                            <td>Современный, боковая панель</td>
+                                            <td>Похож на классический Windows: панель задач и меню «Пуск»</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Выпуски</td>
+                                            <td>Новая версия каждые 6 месяцев и LTS раз в 2 года</td>
+                                            <td>Выпуски на основе LTS Ubuntu</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Поддержка</td>
+                                            <td>LTS: 5 лет бесплатно</td>
+                                            <td>Каждая версия поддерживается несколько лет вместе с Ubuntu LTS</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Пакетный менеджер</td>
+                                            <td>apt, Snap</td>
+                                            <td>apt, Flatpak (Snap по умолчанию отключён)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Требования к ресурсам</td>
+                                            <td>Выше</td>
+                                            <td>Немного ниже у вариантов MATE и Xfce</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Кому подходит</td>
+                                            <td>Новичкам, разработчикам, серверам</td>
+                                            <td>Тем, кто переходит с Windows</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод.</strong> Ubuntu удобна там, где важны поддержка и широкое сообщество, Mint проще для пользователей Windows.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-38">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Последовательность первоначальной настройки установленной операционной системы</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Установка и настройка ОС</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <ol class="steps">
+                                <li>Подключиться к сети и проверить интернет.</li>
+                                <li>Установить обновления системы («Параметры → Центр обновления Windows») и перезагрузить компьютер.</li>
+                                <li>Установить недостающие драйверы (чипсет, видеокарта, сеть, звук, Bluetooth) по списку из работы «Основные драйверы после установки ОС».</li>
+                                <li>Задать имя компьютера и проверить дату, время, часовой пояс и языковые параметры.</li>
+                                <li>Создать учётную запись обычного пользователя и защитить её паролем (см. работу «Создание и настройка учётной записи»).</li>
+                                <li>Проверить, что включены защита от вирусов и брандмауэр (Защитник Windows или другой антивирус).</li>
+                                <li>Настроить питание, экран и приватность.</li>
+                                <li>Установить нужные программы: браузер, офисный пакет, архиватор, просмотрщик PDF.</li>
+                                <li>Включить защиту системы и создать точку восстановления.</li>
+                                <li>Настроить резервное копирование данных.</li>
+                                <li>Проверить работу оборудования в «Диспетчере устройств»: нет ли значков с восклицательным знаком.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-39">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Алгоритм создания и настройки учётной записи пользователя</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Установка и настройка ОС</span>
+                        </div>
+                        <div class="work-body">
+                            <p>Пример для Windows 11.</p>
+                            <ol class="steps">
+                                <li>Открыть «Параметры → Учётные записи → Другие пользователи» (в Windows 11: «Учётные записи → Другие пользователи»).</li>
+                                <li>Нажать «Добавить учётную запись».</li>
+                                <li>Выбрать вариант: учётная запись Microsoft или локальная учётная запись. Для учебного ПК часто применяют локальную.</li>
+                                <li>Ввести имя пользователя и надёжный пароль (длинный, не менее 12 символов, с буквами, цифрами и символами).</li>
+                                <li>Выбрать тип: «Стандартный пользователь» для повседневной работы, «Администратор» только при необходимости.</li>
+                                <li>Войти под новой учётной записью и проверить вход.</li>
+                                <li>Настроить способы входа: ПИН-код или Windows Hello (по возможности).</li>
+                                <li>Настроить профиль: язык, рабочий стол, параметры конфиденциальности.</li>
+                                <li>Для рабочего ПК заблокировать экран при простое и настроить автоматический выход.</li>
+                                <li>Если запись больше не нужна, удалить её, предварительно сохранив данные.</li>
+                            </ol>
+                            <div class="notice warning">
+                                Повседневная работа под учётной записью администратора опасна: вирус получит широкие права. Администратор нужен для установки программ и настройки.
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-40">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Перечень основных драйверов, необходимых после установки операционной системы</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Установка и настройка ОС</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Драйвер</th>
+                                            <th>Для чего нужен</th>
+                                            <th>Где взять</th>
+                                            <th>Как проверить</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Чипсета</td>
+                                            <td>Правильная работа материнской платы и контроллеров</td>
+                                            <td>Сайт производителя платы или ноутбука</td>
+                                            <td>«Диспетчер устройств»: нет неизвестных устройств</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Видеокарты</td>
+                                            <td>Изображение, разрешение, ускорение графики</td>
+                                            <td>Сайты NVIDIA, AMD, Intel или производителя ноутбука</td>
+                                            <td>Свойства экрана, dxdiag</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Сетевой (Ethernet)</td>
+                                            <td>Проводное подключение к сети</td>
+                                            <td>Сайт производителя платы или Центр обновления</td>
+                                            <td>Есть ли подключение к интернету</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Wi-Fi</td>
+                                            <td>Беспроводная сеть</td>
+                                            <td>Сайт производителя платы, ноутбука или адаптера</td>
+                                            <td>Список сетей Wi-Fi</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Звуковой</td>
+                                            <td>Звук в колонках и наушниках, микрофон</td>
+                                            <td>Сайт производителя платы или ноутбука</td>
+                                            <td>Настройки звука, тест динамиков</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Bluetooth</td>
+                                            <td>Беспроводные наушники, мыши</td>
+                                            <td>Сайт производителя</td>
+                                            <td>Параметры Bluetooth</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Контроллера накопителей (SATA/NVMe, Intel RST)</td>
+                                            <td>Стабильная работа диска</td>
+                                            <td>Сайт производителя платы или Intel</td>
+                                            <td>Диспетчер устройств → Контроллеры запоминающих устройств</td>
+                                        </tr>
+                                        <tr>
+                                            <td>USB-контроллеров</td>
+                                            <td>Работа USB-портов</td>
+                                            <td>Обычно входят в систему и чипсет</td>
+                                            <td>Устройства USB определяются</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Тачпада и спецклавиш (ноутбук)</td>
+                                            <td>Жесты, яркость, клавиши Fn</td>
+                                            <td>Сайт производителя ноутбука</td>
+                                            <td>Работа тачпада и клавиш Fn</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Принтера и сканера</td>
+                                            <td>Печать и сканирование</td>
+                                            <td>Сайт производителя устройства</td>
+                                            <td>Печать тестовой страницы</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="notice">
+                                Драйверы лучше брать на сайтах производителей или через Центр обновления. Программы-«обновлялки драйверов» из интернета могут принести вирусы.
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-42">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Последовательность действий при восстановлении некорректно работающего приложения</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Прикладные программы</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <ol class="steps">
+                                <li>Зафиксировать признак: приложение не запускается, зависает, закрывается с ошибкой. Записать текст ошибки.</li>
+                                <li>Сохранить данные, если возможно, и закрыть приложение. Если оно «висит», завершить задачу в «Диспетчере задач» (Ctrl+Shift+Esc).</li>
+                                <li>Перезапустить приложение, затем перезагрузить компьютер.</li>
+                                <li>Проверить обновления самого приложения и Windows.</li>
+                                <li>Запустить приложение от имени администратора и проверить режим совместимости (свойства ярлыка → «Совместимость»).</li>
+                                <li>Проверить свободное место на диске и работу антивируса: он мог заблокировать файл приложения.</li>
+                                <li>Использовать встроенное восстановление: «Параметры → Приложения → Установленные приложения → Дополнительные параметры → Исправить». Если не помогло, нажать «Сброс» (данные приложения могут быть удалены).</li>
+                                <li>Для классических программ: «Программы и компоненты» → выбрать программу → «Изменить» или «Восстановить».</li>
+                                <li>Проверить целостность системных файлов командами sfc /scannow и DISM /Online /Cleanup-Image /RestoreHealth в командной строке от администратора.</li>
+                                <li>Если проблема появилась после недавней установки, откатить систему на точку восстановления.</li>
+                                <li>Полностью удалить приложение, перезагрузить компьютер и установить заново последнюю версию с официального сайта.</li>
+                                <li>Если не помогло, обратиться в поддержку разработчика с текстом ошибки или к администратору.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-43">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Таблица типичных ошибок установки операционной системы и прикладных программ</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Установка и настройка ОС</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>№</th>
+                                            <th>Ошибка / проблема</th>
+                                            <th>Признак</th>
+                                            <th>Причина</th>
+                                            <th>Решение</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Не запускается установщик с флешки</td>
+                                            <td>Загружается старая система или чёрный экран</td>
+                                            <td>Неверный порядок загрузки, неподходящий режим UEFI/Legacy, флешка записана неправильно</td>
+                                            <td>Выбрать устройство через Boot Menu, проверить режим загрузки, перезаписать флешку</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>«Невозможно установить Windows в этот раздел» (стиль GPT/MBR)</td>
+                                            <td>Диск недоступен для выбора</td>
+                                            <td>Режим загрузки не соответствует стилю разметки диска</td>
+                                            <td>Изменить режим загрузки или преобразовать диск (после сохранения данных)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Установщик не видит накопитель</td>
+                                            <td>Пустой список дисков</td>
+                                            <td>Нет драйвера контроллера (RAID, Intel RST/VMD), отключён контроллер в BIOS</td>
+                                            <td>Загрузить драйвер на флешку и указать его, проверить режим SATA</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Недостаточно места</td>
+                                            <td>Ошибка нехватки места, например код 0x80070070</td>
+                                            <td>Мало свободного места на диске</td>
+                                            <td>Освободить место или выбрать другой диск</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Компьютер не соответствует требованиям Windows 11</td>
+                                            <td>Сообщение об отсутствии TPM или Secure Boot</td>
+                                            <td>Отключены TPM или Secure Boot, неподходящий процессор</td>
+                                            <td>Включить TPM и Secure Boot в BIOS либо выбрать другую систему</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Повреждённый образ или ошибка копирования файлов</td>
+                                            <td>Установка останавливается на определённом проценте</td>
+                                            <td>Неполная загрузка образа, неисправная флешка или память</td>
+                                            <td>Скачать образ заново, проверить контрольную сумму, записать на другую флешку</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Ошибка при обновлении системы (например, 0xC1900101)</td>
+                                            <td>Откат обновления</td>
+                                            <td>Конфликт драйверов или устройств</td>
+                                            <td>Обновить драйверы, отключить лишние устройства, повторить</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Не вводится ключ или не активируется</td>
+                                            <td>Ошибка активации</td>
+                                            <td>Не тот выпуск, ключ уже использован, нет интернета</td>
+                                            <td>Проверить выпуск и ключ, подключиться к сети, обратиться в поддержку</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Программа не устанавливается</td>
+                                            <td>Окно закрывается или выдаёт ошибку</td>
+                                            <td>Нет прав администратора, несовместимая разрядность (32/64 бит), блокировка антивирусом</td>
+                                            <td>Запустить от имени администратора, скачать нужную версию, проверить блокировку</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>Не хватает компонентов (.NET, Visual C++)</td>
+                                            <td>Сообщение об отсутствии библиотеки</td>
+                                            <td>Нужные библиотеки не установлены</td>
+                                            <td>Установить недостающие компоненты с сайта Microsoft</td>
+                                        </tr>
+                                        <tr>
+                                            <td>11</td>
+                                            <td>Установка из недоверенного источника</td>
+                                            <td>Лишние программы, предупреждения антивируса</td>
+                                            <td>Модифицированный установщик с неофициального сайта</td>
+                                            <td>Удалить, проверить антивирусом, скачать с официального сайта</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12</td>
+                                            <td>После установки нет звука или сети</td>
+                                            <td>Устройство с восклицательным знаком в «Диспетчере устройств»</td>
+                                            <td>Не установлены драйверы</td>
+                                            <td>Установить драйверы (см. работу «Основные драйверы после установки ОС»)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-44">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Алгоритм подготовки операционной системы к установке офисного пакета</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Прикладные программы</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <ol class="steps">
+                                <li>Определить, какой пакет нужен (Microsoft 365, Office 2021 или 2024, LibreOffice) и сверить требования с версией системы. Пакеты Microsoft требуют поддерживаемую версию Windows.</li>
+                                <li>Проверить свободное место на диске (для Microsoft Office обычно нужно несколько гигабайт) и оперативную память.</li>
+                                <li>Установить все обновления Windows и перезагрузить компьютер.</li>
+                                <li>Проверить подключение к интернету: установка и активация Microsoft 365 работают через сеть.</li>
+                                <li>Войти в учётную запись с правами администратора.</li>
+                                <li>Удалить пробные и старые версии офисных пакетов через «Программы и компоненты».</li>
+                                <li>Закрыть все программы и временно убедиться, что антивирус не блокирует установщик.</li>
+                                <li>Подготовить лицензию: учётную запись Microsoft с подпиской или ключ продукта; для LibreOffice лицензия не нужна.</li>
+                                <li>Скачать установщик с официального сайта (microsoft.com или libreoffice.org).</li>
+                                <li>Запустить установку от имени администратора и после завершения выполнить проверку (см. работу «Комплексная установка Microsoft Office и прикладных программ»).</li>
+                            </ol>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-45">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Сравнительная характеристика программ для работы с PDF-документами</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Прикладные программы</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Программа</th>
+                                            <th>Просмотр</th>
+                                            <th>Комментарии и заполнение форм</th>
+                                            <th>Редактирование текста</th>
+                                            <th>Другие возможности</th>
+                                            <th>Стоимость</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Adobe Acrobat Reader</td>
+                                            <td>Да</td>
+                                            <td>Да</td>
+                                            <td>Нет (в платной версии Acrobat — да)</td>
+                                            <td>Подпись, печать, поиск, подключение облака</td>
+                                            <td>Бесплатно, расширенные функции по подписке</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Foxit PDF Reader</td>
+                                            <td>Да</td>
+                                            <td>Да</td>
+                                            <td>Ограниченно (в платной версии шире)</td>
+                                            <td>Лёгкий, вкладки</td>
+                                            <td>Бесплатно, редактор платный</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sumatra PDF</td>
+                                            <td>Да</td>
+                                            <td>Нет</td>
+                                            <td>Нет</td>
+                                            <td>Очень лёгкая и быстрая, читает также электронные книги</td>
+                                            <td>Бесплатно</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Microsoft Edge</td>
+                                            <td>Да</td>
+                                            <td>Простые пометки и заполнение форм</td>
+                                            <td>Нет</td>
+                                            <td>Уже есть в Windows, чтение вслух</td>
+                                            <td>Бесплатно</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Редакторы (Acrobat Pro, PDF-XChange Editor)</td>
+                                            <td>Да</td>
+                                            <td>Да</td>
+                                            <td>Да</td>
+                                            <td>Объединение, разделение, распознавание текста (OCR)</td>
+                                            <td>Платные</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод.</strong> Для чтения достаточно Edge или Sumatra, для заполнения форм и подписи подойдёт Acrobat Reader, для редактирования нужен платный редактор.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-46">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Сравнительная характеристика современных программ для видеоконференций</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Прикладные программы</span>
+                        </div>
+                        <div class="work-body">
+                            <p>Ограничения бесплатных тарифов у сервисов меняются, поэтому актуальные цифры нужно смотреть на официальных сайтах.</p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Параметр</th>
+                                            <th>Zoom</th>
+                                            <th>Microsoft Teams</th>
+                                            <th>Google Meet</th>
+                                            <th>Jitsi Meet</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Подключение</td>
+                                            <td>Приложение или браузер</td>
+                                            <td>Приложение или браузер</td>
+                                            <td>Браузер, приложение для телефона</td>
+                                            <td>Браузер</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Учётная запись</td>
+                                            <td>Для проведения встречи нужна, участникам по ссылке не обязательна</td>
+                                            <td>Нужна учётная запись Microsoft или организации</td>
+                                            <td>Нужна учётная запись Google для создания встречи</td>
+                                            <td>Не требуется участникам</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Бесплатный тариф</td>
+                                            <td>Есть, с ограничением длительности групповых встреч</td>
+                                            <td>Есть, с ограничениями</td>
+                                            <td>Есть, с ограничениями по длительности групповых встреч</td>
+                                            <td>Бесплатно, открытый код</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Демонстрация экрана</td>
+                                            <td>Да</td>
+                                            <td>Да</td>
+                                            <td>Да</td>
+                                            <td>Да</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Запись встречи</td>
+                                            <td>Да (на платных тарифах и локально)</td>
+                                            <td>Да (на платных тарифах)</td>
+                                            <td>Да (на платных тарифах)</td>
+                                            <td>Зависит от установки</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Чат и файлы</td>
+                                            <td>Да</td>
+                                            <td>Да, тесная связь с чатами и документами</td>
+                                            <td>Да, связь с Google Календарём</td>
+                                            <td>Базовый чат</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Подходит для</td>
+                                            <td>Занятия, вебинары</td>
+                                            <td>Организации и учебные заведения на Microsoft 365</td>
+                                            <td>Командам и школам на Google Workspace</td>
+                                            <td>Простые встречи без регистрации и свой сервер</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-47">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Перечень современных программ для работы с аудио и видео</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Прикладные программы</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Назначение</th>
+                                            <th>Программа</th>
+                                            <th>Краткое описание</th>
+                                            <th>Лицензия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Воспроизведение видео и аудио</td>
+                                            <td>VLC media player</td>
+                                            <td>Открывает почти любые форматы</td>
+                                            <td>Бесплатная, открытый код</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Воспроизведение аудио</td>
+                                            <td>AIMP, foobar2000</td>
+                                            <td>Лёгкие музыкальные плееры</td>
+                                            <td>Бесплатные</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Редактирование звука</td>
+                                            <td>Audacity</td>
+                                            <td>Запись, монтаж, очистка шума</td>
+                                            <td>Бесплатная, открытый код</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Запись экрана и трансляции</td>
+                                            <td>OBS Studio</td>
+                                            <td>Запись и стрим с экрана и камеры</td>
+                                            <td>Бесплатная, открытый код</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Монтаж видео (начальный и средний уровень)</td>
+                                            <td>Shotcut, Kdenlive, OpenShot</td>
+                                            <td>Монтаж на временной шкале</td>
+                                            <td>Бесплатные, открытый код</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Монтаж видео (профессиональный)</td>
+                                            <td>DaVinci Resolve, Adobe Premiere Pro</td>
+                                            <td>Монтаж, цветокоррекция, эффекты</td>
+                                            <td>Resolve имеет бесплатную версию; Premiere по подписке</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Конвертация видео</td>
+                                            <td>HandBrake</td>
+                                            <td>Преобразование форматов и размера</td>
+                                            <td>Бесплатная, открытый код</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Создание музыки</td>
+                                            <td>Reaper, Ableton Live</td>
+                                            <td>Цифровые звуковые студии</td>
+                                            <td>Платные (есть пробные версии)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Простой монтаж на телефоне и ПК</td>
+                                            <td>CapCut</td>
+                                            <td>Шаблоны и быстрые эффекты</td>
+                                            <td>Бесплатная с платными функциями</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-49">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Последовательность комплексной установки, настройки и проверки работоспособности Microsoft Office и современных прикладных программ</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Прикладные программы</span>
+                            <span class="work-tag">Формат: таблица и пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Этап 1. Подготовка</strong></p>
+                            <ol class="steps">
+                                <li>Выполнить подготовку системы по алгоритму из работы «Подготовка ОС к установке офисного пакета».</li>
+                                <li>Составить список нужных программ: офисный пакет, браузер, архиватор, просмотрщик PDF, мессенджер, конференции, плеер, антивирус.</li>
+                            </ol>
+                            <p><strong>Этап 2. Установка</strong></p>
+                            <ol class="steps">
+                                <li>Скачать установщики только с официальных сайтов разработчиков.</li>
+                                <li>Установить Microsoft Office: войти в учётную запись или ввести ключ, выбрать нужные компоненты, дождаться окончания.</li>
+                                <li>Установить архиватор (например, 7-Zip), браузер, просмотрщик PDF, плеер, программу для конференций.</li>
+                                <li>Устанавливать программы по одной и перезагружать компьютер, если установщик об этом просит.</li>
+                            </ol>
+                            <p><strong>Этап 3. Настройка</strong></p>
+                            <ol class="steps">
+                                <li>Войти в учётную запись Microsoft в Word, проверить активацию («Файл → Учётная запись»).</li>
+                                <li>Настроить язык проверки орфографии, папку сохранения по умолчанию и автосохранение.</li>
+                                <li>Задать программы по умолчанию для PDF, архивов и медиафайлов («Параметры → Приложения → Приложения по умолчанию»).</li>
+                                <li>Установить обновления Office и программ.</li>
+                            </ol>
+                            <p><strong>Этап 4. Проверка работоспособности</strong></p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Что проверить</th>
+                                            <th>Как проверить</th>
+                                            <th>Ожидаемый результат</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Word</td>
+                                            <td>Создать документ, ввести текст, сохранить, закрыть и открыть заново</td>
+                                            <td>Файл сохраняется и открывается</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Excel</td>
+                                            <td>Создать таблицу, ввести формулу суммы</td>
+                                            <td>Результат вычисляется верно</td>
+                                        </tr>
+                                        <tr>
+                                            <td>PowerPoint</td>
+                                            <td>Создать слайд, запустить показ</td>
+                                            <td>Слайд отображается</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Печать</td>
+                                            <td>Открыть предварительный просмотр и распечатать тестовую страницу</td>
+                                            <td>Страница печатается без искажений</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Активация</td>
+                                            <td>«Файл → Учётная запись»</td>
+                                            <td>Продукт активирован</td>
+                                        </tr>
+                                        <tr>
+                                            <td>PDF и архивы</td>
+                                            <td>Открыть PDF-файл и распаковать архив</td>
+                                            <td>Файлы открываются</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Конференции</td>
+                                            <td>Проверить камеру, микрофон и звук в программе</td>
+                                            <td>Устройства определяются</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Антивирус</td>
+                                            <td>Проверить, что защита включена</td>
+                                            <td>Статус «Защищено»</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-54">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Таблица различий между лицензионным и нелицензионным программным обеспечением</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Лицензирование и обновления</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Критерий</th>
+                                            <th>Лицензионное ПО</th>
+                                            <th>Нелицензионное ПО</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Законность</td>
+                                            <td>Использование разрешено правообладателем по условиям лицензии</td>
+                                            <td>Нарушает авторские права; за это предусмотрена ответственность по законодательству</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Источник</td>
+                                            <td>Официальный сайт или авторизованный продавец</td>
+                                            <td>Неофициальные сайты, торренты, «взломанные» сборки</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Безопасность</td>
+                                            <td>Проверенный установщик, цифровая подпись</td>
+                                            <td>Высокий риск вирусов, троянов, майнеров и шпионских программ в «активаторах»</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Обновления</td>
+                                            <td>Получает обновления и исправления уязвимостей</td>
+                                            <td>Обновления часто блокируются или ломают программу</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Техническая поддержка</td>
+                                            <td>Есть</td>
+                                            <td>Нет</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Стабильность</td>
+                                            <td>Работает по заявленным характеристикам</td>
+                                            <td>Возможны сбои и потеря данных</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Стоимость</td>
+                                            <td>Платная или бесплатная по свободной лицензии</td>
+                                            <td>Нет оплаты, но высокие скрытые риски</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Для организаций</td>
+                                            <td>Допустимо при учёте лицензий</td>
+                                            <td>Риск штрафов, блокировки и потери репутации</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Пример бесплатного законного ПО</td>
+                                            <td>LibreOffice, 7-Zip, VLC, Firefox, GIMP</td>
+                                            <td>—</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод.</strong> Бесплатные законные программы позволяют обойтись без пиратских копий. Лицензия даёт обновления и защиту.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-55">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Алгоритм установки и активации лицензионного программного обеспечения с официального источника</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Лицензирование и обновления</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <ol class="steps">
+                                <li>Определить, какая программа нужна, и проверить системные требования на официальном сайте.</li>
+                                <li>Выбрать вид лицензии: бесплатная (свободная), пробная, подписка, постоянная лицензия, образовательная лицензия колледжа.</li>
+                                <li>Приобрести или получить лицензию у правообладателя или авторизованного продавца. Сохранить ключ, письмо с подтверждением или данные учётной записи.</li>
+                                <li>Перейти на официальный сайт разработчика. Адрес лучше вводить вручную или проверить в результатах поиска домен.</li>
+                                <li>Скачать установочный файл. По возможности проверить цифровую подпись (свойства файла → «Цифровые подписи») и контрольную сумму.</li>
+                                <li>Закрыть другие программы и запустить установщик от имени администратора.</li>
+                                <li>Принять лицензионное соглашение, выбрать папку и компоненты. Отказаться от ненужных дополнительных предложений.</li>
+                                <li>После установки запустить программу и выполнить активацию: войти в учётную запись или ввести ключ продукта.</li>
+                                <li>Проверить статус активации (раздел «О программе» или «Учётная запись»).</li>
+                                <li>Установить обновления.</li>
+                                <li>Сохранить данные лицензии в надёжном месте (менеджер паролей) и записать, на каких устройствах используется программа.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-56">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Алгоритм установки и активации нелицензионного программного обеспечения</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Лицензирование и обновления</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм и список</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="notice warning">
+                                Инструкцию по установке и активации нелицензионного ПО (с «кряками», активаторами и генераторами ключей) я не составляю. Это нарушение авторских прав, а такие файлы очень часто содержат вирусы. Ниже вместо неё алгоритм, как действовать, если на компьютере обнаружено нелицензионное ПО, и как заменить его законным вариантом.
+                            </div>
+                            <p><strong>Основные риски нелицензионного ПО:</strong></p>
+                            <ul class="list">
+                                <li>заражение компьютера (трояны, шпионские программы, шифровальщики, скрытые майнеры);</li>
+                                <li>кража паролей и данных учётных записей;</li>
+                                <li>отсутствие обновлений безопасности и поддержки;</li>
+                                <li>юридическая ответственность для пользователя и организации;</li>
+                                <li>потеря данных при сбоях и блокировке программы.</li>
+                            </ul>
+                            <p><strong>Алгоритм действий при обнаружении нелицензионного ПО:</strong></p>
+                            <ol class="steps">
+                                <li>Не запускать подозрительную программу и не вводить в неё пароли.</li>
+                                <li>Сообщить преподавателю или администратору.</li>
+                                <li>Проверить компьютер антивирусом полной проверкой.</li>
+                                <li>Сохранить свои данные на внешний накопитель.</li>
+                                <li>Удалить программу через «Программы и компоненты» и очистить папку загрузок.</li>
+                                <li>Подобрать законную замену: бесплатный аналог (LibreOffice вместо платного офисного пакета, GIMP, Kdenlive, 7-Zip), пробную версию или образовательную лицензию колледжа.</li>
+                                <li>Скачать замену с официального сайта и установить по алгоритму из работы «Установка лицензионного ПО с официального источника».</li>
+                                <li>Сменить пароли, если на заражённом ПК вводились данные от почты и аккаунтов.</li>
+                                <li>Записать случай в журнал и закрепить правило: ставить программы только с разрешения и из официальных источников.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-57">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Перечень основных причин регулярного обновления лицензионного программного обеспечения</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Лицензирование и обновления</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <ol class="steps">
+                                <li><strong>Закрытие уязвимостей.</strong> Обновления исправляют дыры, через которые заражают компьютеры.</li>
+                                <li><strong>Исправление ошибок.</strong> Устраняются сбои, зависания и потеря данных.</li>
+                                <li><strong>Совместимость.</strong> Программа продолжает работать с новыми версиями системы, форматами файлов и оборудованием.</li>
+                                <li><strong>Новые функции.</strong> Появляются возможности и улучшается интерфейс.</li>
+                                <li><strong>Производительность.</strong> Уменьшается нагрузка и увеличивается скорость.</li>
+                                <li><strong>Поддержка.</strong> Производитель поддерживает только актуальные версии.</li>
+                                <li><strong>Обновление баз антивируса.</strong> Новые угрозы появляются ежедневно.</li>
+                                <li><strong>Соответствие требованиям.</strong> В организациях обновления нужны для выполнения норм безопасности и аудита.</li>
+                                <li><strong>Обновление драйверов.</strong> Устройства работают стабильнее и без конфликтов.</li>
+                            </ol>
+                            <p><strong>Рекомендация.</strong> Включить автоматические обновления, а перед крупными обновлениями делать резервную копию.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-73">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Пошаговая инструкция по установке операционной системы на виртуальной машине</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Виртуальные машины</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Выбор.</strong> Виртуальная машина: Oracle VirtualBox (бесплатная, работает в Windows). Гостевая система: Ubuntu Desktop LTS (бесплатная, не требует ключа).</p>
+                            <p><strong>Что понадобится:</strong> компьютер с включённой виртуализацией, не менее 8 ГБ ОЗУ, 30 ГБ свободного места, интернет.</p>
+                            <p><strong>Шаг 1. Проверить, включена ли виртуализация.</strong> Открыть «Диспетчер задач» (Ctrl + Shift + Esc) → вкладка «Производительность» → «ЦП». Внизу должно быть «Виртуализация: включено». Если нет, включить в BIOS параметр Intel VT-x или AMD SVM.</p>
+                            <figure class="shot">
+                                <picture>
+                                    <source srcset="assets/images/works/vm-task-manager-virtualization.webp" type="image/webp">
+                                    <img class="zoomable" src="assets/images/works/vm-task-manager-virtualization.png" alt="Диспетчер задач Windows, вкладка «Производительность»: процессор Intel Core i3-12100, виртуализация включена" width="1919" height="1079" loading="lazy">
+                                </picture>
+                                <figcaption>Диспетчер задач: в строке «Виртуализация» указано «Включено».</figcaption>
+                            </figure>
+                            <p><strong>Шаг 2. Скачать программы.</strong> VirtualBox с официального сайта virtualbox.org (раздел Downloads, версия для Windows hosts) и образ Ubuntu Desktop LTS (файл ISO) с официального сайта ubuntu.com/download/desktop.</p>
+                            <figure class="shot">
+                                <picture>
+                                    <source srcset="assets/images/works/vm-downloaded-files.webp" type="image/webp">
+                                    <img class="zoomable" src="assets/images/works/vm-downloaded-files.png" alt="Папка загрузок: образ диска Ubuntu и архив VirtualBox SDK" width="836" height="172" loading="lazy">
+                                </picture>
+                                <figcaption>Скачанные файлы: образ диска Ubuntu и архив VirtualBox.</figcaption>
+                            </figure>
+                            <p><strong>Шаг 3. Установить VirtualBox.</strong> Запустить установщик, нажимать «Next», принять предложения по умолчанию, при вопросе об установке драйверов сети и USB выбрать «Yes/Install». Нажать «Finish».</p>
+                            <p><strong>Шаг 4. Создать виртуальную машину.</strong> Нажать «New» (Создать). Указать имя, например «Ubuntu-VM», выбрать файл ISO, тип «Linux», версию «Ubuntu (64-bit)».</p>
+                            <p><strong>Шаг 5. Задать ресурсы.</strong> Оперативная память 4096 МБ, процессоры 2 (не больше половины от реальных), жёсткий диск виртуальный 25–30 ГБ, тип VDI с динамическим выделением.</p>
+                            <p><strong>Шаг 6. Проверить настройки.</strong> Выделить машину → «Settings». Проверить: «System → Boot Order» (оптический привод выше диска), «Network» (NAT), «Display» (видеопамять 128 МБ).</p>
+                            <p><strong>Шаг 7. Запустить машину.</strong> Нажать «Start». Выбрать «Try or Install Ubuntu» (Попробовать или установить).</p>
+                            <p><strong>Шаг 8. Выбрать язык и раскладку клавиатуры.</strong> Выбрать русский язык и раскладку, нажать «Далее»/«Next».</p>
+                            <p><strong>Шаг 9. Выбрать тип установки.</strong> Выбрать «Установить Ubuntu» и обычную установку, отметить установку обновлений и стороннего ПО (необязательно).</p>
+                            <p><strong>Шаг 10. Разметить диск.</strong> Выбрать «Стереть диск и установить Ubuntu». Это безопасно: стирается только виртуальный диск, а не настоящий.</p>
+                            <p><strong>Шаг 11. Создать пользователя и выбрать часовой пояс.</strong> Ввести имя, имя компьютера, имя пользователя и пароль.</p>
+                            <p><strong>Шаг 12. Дождаться установки.</strong> Нажать «Установить» и дождаться окончания копирования файлов.</p>
+                            <p><strong>Шаг 13. Перезагрузить.</strong> Когда появится сообщение об окончании, нажать «Перезагрузить». Если попросит, извлечь образ диска и нажать Enter.</p>
+                            <p><strong>Шаг 14. Войти в систему.</strong> Ввести пароль и убедиться, что рабочий стол Ubuntu загрузился.</p>
+                            <p><strong>Шаг 15. Установить дополнения гостевой ОС (Guest Additions).</strong> В меню виртуальной машины выбрать «Devices → Insert Guest Additions CD image», запустить установку (при необходимости ввести пароль) и перезагрузить. После этого работает общий буфер обмена и изменение размера окна.</p>
+                            <p><strong>Шаг 16. Проверить работу и создать снимок.</strong> Открыть браузер и проверить интернет, затем в VirtualBox создать снимок («Snapshots → Take») на случай ошибок.</p>
+                            <div class="notice">
+                                Названия пунктов в установщике Ubuntu зависят от версии, поэтому они могут немного отличаться. Логика остаётся той же.
+                            </div>
+                            <!-- МЕСТО ПОД ФОТО: slot-10. Файл: assets/images/works/slot-10-vm-result.png (или .jpg / .jpeg). Расширение укажите в js/photo-slots.js -->
+                            <figure class="shot-slot" data-photo-slot="slot-10">
+                                <div class="shot-slot-placeholder">
+                                    <span class="shot-slot-plus">+</span>
+                                    <span class="shot-slot-title">Добавить скриншот</span>
+                                    <span class="shot-slot-file">slot-10-vm-result</span>
+                                </div>
+                                <figcaption>Скриншот рабочего стола Ubuntu в виртуальной машине. Относится к работе «Пошаговая инструкция по установке операционной системы на виртуальной машине».</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                </article>
+
+                <nav class="theme-nav" aria-label="Другие темы">
+                    <a href="works-safety.html">← Техника безопасности и охрана труда</a>
+                    <a href="works-hardware.html">Компьютерное оборудование и периферийные устройства →</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+</body>
+</html>

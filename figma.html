@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проекты Figma — CAMILLE</title>
+    <meta name="description" content="Интерактивные прототипы сайтов в Figma: «Нота» и «Тёплый дом».">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-figma">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">Figma</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Figma · Интерфейсы</p>
+                    <h1>Проекты <em>в Figma</em></h1>
+                    <p class="hall-hero-lead">
+                        Дизайн интерфейсов с интерактивными прототипами. Два проекта готовы,
+                        место для третьего подготовлено.
+                    </p>
+                    <div class="hall-hero-actions">
+                        <a class="button" href="#project-01">«Нота» →</a>
+                        <a class="button button-outline" href="#project-02">«Тёплый дом» →</a>
+                    </div>
+                </div>
+
+                <ul class="hero-tags">
+                    <li>UI/UX Design</li>
+                    <li>Web Design</li>
+                    <li>Прототипы</li>
+                    <li>Визуальные концепции</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="figma-project" id="project-01">
+            <div class="container">
+                <div class="figma-project-head">
+                    <div>
+                        <span class="project-label">Project 01</span>
+                        <h2>«Нота»</h2>
+                        <p>Независимая музыкальная библиотека</p>
+                    </div>
+                    <a class="button" href="https://www.figma.com/proto/zjvnYMZzOJOXOYj9g7VnyD/Untitled?node-id=32-188&amp;p=f&amp;viewport=5%2C384%2C0.25&amp;t=L8bX6Rpz1UUlSD0X-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=32%3A188&amp;show-proto-sidebar=1&amp;page-id=29%3A2" target="_blank" rel="noopener noreferrer">Открыть прототип в Figma ↗</a>
+                </div>
+
+                <figure class="arch-frame reveal">
+                    <picture>
+                        <source srcset="assets/images/figma/nota-home.webp" type="image/webp">
+                        <img class="zoomable" src="assets/images/figma/nota-home.png" alt="Главный экран «Нота» в Figma: крупный заголовок «Звук, который рассказывает вашу историю» и кнопка «Найти свой звук»" width="1437" height="890" loading="lazy">
+                    </picture>
+                    <figcaption>Главный экран проекта. Нажмите, чтобы увеличить. Интерактивный прототип открывается по кнопке выше.</figcaption>
+                </figure>
+
+                <div class="split figma-details">
+                    <div class="reveal">
+                        <h3>Назначение</h3>
+                        <p>Главная страница музыкального сервиса: быстро объяснить идею и привести посетителя к поиску музыки через кнопку «Найти свой звук».</p>
+                        <h3>Идея дизайна</h3>
+                        <p>Белый фон, чёрный текст и один яркий акцент — розовая полоса объявления сверху. Заголовок набран высококонтрастной антиквой, последнее слово выделено курсивом. Вместо иллюстраций работает сама типографика.</p>
+                    </div>
+                    <div class="reveal">
+                        <h3>Решения UI/UX на экране</h3>
+                        <ul class="list">
+                            <li>Полоса объявления «НОВОЕ» со ссылкой «Слушать →» сообщает о новой коллекции, не занимая место в основном экране.</li>
+                            <li>Короткое меню: «Музыка», «Плейлисты», «Артисты», «Цены», значок избранного и кнопка «Войти».</li>
+                            <li>Чёткая последовательность чтения: надпись над заголовком, большой заголовок, три преимущества, главная кнопка, короткая подпись.</li>
+                            <li>Единственная заметная кнопка — чёрная «Найти свой звук →»: у посетителя один понятный следующий шаг.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="table-wrap reveal">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Элемент</th>
+                                <th>Содержимое на экране</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Объявление</td>
+                                <td>«НОВОЕ. Живые записи. Настоящие эмоции. Новая коллекция в Ноте. Слушать →»</td>
+                            </tr>
+                            <tr>
+                                <td>Логотип</td>
+                                <td>«нота», подпись «Независимая музыкальная библиотека»</td>
+                            </tr>
+                            <tr>
+                                <td>Меню</td>
+                                <td>Музыка, Плейлисты, Артисты, Цены, избранное, Войти</td>
+                            </tr>
+                            <tr>
+                                <td>Надпись над заголовком</td>
+                                <td>«Музыка для жизни и того, что вы создаёте»</td>
+                            </tr>
+                            <tr>
+                                <td>Заголовок</td>
+                                <td>«Звук, который рассказывает вашу историю» (слово «историю» курсивом)</td>
+                            </tr>
+                            <tr>
+                                <td>Кнопка</td>
+                                <td>«Найти свой звук →»</td>
+                            </tr>
+                            <tr>
+                                <td>Подпись</td>
+                                <td>«Слушайте свободно. Выбирайте сердцем.»</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="figma-project" id="project-02">
+            <div class="container">
+                <div class="figma-project-head">
+                    <div>
+                        <span class="project-label">Project 02</span>
+                        <h2>«Тёплый дом»</h2>
+                        <p>Приют для животных</p>
+                    </div>
+                    <a class="button" href="https://www.figma.com/proto/lTbSJrD7llmXGwPTe5H8yR/Untitled?node-id=2-2&amp;p=f&amp;viewport=443%2C242%2C0.02&amp;t=Q8WLofoF9VOeWfE8-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2%3A2&amp;show-proto-sidebar=1&amp;page-id=0%3A1" target="_blank" rel="noopener noreferrer">Открыть прототип в Figma ↗</a>
+                </div>
+
+                <figure class="arch-frame reveal">
+                    <picture>
+                        <source srcset="assets/images/figma/teplyi-dom-home.webp" type="image/webp">
+                        <img class="zoomable" src="assets/images/figma/teplyi-dom-home.png" alt="Главный экран приюта «Тёплый дом» в Figma: фотография чёрного мопса поверх крупного заголовка и две кнопки" width="1436" height="888" loading="lazy">
+                    </picture>
+                    <figcaption>Главный экран проекта. Нажмите, чтобы увеличить. Интерактивный прототип открывается по кнопке выше.</figcaption>
+                </figure>
+
+                <div class="split figma-details">
+                    <div class="reveal">
+                        <h3>Назначение</h3>
+                        <p>Тепло и эмоционально представить приют и привести посетителя к двум действиям: найти питомца («Найти друга») или помочь приюту.</p>
+                        <h3>Идея дизайна</h3>
+                        <p>Кремовый фон, тёмно-коричневый плотный шрифт для главных слов, терракотовый акцент для курсивной строки и кнопки. Фотография собаки с вырезанным контуром перекрывает заголовок, а за ней виден светлый круг.</p>
+                    </div>
+                    <div class="reveal">
+                        <h3>Решения UI/UX на экране</h3>
+                        <ul class="list">
+                            <li>Две кнопки разного веса: заполненная терракотовая «Найти друга →» и контурная «Помочь приюту». Главное действие выделено сильнее.</li>
+                            <li>Короткое меню: «Главная», «Найти друга», «О приюте», «Помощь», «Контакты» и значок избранного со счётчиком.</li>
+                            <li>Контраст двух шрифтов: плотный жирный без засечек для главных слов и курсивная антиква для эмоциональной строки.</li>
+                            <li>Повторяющийся элемент — четырёхконечная звезда: она есть в логотипе и рядом с фотографией.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="table-wrap reveal">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Элемент</th>
+                                <th>Содержимое на экране</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Логотип</td>
+                                <td>Четырёхконечная звезда и название «тёплый дом»</td>
+                            </tr>
+                            <tr>
+                                <td>Меню</td>
+                                <td>Главная, Найти друга, О приюте, Помощь, Контакты, избранное</td>
+                            </tr>
+                            <tr>
+                                <td>Надпись над заголовком</td>
+                                <td>«Приют для животных • с 2014 года»</td>
+                            </tr>
+                            <tr>
+                                <td>Заголовок</td>
+                                <td>Крупные строки «У каждо…» и «хвости…» (частично закрыты фото), курсивом «должен быть дом»</td>
+                            </tr>
+                            <tr>
+                                <td>Пояснение</td>
+                                <td>«Мы помогаем хвостикам встретить своих людей. А людям — найти того, кто будет ждать дома.»</td>
+                            </tr>
+                            <tr>
+                                <td>Кнопки</td>
+                                <td>«Найти друга →» и «Помочь приюту»</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!--
+            ТРЕТИЙ ПРОЕКТ FIGMA — КАК ЗАПОЛНИТЬ
+            1. Положите скриншоты в assets/images/figma/ (например, project-03-home.png).
+            2. Скопируйте блок <section class="figma-project" id="project-01"> целиком (он выше).
+            3. Замените id на project-03, название, описание, путь к картинке и ссылку на прототип.
+            4. Удалите блок «Project 03 / Coming soon» ниже: он нужен только пока проекта нет.
+            5. На главной странице (index.html) при желании добавьте карточку проекта.
+        -->
+        <section class="figma-project" id="project-03">
+            <div class="container">
+                <div class="project-soon">
+                    <div>
+                        <span class="project-label">Project 03</span>
+                        <h2>Coming <em>soon</em></h2>
+                        <p>Здесь появится третий проект: название, описание, экраны и ссылка на прототип.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-tint">
+            <div class="container split">
+                <div class="reveal">
+                    <span class="eyebrow">Критерии</span>
+                    <h2>Каким должен <em>быть проект</em></h2>
+                </div>
+                <ul class="requirements reveal">
+                    <li>Не менее трёх связанных экранов</li>
+                    <li>Единый визуальный стиль</li>
+                    <li>Логичная навигация</li>
+                    <li>Кликабельные кнопки</li>
+                    <li>Рабочие переходы</li>
+                    <li>Подходящие шрифты и цвета</li>
+                    <li>Изображения и иконки</li>
+                    <li>Продуманное расположение элементов</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+</body>
+</html>

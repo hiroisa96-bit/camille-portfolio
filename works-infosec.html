@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информационная безопасность — CAMILLE</title>
+    <meta name="description" content="Антивирусы, защита учётных записей и данных, резервное копирование и восстановление.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-works-infosec hall-hero-compact hall-hero-framed">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <a href="works.html">Works</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">IV</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Учебные работы · IV</p>
+                    <h1>Информационная безопасность</h1>
+                    <p class="hall-hero-lead">
+                        Антивирусы, защита учётных записей и данных, резервное копирование и
+                        восстановление.
+                    </p>
+                    <div class="theme-switcher">
+                        <button class="button button-small" id="toggle-all" type="button" data-state="closed">Развернуть все</button>
+                        <a class="button button-outline button-small" href="works.html">Все работы</a>
+                    </div>
+                </div>
+
+                <figure class="plate hall-hero-frame">
+                    <picture>
+                    <source srcset="assets/images/design/door-blue.webp" type="image/webp">
+                    <img src="assets/images/design/door-blue.jpg" alt="Голубая дверь в арке на стене из синей плитки" width="381" height="536">
+                    </picture>
+                    <span class="plate-caption">Tav. IV · Una porta blu</span>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <article>
+                    <details class="work" id="work-09">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Таблица правил безопасного использования внешних накопителей информации</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Защита данных</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>№</th>
+                                            <th>Правило</th>
+                                            <th>Зачем нужно</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Не подключать неизвестные и найденные флешки</td>
+                                            <td>Они могут содержать вирусы</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Проверять накопитель антивирусом перед открытием файлов</td>
+                                            <td>Защита от вредоносных программ</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Извлекать накопитель через «Безопасное извлечение устройства»</td>
+                                            <td>Не потерять данные и не повредить файловую систему</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Не отключать устройство во время копирования или записи</td>
+                                            <td>Предотвращение потери и повреждения файлов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Хранить важные данные в нескольких копиях</td>
+                                            <td>Накопители могут выйти из строя или потеряться</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Оберегать от падений, влаги, перегрева и магнитов</td>
+                                            <td>Защита от физических повреждений (особенно внешних жёстких дисков)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Вставлять разъём ровно и без усилия</td>
+                                            <td>Не сломать порт</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Защищать личные данные паролем или шифрованием</td>
+                                            <td>Защита конфиденциальности</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Не использовать накопитель при неисправности (нагрев, перебои, посторонние звуки)</td>
+                                            <td>Предупреждение потери данных</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>Подписывать накопители и хранить в чехле</td>
+                                            <td>Не перепутать и не потерять</td>
+                                        </tr>
+                                        <tr>
+                                            <td>11</td>
+                                            <td>Перед передачей накопителя другому лицу удалять личные данные</td>
+                                            <td>Защита информации</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12</td>
+                                            <td>Не заполнять накопитель полностью</td>
+                                            <td>При переполнении работа становится нестабильной</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод.</strong> Основные риски: вирусы, потеря данных и физические повреждения.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-41">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Сравнительная характеристика основных функций антивирусных программ</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Антивирусы и защита</span>
+                        </div>
+                        <div class="work-body">
+                            <p>Набор функций зависит от производителя, версии и тарифа, поэтому ниже описаны типовые функции и то, чем отличаются бесплатные и платные решения.</p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Функция</th>
+                                            <th>Что делает</th>
+                                            <th>Бесплатные (например, встроенный Microsoft Defender)</th>
+                                            <th>Платные пакеты (Internet Security и т. п.)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Защита в реальном времени</td>
+                                            <td>Проверяет файлы при открытии, копировании, запуске</td>
+                                            <td>Есть</td>
+                                            <td>Есть</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Сканирование по запросу и по расписанию</td>
+                                            <td>Быстрая, полная и выборочная проверки</td>
+                                            <td>Есть</td>
+                                            <td>Есть, больше настроек</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Обновление баз и облачная защита</td>
+                                            <td>Получение новых сигнатур и данных об угрозах</td>
+                                            <td>Есть</td>
+                                            <td>Есть</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Эвристический и поведенческий анализ</td>
+                                            <td>Поиск неизвестных угроз по поведению программы</td>
+                                            <td>Есть</td>
+                                            <td>Есть, обычно с расширенными модулями</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Защита веб-просмотра и фишинга</td>
+                                            <td>Блокирует опасные сайты и загрузки</td>
+                                            <td>Есть в браузере Edge (SmartScreen)</td>
+                                            <td>Модули для всех браузеров</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Брандмауэр</td>
+                                            <td>Фильтрует сетевые подключения</td>
+                                            <td>Брандмауэр Windows</td>
+                                            <td>Собственный брандмауэр с гибкой настройкой</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Защита от шифровальщиков</td>
+                                            <td>Блокирует изменение файлов в защищённых папках</td>
+                                            <td>Контролируемый доступ к папкам (нужно включить)</td>
+                                            <td>Отдельный модуль защиты и отката</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Проверка почты</td>
+                                            <td>Проверяет вложения и ссылки</td>
+                                            <td>Ограниченно</td>
+                                            <td>Есть у многих продуктов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Карантин</td>
+                                            <td>Изолирует найденные угрозы</td>
+                                            <td>Есть</td>
+                                            <td>Есть</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Дополнительно</td>
+                                            <td>Родительский контроль, менеджер паролей, VPN, защита платежей</td>
+                                            <td>Часть функций есть в Windows</td>
+                                            <td>Входят в пакеты старших тарифов</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод.</strong> Для базовой защиты достаточно встроенного антивируса. Платные пакеты оправданы, если нужны дополнительные модули и централизованное управление.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-48">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Перечень современных программ для резервного копирования данных</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Резервное копирование</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Программа</th>
+                                            <th>Тип</th>
+                                            <th>Что умеет</th>
+                                            <th>Лицензия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Резервное копирование Windows (История файлов, Windows Backup)</td>
+                                            <td>Встроенное</td>
+                                            <td>Копирует личные папки, помогает вернуть файлы и настройки</td>
+                                            <td>Входит в Windows</td>
+                                        </tr>
+                                        <tr>
+                                            <td>OneDrive (резервная копия папок)</td>
+                                            <td>Облако Microsoft</td>
+                                            <td>Копирует рабочий стол, документы, изображения</td>
+                                            <td>Бесплатный объём ограничен, дальше подписка</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Veeam Agent for Microsoft Windows (Free)</td>
+                                            <td>Образ диска и файлы</td>
+                                            <td>Резервные копии по расписанию, восстановление системы</td>
+                                            <td>Бесплатная редакция</td>
+                                        </tr>
+                                        <tr>
+                                            <td>AOMEI Backupper</td>
+                                            <td>Образ диска и файлы</td>
+                                            <td>Простое копирование и клонирование дисков</td>
+                                            <td>Есть бесплатная версия, часть функций платная</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Acronis True Image</td>
+                                            <td>Образ диска, облако</td>
+                                            <td>Копирование с защитой от шифровальщиков</td>
+                                            <td>Платная</td>
+                                        </tr>
+                                        <tr>
+                                            <td>FreeFileSync</td>
+                                            <td>Синхронизация</td>
+                                            <td>Сравнение и синхронизация папок</td>
+                                            <td>Бесплатная</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Duplicati</td>
+                                            <td>Копии в облако</td>
+                                            <td>Зашифрованные копии в облачные хранилища</td>
+                                            <td>Бесплатная, открытый код</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Time Machine</td>
+                                            <td>Встроенное в macOS</td>
+                                            <td>Автоматические копии на внешний диск</td>
+                                            <td>Входит в macOS</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p>Бесплатный Macrium Reflect Free больше не выпускается, поэтому его в перечень не включаем.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-50">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Схема основных способов защиты персонального компьютера от вредоносного программного обеспечения</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Антивирусы и защита</span>
+                            <span class="work-tag">Формат: схема и таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="schema">
+                                <div class="schema-title">ЗАЩИТА ПК ОТ ВРЕДОНОСНОГО ПО</div>
+                                <div class="schema-grid cols-3">
+                                    <div class="schema-cell">Антивирус и защита в реальном времени</div>
+                                    <div class="schema-cell">Брандмауэр</div>
+                                    <div class="schema-cell">Регулярные обновления системы и программ</div>
+                                    <div class="schema-cell">Учётная запись без прав администратора</div>
+                                    <div class="schema-cell">Резервное копирование данных</div>
+                                    <div class="schema-cell">Загрузка программ только с официальных сайтов</div>
+                                    <div class="schema-cell">Осторожность с почтой, ссылками и вложениями</div>
+                                    <div class="schema-cell">Проверка флешек и внешних дисков</div>
+                                    <div class="schema-cell">Обучение пользователей и правила работы</div>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Способ</th>
+                                            <th>От чего защищает</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Антивирус</td>
+                                            <td>Вирусы, трояны, шпионские программы, шифровальщики</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Брандмауэр</td>
+                                            <td>Сетевые атаки и несанкционированные подключения</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Обновления</td>
+                                            <td>Использование известных уязвимостей</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Обычная учётная запись</td>
+                                            <td>Установку вредоносной программы без ведома пользователя</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Резервные копии</td>
+                                            <td>Потерю данных после заражения или шифрования</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Официальные источники</td>
+                                            <td>Подделки и программы с вирусами</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Внимательность к письмам</td>
+                                            <td>Фишинг, поддельные вложения</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Проверка внешних накопителей</td>
+                                            <td>Заражение через флешку</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-51">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Сравнительный анализ двух антивирусных программ по основным функциональным возможностям</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Антивирусы и защита</span>
+                        </div>
+                        <div class="work-body">
+                            <p>Для сравнения выбраны встроенный Microsoft Defender (Безопасность Windows) и платный ESET. Состав функций зависит от версии продукта, поэтому перед использованием его нужно сверить на официальных сайтах.</p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Критерий</th>
+                                            <th>Microsoft Defender</th>
+                                            <th>ESET (платные пакеты)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Установка</td>
+                                            <td>Уже встроен в Windows</td>
+                                            <td>Нужно скачать и установить, потребуется лицензия</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Стоимость</td>
+                                            <td>Бесплатно</td>
+                                            <td>Платная подписка (есть пробный период)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Защита в реальном времени</td>
+                                            <td>Есть</td>
+                                            <td>Есть</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Облачная защита и эвристика</td>
+                                            <td>Есть</td>
+                                            <td>Есть</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Брандмауэр</td>
+                                            <td>Брандмауэр Windows</td>
+                                            <td>В пакетах Internet Security и выше</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Защита от шифровальщиков</td>
+                                            <td>Контролируемый доступ к папкам</td>
+                                            <td>Отдельный модуль</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Защита платежей и веба</td>
+                                            <td>SmartScreen</td>
+                                            <td>Защита банковских операций и веба в старших пакетах</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Дополнительные функции</td>
+                                            <td>Родительский контроль, проверка в автономном режиме</td>
+                                            <td>Менеджер паролей, защита от кражи ноутбука, другие модули (зависит от тарифа)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Нагрузка на систему</td>
+                                            <td>Интегрирован в систему</td>
+                                            <td>Зависит от модели; у производителя заявлена невысокая</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Управление</td>
+                                            <td>Приложение «Безопасность Windows»</td>
+                                            <td>Собственный интерфейс и расширенные настройки</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Кому подходит</td>
+                                            <td>Домашним и учебным компьютерам с базовыми требованиями</td>
+                                            <td>Тем, кому нужны дополнительные модули и поддержка</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод.</strong> Для учебного ПК достаточно Microsoft Defender при соблюдении правил безопасности. ESET выбирают, когда нужны дополнительные функции.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-52">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Алгоритм установки антивирусной программы и проверки корректности её запуска</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Антивирусы и защита</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <ol class="steps">
+                                <li>Убедиться, что на компьютере нет другого антивируса. Если есть, полностью удалить его через «Программы и компоненты» и перезагрузить ПК.</li>
+                                <li>Скачать установщик антивируса только с официального сайта производителя.</li>
+                                <li>Закрыть все программы, запустить установщик от имени администратора.</li>
+                                <li>Принять лицензионное соглашение, выбрать папку и компоненты (рекомендуемые настройки подходят большинству).</li>
+                                <li>Ввести лицензионный ключ или войти в учётную запись, если нужна лицензия.</li>
+                                <li>Дождаться окончания установки и при необходимости перезагрузить компьютер.</li>
+                                <li>Запустить антивирус и обновить антивирусные базы.</li>
+                                <li>Проверить статус: должны быть включены защита в реальном времени, брандмауэр и автоматическое обновление, предупреждений нет.</li>
+                                <li>Проверить значок антивируса в области уведомлений и в «Безопасность Windows → Защита от вирусов и угроз» (отображается ли активный антивирус).</li>
+                                <li>Проверить реакцию на безопасный тестовый файл EICAR, который скачивают с официального сайта eicar.org: антивирус должен сразу заблокировать его.</li>
+                                <li>Запустить быструю проверку и убедиться, что она завершается без ошибок.</li>
+                                <li>Настроить расписание проверки и автообновление (см. работу «Параметры настройки антивируса»).</li>
+                            </ol>
+                            <div class="notice">
+                                Тестовый файл EICAR не содержит вируса: это стандартный способ проверить реакцию антивируса. Скачивайте его только с официального сайта eicar.org.
+                            </div>
+                            <!-- МЕСТО ПОД ФОТО: slot-06. Файл: assets/images/works/slot-06-antivirus-scan.png (или .jpg / .jpeg). Расширение укажите в js/photo-slots.js -->
+                            <figure class="shot-slot" data-photo-slot="slot-06">
+                                <div class="shot-slot-placeholder">
+                                    <span class="shot-slot-plus">+</span>
+                                    <span class="shot-slot-title">Добавить скриншот</span>
+                                    <span class="shot-slot-file">slot-06-antivirus-scan</span>
+                                </div>
+                                <figcaption>Скриншот проверки антивирусом. Относится к работе «Алгоритм установки антивирусной программы и проверки корректности её запуска».</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-53">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Перечень основных параметров настройки антивирусной программы</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Антивирусы и защита</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Параметр</th>
+                                            <th>Что означает</th>
+                                            <th>Рекомендация</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Защита в реальном времени</td>
+                                            <td>Постоянная проверка файлов и процессов</td>
+                                            <td>Всегда включена</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Автоматическое обновление баз</td>
+                                            <td>Получение сведений о новых угрозах</td>
+                                            <td>Включено, проверка не реже раза в день</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Облачная защита</td>
+                                            <td>Сверка с базой угроз производителя</td>
+                                            <td>Включена</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Режим проверки</td>
+                                            <td>Быстрая, полная, выборочная проверка</td>
+                                            <td>Быстрая раз в неделю, полная раз в месяц</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Расписание проверки</td>
+                                            <td>Запуск проверки автоматически</td>
+                                            <td>В нерабочее время</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Проверка внешних накопителей</td>
+                                            <td>Автоматическая проверка флешек</td>
+                                            <td>Включена</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Защита веб-просмотра и почты</td>
+                                            <td>Блокировка опасных сайтов и вложений</td>
+                                            <td>Включена</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Исключения</td>
+                                            <td>Файлы и папки, которые не проверяются</td>
+                                            <td>Минимум; только доверенные объекты</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Карантин</td>
+                                            <td>Хранилище изолированных угроз</td>
+                                            <td>Периодически проверять и очищать</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Действие при обнаружении</td>
+                                            <td>Лечить, удалять, помещать в карантин</td>
+                                            <td>Вылечить или в карантин, без удаления вслепую</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Брандмауэр</td>
+                                            <td>Фильтрация сетевых соединений</td>
+                                            <td>Включён</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Защита настроек паролем</td>
+                                            <td>Запрет изменений без пароля</td>
+                                            <td>Включить на общих ПК</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Уведомления</td>
+                                            <td>Показ сообщений защиты</td>
+                                            <td>Оставить важные</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-58">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Классификация основных угроз информационной безопасности</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Защита информации</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Признак классификации</th>
+                                            <th>Виды угроз</th>
+                                            <th>Примеры</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>По свойству информации, которое нарушается</td>
+                                            <td>Угрозы конфиденциальности, целостности, доступности</td>
+                                            <td>Кража паролей; подмена данных; блокировка сервиса или шифровальщик</td>
+                                        </tr>
+                                        <tr>
+                                            <td>По источнику</td>
+                                            <td>Внешние и внутренние</td>
+                                            <td>Хакер из сети; недобросовестный или невнимательный сотрудник</td>
+                                        </tr>
+                                        <tr>
+                                            <td>По характеру возникновения</td>
+                                            <td>Умышленные и случайные</td>
+                                            <td>Целенаправленная атака; удаление файла по ошибке</td>
+                                        </tr>
+                                        <tr>
+                                            <td>По природе</td>
+                                            <td>Технические, программные, физические, организационные</td>
+                                            <td>Сбой диска; вирус; кража ноутбука; нарушение правил работы</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Вредоносное ПО</td>
+                                            <td>Вирусы, черви, трояны, программы-шпионы, шифровальщики, руткиты, рекламное ПО</td>
+                                            <td>Троян в «взломанной» программе</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Сетевые атаки</td>
+                                            <td>Подбор паролей, перехват трафика, DDoS, взлом сети</td>
+                                            <td>Атака на публичный Wi-Fi</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Социальная инженерия</td>
+                                            <td>Фишинг, обман по телефону и в мессенджерах</td>
+                                            <td>Письмо «от банка» с поддельной ссылкой</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Физические и природные</td>
+                                            <td>Кража, пожар, затопление, отключение электричества</td>
+                                            <td>Потеря флешки, скачок напряжения</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-59">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Схема основных направлений комплексной защиты информации</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Защита информации</span>
+                            <span class="work-tag">Формат: схема</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="schema">
+                                <div class="schema-title">КОМПЛЕКСНАЯ ЗАЩИТА ИНФОРМАЦИИ</div>
+                                <div class="schema-grid cols-2">
+                                    <div class="schema-cell">Правовая: законы, лицензии, соглашения</div>
+                                    <div class="schema-cell">Организационная: правила, инструкции, права доступа</div>
+                                    <div class="schema-cell">Техническая: антивирус, брандмауэр, шифрование</div>
+                                    <div class="schema-cell">Физическая: охрана помещения, замки, ИБП</div>
+                                    <div class="schema-cell">Криптографическая: шифрование, электронная подпись</div>
+                                    <div class="schema-cell">Обучение пользователей: грамотность и культура безопасности</div>
+                                    <div class="schema-cell">Резервное копирование и восстановление</div>
+                                    <div class="schema-cell">Контроль и аудит: журналы, мониторинг, проверки</div>
+                                </div>
+                            </div>
+                            <p><strong>Пояснение.</strong> Все направления работают вместе: если пропустить одно, остальные защищают хуже. Например, лучший антивирус не спасёт, если сотрудник отдаст пароль мошенникам.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-60">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Комплекс мероприятий по защите персонального компьютера от вредоносного программного обеспечения</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Антивирусы и защита</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Мера</th>
+                                            <th>Что сделать</th>
+                                            <th>Периодичность</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Антивирус</td>
+                                            <td>Установить и включить защиту в реальном времени, обновлять базы</td>
+                                            <td>Постоянно</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Проверка ПК</td>
+                                            <td>Быстрая и полная проверка</td>
+                                            <td>Раз в неделю и раз в месяц</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Обновления</td>
+                                            <td>Устанавливать обновления Windows, браузеров и программ</td>
+                                            <td>Автоматически, проверка раз в месяц</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Брандмауэр</td>
+                                            <td>Включить и не отключать без причины</td>
+                                            <td>Постоянно</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Права пользователя</td>
+                                            <td>Работать под обычной учётной записью, администратор только для установки</td>
+                                            <td>Постоянно</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Источники программ</td>
+                                            <td>Скачивать только с официальных сайтов, без «взломанных» программ</td>
+                                            <td>При каждой установке</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Электронная почта и ссылки</td>
+                                            <td>Не открывать вложения и ссылки от неизвестных отправителей, проверять адрес сайта</td>
+                                            <td>Постоянно</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Внешние накопители</td>
+                                            <td>Проверять флешки антивирусом, отключить автозапуск</td>
+                                            <td>При каждом подключении</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Резервные копии</td>
+                                            <td>Хранить копии важных данных отдельно от ПК</td>
+                                            <td>По плану (см. работу «План резервного копирования»)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Пароли и вход</td>
+                                            <td>Уникальные пароли, многофакторная аутентификация</td>
+                                            <td>Постоянно</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Wi-Fi</td>
+                                            <td>Не работать с важными данными в открытых сетях, при необходимости использовать VPN</td>
+                                            <td>Постоянно</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Обучение</td>
+                                            <td>Разбирать примеры фишинга и правил безопасности</td>
+                                            <td>Периодически</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Реакция на заражение</td>
+                                            <td>Отключить от сети, проверить антивирусом, сообщить администратору, при необходимости восстановить из копии</td>
+                                            <td>При признаках заражения</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Признаки заражения:</strong> компьютер стал тормозить, появились лишние окна и реклама, файлы не открываются или переименованы, антивирус отключился, трафик вырос без причины.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-61">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Рекомендации по защите учётных записей и персональных данных</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Защита информации</span>
+                            <span class="work-tag">Формат: список</span>
+                        </div>
+                        <div class="work-body">
+                            <ul class="list">
+                                <li><strong>Пароли.</strong> Длина не менее 12 символов, лучше фраза из нескольких слов. Для каждого сервиса свой пароль. Не использовать даты рождения и простые слова.</li>
+                                <li><strong>Менеджер паролей.</strong> Помогает хранить уникальные пароли и подсказывает, где они повторяются.</li>
+                                <li><strong>Многофакторная аутентификация.</strong> Включить везде, где доступна (см. работу «Многофакторная аутентификация»).</li>
+                                <li><strong>Фишинг.</strong> Не переходить по ссылкам из подозрительных писем, проверять адрес сайта, не вводить пароль по просьбе «службы поддержки».</li>
+                                <li><strong>Никому не сообщать</strong> пароли, коды из СМС и приложений-аутентификаторов.</li>
+                                <li><strong>Разные адреса</strong> почты для важных аккаунтов и для регистрации на сайтах.</li>
+                                <li><strong>Выход из аккаунта</strong> на чужих и общих компьютерах, не сохранять пароли в браузере на таких устройствах.</li>
+                                <li><strong>Обновления.</strong> Браузер и система должны быть обновлены.</li>
+                                <li><strong>Публичный Wi-Fi.</strong> Не вводить пароли и платёжные данные, использовать VPN.</li>
+                                <li><strong>Настройки приватности.</strong> Ограничить публичность профилей, проверять, каким приложениям выдан доступ к аккаунту.</li>
+                                <li><strong>Минимум данных.</strong> Не публиковать паспортные данные, адрес, документы и фото банковских карт.</li>
+                                <li><strong>Резервные способы восстановления.</strong> Проверить актуальность номера телефона и резервной почты.</li>
+                                <li><strong>Проверка утечек.</strong> Иногда проверять свой адрес почты в сервисах оповещения об утечках; при утечке менять пароль.</li>
+                                <li><strong>Утеря телефона.</strong> Знать, как удалённо выйти из аккаунтов и заблокировать устройство.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-62">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Алгоритм настройки многофакторной аутентификации для пользовательской учётной записи</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Защита информации</span>
+                        </div>
+                        <div class="work-body">
+                            <p>Пример для учётной записи Microsoft или Google. Названия пунктов меню могут немного отличаться.</p>
+                            <ol class="steps">
+                                <li>Установить на смартфон приложение-аутентификатор (Microsoft Authenticator, Google Authenticator или другое) из официального магазина приложений.</li>
+                                <li>Открыть сайт аккаунта и войти (account.microsoft.com или myaccount.google.com).</li>
+                                <li>Перейти в раздел «Безопасность» и выбрать «Двухэтапная аутентификация» или «Двухшаговая проверка».</li>
+                                <li>Нажать «Включить» и подтвердить пароль.</li>
+                                <li>Выбрать способ подтверждения: приложение-аутентификатор (надёжнее, чем СМС), ключ безопасности или СМС.</li>
+                                <li>Для приложения: отсканировать QR-код камерой телефона из приложения-аутентификатора.</li>
+                                <li>Ввести шестизначный код из приложения для подтверждения связи.</li>
+                                <li>Сохранить резервные коды восстановления в надёжное место (не в том же телефоне).</li>
+                                <li>Добавить резервный способ: второй телефон или ключ безопасности.</li>
+                                <li>Проверить работу: выйти из аккаунта и снова войти, подтвердив вход кодом.</li>
+                                <li>Проверить список подключённых устройств и приложений, удалить незнакомые.</li>
+                            </ol>
+                            <div class="notice warning">
+                                Если телефон потерян, без резервных кодов восстановить доступ бывает очень трудно. Сохраните их заранее.
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-63">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">План резервного копирования пользовательских данных</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Резервное копирование</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Раздел плана</th>
+                                            <th>Содержание</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Цель</td>
+                                            <td>Сохранить учебные работы, документы и фото при поломке диска, заражении, ошибке или краже</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Что копируется</td>
+                                            <td>Документы, рабочий стол, изображения, учебные проекты, закладки браузера, важные настройки программ</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Что не копируется</td>
+                                            <td>Системные и программные файлы (их можно установить заново), временные файлы</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Принцип «3-2-1»</td>
+                                            <td>3 копии данных (рабочая и две резервные), на 2 типах носителей, 1 копия хранится в другом месте или в облаке</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Где хранить</td>
+                                            <td>Основная копия на внешнем SSD или HDD, вторая в облаке (например, OneDrive или Google Диск)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Периодичность</td>
+                                            <td>Учебные файлы ежедневно или при изменении, остальные данные раз в неделю; полный образ системы раз в месяц</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Инструменты</td>
+                                            <td>Резервное копирование Windows или история файлов, OneDrive, FreeFileSync или Veeam Agent for Microsoft Windows Free</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Хранение версий</td>
+                                            <td>Не менее трёх последних версий копий; старые удалять по графику</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Защита копий</td>
+                                            <td>Пароль или шифрование, отключение внешнего диска после копирования</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Проверка</td>
+                                            <td>Раз в месяц открыть случайные файлы из копии; раз в квартал пробное восстановление</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Ответственный</td>
+                                            <td>Владелец данных, на общих ПК администратор</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Если копия не получилась</td>
+                                            <td>Записать ошибку, повторить, проверить место и состояние носителя</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-64">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Сравнительная таблица носителей и хранилищ резервных копий</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Резервное копирование</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Носитель / хранилище</th>
+                                            <th>Типичный объём</th>
+                                            <th>Скорость</th>
+                                            <th>Надёжность и риски</th>
+                                            <th>Плюсы</th>
+                                            <th>Минусы</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>USB-флешка</td>
+                                            <td>До сотен ГБ</td>
+                                            <td>Средняя</td>
+                                            <td>Легко потерять, ограниченный срок службы</td>
+                                            <td>Дёшево, удобно</td>
+                                            <td>Не подходит для главного хранилища</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Внешний жёсткий диск (HDD)</td>
+                                            <td>От сотен ГБ до нескольких ТБ</td>
+                                            <td>Средняя</td>
+                                            <td>Боится ударов и падений</td>
+                                            <td>Дешёвый объём</td>
+                                            <td>Механика, шум</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Внешний SSD</td>
+                                            <td>Сотни ГБ — несколько ТБ</td>
+                                            <td>Высокая</td>
+                                            <td>Устойчив к ударам</td>
+                                            <td>Быстрый, компактный</td>
+                                            <td>Дороже за ГБ</td>
+                                        </tr>
+                                        <tr>
+                                            <td>NAS (сетевое хранилище)</td>
+                                            <td>Несколько ТБ и больше</td>
+                                            <td>Зависит от сети</td>
+                                            <td>Нужен RAID и копия вне NAS</td>
+                                            <td>Копии для нескольких ПК, доступ из сети</td>
+                                            <td>Стоимость и настройка</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Облако (OneDrive, Google Диск и др.)</td>
+                                            <td>От нескольких ГБ, расширяется по подписке</td>
+                                            <td>Зависит от интернета</td>
+                                            <td>Копия вне дома, но нужна защита аккаунта</td>
+                                            <td>Доступ отовсюду, версии файлов</td>
+                                            <td>Подписка, зависимость от сети</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Оптические диски (DVD, Blu-ray)</td>
+                                            <td>4,7–25 ГБ и более</td>
+                                            <td>Низкая</td>
+                                            <td>Хорошо для архива, диски царапаются</td>
+                                            <td>Дёшево, не зависит от ПК</td>
+                                            <td>Мало места, неудобно</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Ленточные накопители (LTO)</td>
+                                            <td>Терабайты на кассету</td>
+                                            <td>Высокая последовательная</td>
+                                            <td>Долгое хранение в организациях</td>
+                                            <td>Дёшево для больших архивов</td>
+                                            <td>Дорогой привод, не для дома</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Вывод.</strong> Для дома оптимален внешний SSD или HDD плюс облако. Один носитель не считается надёжным.</p>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-65">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Обзор методов восстановления удалённых и повреждённых данных</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Резервное копирование</span>
+                            <span class="work-tag">Формат: таблица</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Золотое правило.</strong> При потере данных сразу прекратить запись на этот диск: новые данные могут затереть старые.</p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Ситуация</th>
+                                            <th>Метод восстановления</th>
+                                            <th>Комментарий</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Файл удалён недавно</td>
+                                            <td>Корзина: «Восстановить»</td>
+                                            <td>Работает, пока корзина не очищена</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Файл изменён или заменён</td>
+                                            <td>Свойства файла или папки → «Предыдущие версии» (если включена история файлов)</td>
+                                            <td>Нужна ранее включённая защита</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Файл в облаке</td>
+                                            <td>Корзина и история версий OneDrive или Google Диска</td>
+                                            <td>Хранится ограниченное время</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Есть резервная копия</td>
+                                            <td>Восстановить файл из копии</td>
+                                            <td>Самый надёжный способ</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Удалён из корзины или отформатирован диск</td>
+                                            <td>Программы восстановления (Recuva, TestDisk/PhotoRec, Disk Drill)</td>
+                                            <td>Восстанавливать на другой диск. На SSD с TRIM шансов меньше</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Повреждён документ Office</td>
+                                            <td>Word или Excel: «Открыть и восстановить», папка автосохранения, предыдущие версии</td>
+                                            <td>Помогает, если включено автосохранение</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Ошибки файловой системы</td>
+                                            <td>chkdsk (команда проверки диска) с копией данных заранее</td>
+                                            <td>Иногда ухудшает ситуацию без копии</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Флешка не открывается</td>
+                                            <td>Проверка диска, программы восстановления</td>
+                                            <td>Не форматировать до извлечения файлов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Диск стучит, не определяется</td>
+                                            <td>Прекратить использование, обратиться в лабораторию восстановления данных</td>
+                                            <td>Самостоятельное вскрытие недопустимо</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Заражение шифровальщиком</td>
+                                            <td>Восстановление из резервной копии, консультация специалистов</td>
+                                            <td>Не платить выкуп без консультации</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-66">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Алгоритм восстановления операционной системы с использованием точки восстановления или резервной копии</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Резервное копирование</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Если Windows загружается:</strong></p>
+                            <ol class="steps">
+                                <li>Сохранить открытые файлы и убедиться, что есть копия важных данных.</li>
+                                <li>Нажать Win+R, ввести rstrui и нажать Enter (или найти «Восстановление» в панели управления → «Запуск восстановления системы»).</li>
+                                <li>Выбрать точку восстановления, созданную до появления проблемы. Нажать «Поиск затрагиваемых программ», чтобы увидеть, какие программы будут удалены.</li>
+                                <li>Подтвердить выбор, нажать «Готово» и дождаться перезагрузки.</li>
+                                <li>Проверить, исчезла ли проблема. Если нет, повторить с более ранней точкой.</li>
+                            </ol>
+                            <p><strong>Если Windows не загружается:</strong></p>
+                            <ol class="steps">
+                                <li>Включить ПК и после трёх неудачных загрузок дождаться среды восстановления либо загрузиться с установочной флешки и выбрать «Восстановление системы».</li>
+                                <li>Выбрать «Поиск и устранение неисправностей → Дополнительные параметры → Восстановление системы», затем точку восстановления.</li>
+                                <li>Если точек нет, использовать «Восстановление при загрузке» или «Удалить обновления».</li>
+                                <li>Если есть образ системы или резервная копия (Veeam, Acronis и т. п.), запустить восстановление из неё и выбрать нужную копию.</li>
+                                <li>Если ничего не помогло: «Вернуть компьютер в исходное состояние» (с сохранением файлов) или чистая установка (см. работу «Установка операционной системы Windows»).</li>
+                                <li>После восстановления проверить работу системы, установить обновления, пересоздать точку восстановления.</li>
+                            </ol>
+                            <div class="notice warning">
+                                Точки восстановления работают, только если защита системы включена. Данные пользователя при этом не восстанавливаются, для них нужна резервная копия.
+                            </div>
+                            <!-- МЕСТО ПОД ФОТО: slot-07. Файл: assets/images/works/slot-07-restore-point.png (или .jpg / .jpeg). Расширение укажите в js/photo-slots.js -->
+                            <figure class="shot-slot" data-photo-slot="slot-07">
+                                <div class="shot-slot-placeholder">
+                                    <span class="shot-slot-plus">+</span>
+                                    <span class="shot-slot-title">Добавить скриншот</span>
+                                    <span class="shot-slot-file">slot-07-restore-point</span>
+                                </div>
+                                <figcaption>Скриншот точки восстановления системы. Относится к работе «Алгоритм восстановления операционной системы с использованием точки восстановления или резервной копии».</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-67">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Рекомендации по безопасному хранению и синхронизации данных в облачном хранилище</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Защита информации</span>
+                            <span class="work-tag">Формат: список</span>
+                        </div>
+                        <div class="work-body">
+                            <ul class="list">
+                                <li><strong>Синхронизация не равна резервной копии.</strong> Если удалить файл на ПК, он удалится и в облаке. Для защиты нужны версии файлов и отдельная копия.</li>
+                                <li><strong>Защитите аккаунт.</strong> Сильный уникальный пароль и многофакторная аутентификация.</li>
+                                <li><strong>Шифруйте важные файлы</strong> перед загрузкой (архив с паролем и AES-256 в 7-Zip, Cryptomator и т. п.).</li>
+                                <li><strong>Ограничьте доступ.</strong> Предоставляйте ссылки только нужным людям, ставьте права «просмотр» и срок действия.</li>
+                                <li><strong>Проверяйте общий доступ.</strong> Регулярно просматривайте, какие файлы открыты по ссылке.</li>
+                                <li><strong>Выборочная синхронизация.</strong> Синхронизируйте только нужные папки, чтобы не заполнить диск.</li>
+                                <li><strong>Проверяйте историю версий</strong> и настройки корзины: узнайте, сколько хранятся удалённые файлы.</li>
+                                <li><strong>Проверьте устройства и приложения</strong> с доступом к аккаунту, удалите лишние.</li>
+                                <li><strong>Не используйте чужие и общие компьютеры</strong> для работы с облаком, а если пришлось, выходите из аккаунта.</li>
+                                <li><strong>Чувствительные данные</strong> (паспорт, финансы, пароли) храните зашифрованными или не храните в облаке.</li>
+                                <li><strong>Учитывайте правила организации.</strong> Для учебных и рабочих данных используйте разрешённые сервисы.</li>
+                                <li><strong>Оставьте локальную копию.</strong> Не полагайтесь только на облако: сервис может заблокировать аккаунт или временно быть недоступен.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-68">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Алгоритм действий при потере или повреждении важных пользовательских данных</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Резервное копирование</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <ol class="steps">
+                                <li>Не паниковать и немедленно прекратить работу с диском или устройством: новая запись может затереть данные.</li>
+                                <li>Определить, что произошло: удаление, форматирование, повреждение файла, вирус, поломка носителя.</li>
+                                <li>Проверить «Корзину» и недавние файлы.</li>
+                                <li>Проверить «Предыдущие версии» файла и историю версий в облаке.</li>
+                                <li>Найти резервные копии (внешний диск, облако) и восстановить файлы оттуда.</li>
+                                <li>Если вирус или шифровальщик: отключить компьютер от сети, сообщить администратору, не платить мошенникам, восстанавливать из чистой копии после очистки системы.</li>
+                                <li>Если копии нет: использовать программу восстановления, сохраняя результат на другой носитель.</li>
+                                <li>Если носитель неисправен физически (стук, не определяется), прекратить включение и обратиться к специалистам.</li>
+                                <li>Проверить восстановленные файлы: открываются ли они и полны ли данные.</li>
+                                <li>Записать причину и принять меры: наладить резервное копирование (см. работу «План резервного копирования»), включить историю файлов, обновить антивирус.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </article>
+                <article>
+                    <details class="work" id="work-69">
+                        <summary>
+                            <span class="work-index" aria-hidden="true">✦</span>
+                            <h2 class="work-title">Комплексный алгоритм защиты, резервного копирования и восстановления информации</h2>
+                            <span class="work-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="work-meta">
+                            <span class="work-tag">Резервное копирование</span>
+                            <span class="work-tag">Формат: пошаговый алгоритм</span>
+                        </div>
+                        <div class="work-body">
+                            <p><strong>Этап 1. Защита (предотвращение)</strong></p>
+                            <ol class="steps">
+                                <li>Включить обновления Windows и программ.</li>
+                                <li>Установить антивирус, включить брандмауэр, работать под обычной учётной записью.</li>
+                                <li>Включить многофакторную аутентификацию и использовать уникальные пароли.</li>
+                                <li>Использовать только лицензионное ПО из официальных источников.</li>
+                            </ol>
+                            <p><strong>Этап 2. Резервное копирование</strong></p>
+                            <ol class="steps">
+                                <li>Определить важные данные и составить план «3-2-1» (см. работу «План резервного копирования»).</li>
+                                <li>Настроить автоматическое копирование на внешний носитель и в облако.</li>
+                                <li>Раз в месяц проверять копии и версии файлов.</li>
+                                <li>Создавать точку восстановления перед установкой драйверов и крупных программ.</li>
+                            </ol>
+                            <p><strong>Этап 3. Обнаружение проблемы</strong></p>
+                            <ol class="steps">
+                                <li>Следить за признаками: замедление, странные окна, пропавшие файлы, сообщения антивируса.</li>
+                                <li>При подозрении изолировать компьютер от сети и сообщить администратору.</li>
+                            </ol>
+                            <p><strong>Этап 4. Восстановление</strong></p>
+                            <ol class="steps">
+                                <li>Очистить систему от угрозы антивирусом.</li>
+                                <li>Восстановить файлы из корзины, версий, облака или копии.</li>
+                                <li>При необходимости восстановить систему с точки восстановления или образа (см. работу «Восстановление ОС из точки восстановления»).</li>
+                                <li>Проверить работу системы и данных.</li>
+                            </ol>
+                            <p><strong>Этап 5. Анализ</strong></p>
+                            <ol class="steps">
+                                <li>Записать причину и принятые меры.</li>
+                                <li>Исправить слабые места и обновить план.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </article>
+
+                <nav class="theme-nav" aria-label="Другие темы">
+                    <a href="works-hardware.html">← Компьютерное оборудование и периферийные устройства</a>
+                    <a href="works-safety.html">Техника безопасности и охрана труда →</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+</body>
+</html>

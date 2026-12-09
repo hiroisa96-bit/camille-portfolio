@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMILLE — Personal Digital Museum</title>
+    <link rel="icon" href="assets/images/ui/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/museum.css">
+</head>
+<body>
+    <!-- Вступление: двери открываются один раз при первом визите -->
+    <div class="intro" id="intro" aria-hidden="true">
+        <div class="door door-left"></div>
+        <div class="door door-right"></div>
+        <p class="intro-title">CAMILLE</p>
+        <button class="intro-skip" id="introSkip" type="button">Skip Intro</button>
+    </div>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <main class="hero">
+        <div class="hero-statue"></div>
+
+        <div class="hero-text">
+            <h1>CAMILLE</h1>
+            <p class="hero-subtitle">PERSONAL DIGITAL MUSEUM</p>
+            <p class="hero-motto">Explore • Learn • Create</p>
+            <p class="hero-description">
+                Музей, в котором знания, технологии и искусство собраны в одном пространстве.
+                Автор — Kamil Ahmetov, Web Designer &amp; Digital Creator.
+            </p>
+            <a class="enter-button" href="works.html">Enter the Museum →</a>
+        </div>
+
+        <p class="hero-progress" id="progress">Залов посещено: 0 / 6</p>
+    </main>
+
+    <!-- Полноэкранное меню с картой музея -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <script src="js/visited.js"></script>
+    <script src="js/museum.js"></script>
+</body>
+</html>

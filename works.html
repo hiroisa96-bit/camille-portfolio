@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учебные работы — CAMILLE</title>
+    <meta name="description" content="Учебные практические работы по темам: безопасность, операционные системы, оборудование, информационная безопасность.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-works">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">Works</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Учебные работы</p>
+                    <h1>Практика <em>по темам</em></h1>
+                    <p class="hall-hero-lead">
+                        Выполненные практические работы по компьютерной тематике: таблицы,
+                        схемы, алгоритмы и инструкции. Каждая работа открывается полностью.
+                    </p>
+                    <div class="hall-hero-actions">
+                        <a class="button" href="#themes">Четыре раздела</a>
+                        <a class="button button-outline" href="#catalog">Каталог работ</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="themes">
+            <div class="container">
+                <span class="eyebrow">Залы практики</span>
+                <h2>Четыре <em>раздела</em></h2>
+                <ul class="theme-links">
+                    <li>
+                        <a href="works-safety.html">
+                            <span class="theme-art" aria-hidden="true">
+                                <picture>
+                                    <source srcset="assets/images/design/torino.webp" type="image/webp">
+                                    <img src="assets/images/design/torino.jpg" alt="" loading="lazy">
+                                </picture>
+                            </span>
+                            <span class="num">I</span>
+                            <span class="name">Техника безопасности и охрана труда</span>
+                            <span class="count">9 работ</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="works-os.html">
+                            <span class="theme-art" aria-hidden="true">
+                                <picture>
+                                    <source srcset="assets/images/design/facade-porto.webp" type="image/webp">
+                                    <img src="assets/images/design/facade-porto.jpg" alt="" loading="lazy">
+                                </picture>
+                            </span>
+                            <span class="num">II</span>
+                            <span class="name">Операционные системы и программное обеспечение</span>
+                            <span class="count">28 работ</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="works-hardware.html">
+                            <span class="theme-art" aria-hidden="true">
+                                <picture>
+                                    <source srcset="assets/images/design/arch-obidos.webp" type="image/webp">
+                                    <img src="assets/images/design/arch-obidos.jpg" alt="" loading="lazy">
+                                </picture>
+                            </span>
+                            <span class="num">III</span>
+                            <span class="name">Компьютерное оборудование и периферийные устройства</span>
+                            <span class="count">17 работ</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="works-infosec.html">
+                            <span class="theme-art" aria-hidden="true">
+                                <picture>
+                                    <source srcset="assets/images/design/door-blue.webp" type="image/webp">
+                                    <img src="assets/images/design/door-blue.jpg" alt="" loading="lazy">
+                                </picture>
+                            </span>
+                            <span class="num">IV</span>
+                            <span class="name">Информационная безопасность</span>
+                            <span class="count">19 работ</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="works-toolbar" id="catalog">
+            <div class="container">
+                <div class="toolbar-row">
+                    <div class="search-field">
+                        <label class="eyebrow" for="works-search">Поиск по названию</label>
+                        <input class="field-input" id="works-search" type="search" placeholder="Например: антивирус, принтер, BIOS" autocomplete="off">
+                    </div>
+                    <div>
+                        <label class="eyebrow" for="works-sort">Сортировка</label>
+                        <select class="field-select" id="works-sort">
+                            <option value="order">По порядку выполнения</option>
+                            <option value="title">По названию (А–Я)</option>
+                            <option value="theme">По теме</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="chip-row chip-row-spaced" role="group" aria-label="Фильтр по теме">
+                    <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+                    <button class="chip" type="button" data-filter="safety" aria-pressed="false">Техника безопасности и охрана труда</button>
+                    <button class="chip" type="button" data-filter="os" aria-pressed="false">Операционные системы и программное обеспечение</button>
+                    <button class="chip" type="button" data-filter="hardware" aria-pressed="false">Компьютерное оборудование и периферийные устройства</button>
+                    <button class="chip" type="button" data-filter="infosec" aria-pressed="false">Информационная безопасность</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="container">
+                <p class="results-note" id="works-count" aria-live="polite">Найдено работ: 73</p>
+                <ul class="works-list" id="works-list">
+                    <li class="works-item" data-order="0" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Проверить и выписать, какие файлы и программы можно удалить" data-search="проверить и выписать, какие файлы и программы можно удалить программное обеспечение операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-01">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Проверить и выписать, какие файлы и программы можно удалить
+                                <span class="works-desc">Программное обеспечение. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="1" data-theme="safety" data-theme-name="Техника безопасности и охрана труда" data-title="Анализ рабочего места пользователя и соответствие требованиям техники безопасности" data-search="анализ рабочего места пользователя и соответствие требованиям техники безопасности техника безопасности техника безопасности и охрана труда">
+                        <a class="works-link" href="works-safety.html#work-02">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Анализ рабочего места пользователя и соответствие требованиям техники безопасности
+                                <span class="works-desc">Техника безопасности. Анализ проводится по чек-листу. Столбец «Результат осмотра» заполняется по факту проверки</span>
+                            </span>
+                            <span class="works-theme">Техника безопасности и охрана труда</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="2" data-theme="safety" data-theme-name="Техника безопасности и охрана труда" data-title="Таблица основных требований электробезопасности при эксплуатации периферийных устройств" data-search="таблица основных требований электробезопасности при эксплуатации периферийных устройств техника безопасности техника безопасности и охрана труда">
+                        <a class="works-link" href="works-safety.html#work-03">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Таблица основных требований электробезопасности при эксплуатации периферийных устройств
+                                <span class="works-desc">Техника безопасности. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Техника безопасности и охрана труда</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="3" data-theme="safety" data-theme-name="Техника безопасности и охрана труда" data-title="Типичные нарушения правил эксплуатации клавиатуры и мыши и способы их устранения" data-search="типичные нарушения правил эксплуатации клавиатуры и мыши и способы их устранения техника безопасности техника безопасности и охрана труда">
+                        <a class="works-link" href="works-safety.html#work-04">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Типичные нарушения правил эксплуатации клавиатуры и мыши и способы их устранения
+                                <span class="works-desc">Техника безопасности. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Техника безопасности и охрана труда</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="4" data-theme="safety" data-theme-name="Техника безопасности и охрана труда" data-title="Сообщение о требованиях к организации рабочего места при длительной работе за монитором" data-search="сообщение о требованиях к организации рабочего места при длительной работе за монитором техника безопасности техника безопасности и охрана труда">
+                        <a class="works-link" href="works-safety.html#work-05">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сообщение о требованиях к организации рабочего места при длительной работе за монитором
+                                <span class="works-desc">Техника безопасности. Формат: список</span>
+                            </span>
+                            <span class="works-theme">Техника безопасности и охрана труда</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="5" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Инструкция по безопасной замене картриджа принтера" data-search="инструкция по безопасной замене картриджа принтера обслуживание и ремонт компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-06">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Инструкция по безопасной замене картриджа принтера
+                                <span class="works-desc">Обслуживание и ремонт. Формат: пошаговый алгоритм и список</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="6" data-theme="safety" data-theme-name="Техника безопасности и охрана труда" data-title="Сравнительная характеристика требований безопасности при работе со сканером и МФУ" data-search="сравнительная характеристика требований безопасности при работе со сканером и мфу техника безопасности техника безопасности и охрана труда">
+                        <a class="works-link" href="works-safety.html#work-07">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сравнительная характеристика требований безопасности при работе со сканером и МФУ
+                                <span class="works-desc">Техника безопасности. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Техника безопасности и охрана труда</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="7" data-theme="safety" data-theme-name="Техника безопасности и охрана труда" data-title="Памятка по безопасной работе с наушниками и гарнитурой" data-search="памятка по безопасной работе с наушниками и гарнитурой техника безопасности техника безопасности и охрана труда">
+                        <a class="works-link" href="works-safety.html#work-08">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Памятка по безопасной работе с наушниками и гарнитурой
+                                <span class="works-desc">Техника безопасности. Формат: список</span>
+                            </span>
+                            <span class="works-theme">Техника безопасности и охрана труда</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="8" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Таблица правил безопасного использования внешних накопителей информации" data-search="таблица правил безопасного использования внешних накопителей информации защита данных информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-09">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Таблица правил безопасного использования внешних накопителей информации
+                                <span class="works-desc">Защита данных. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="9" data-theme="safety" data-theme-name="Техника безопасности и охрана труда" data-title="Алгоритм действий при обнаружении повреждения сетевого кабеля или разъёма" data-search="алгоритм действий при обнаружении повреждения сетевого кабеля или разъёма техника безопасности техника безопасности и охрана труда">
+                        <a class="works-link" href="works-safety.html#work-10">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм действий при обнаружении повреждения сетевого кабеля или разъёма
+                                <span class="works-desc">Техника безопасности. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Техника безопасности и охрана труда</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="10" data-theme="safety" data-theme-name="Техника безопасности и охрана труда" data-title="Алгоритм действий при возникновении аварийной ситуации при работе с периферийным устройством" data-search="алгоритм действий при возникновении аварийной ситуации при работе с периферийным устройством техника безопасности техника безопасности и охрана труда">
+                        <a class="works-link" href="works-safety.html#work-11">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм действий при возникновении аварийной ситуации при работе с периферийным устройством
+                                <span class="works-desc">Техника безопасности. Аварийная ситуация: дым, запах гари, искры, сильный нагрев, треск, залив жидкостью, поражение током</span>
+                            </span>
+                            <span class="works-theme">Техника безопасности и охрана труда</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="11" data-theme="safety" data-theme-name="Техника безопасности и охрана труда" data-title="Обобщённая памятка по технике безопасности при работе с основными периферийными устройствами" data-search="обобщённая памятка по технике безопасности при работе с основными периферийными устройствами техника безопасности техника безопасности и охрана труда">
+                        <a class="works-link" href="works-safety.html#work-12">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Обобщённая памятка по технике безопасности при работе с основными периферийными устройствами
+                                <span class="works-desc">Техника безопасности. Формат: список</span>
+                            </span>
+                            <span class="works-theme">Техника безопасности и охрана труда</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="12" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Проверить и удалить ненужные файлы с учебных компьютеров" data-search="проверить и удалить ненужные файлы с учебных компьютеров программное обеспечение операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-13">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Проверить и удалить ненужные файлы с учебных компьютеров
+                                <span class="works-desc">Программное обеспечение. Это реальная очистка, поэтому действовать нужно осторожно. Ниже безопасная последовательность</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="13" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Таблица внутренних и внешних устройств персонального компьютера с указанием их назначения" data-search="таблица внутренних и внешних устройств персонального компьютера с указанием их назначения оборудование компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-14">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Таблица внутренних и внешних устройств персонального компьютера с указанием их назначения
+                                <span class="works-desc">Оборудование. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="14" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Схема системной платы с обозначением основных компонентов и интерфейсов" data-search="схема системной платы с обозначением основных компонентов и интерфейсов оборудование компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-15">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Схема системной платы с обозначением основных компонентов и интерфейсов
+                                <span class="works-desc">Оборудование. Схема обобщённая: на реальных платах расположение элементов отличается</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="15" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Сравнительная характеристика основных параметров современных центральных процессоров" data-search="сравнительная характеристика основных параметров современных центральных процессоров оборудование компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-16">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сравнительная характеристика основных параметров современных центральных процессоров
+                                <span class="works-desc">Оборудование. Конкретные числа зависят от модели. Для итоговой работы нужно выбрать две-три модели с сайтов производителей (intel.com,…</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="16" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Таблица основных характеристик модулей оперативной памяти" data-search="таблица основных характеристик модулей оперативной памяти оборудование компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-17">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Таблица основных характеристик модулей оперативной памяти
+                                <span class="works-desc">Оборудование. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="17" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Последовательность действий по диагностике состояния накопителя информации" data-search="последовательность действий по диагностике состояния накопителя информации диагностика компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-18">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Последовательность действий по диагностике состояния накопителя информации
+                                <span class="works-desc">Диагностика. Результат проверки зависит от конкретного диска, поэтому здесь описана только методика</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="18" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Алгоритм диагностики неисправности клавиатуры или компьютерной мыши" data-search="алгоритм диагностики неисправности клавиатуры или компьютерной мыши диагностика компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-19">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм диагностики неисправности клавиатуры или компьютерной мыши
+                                <span class="works-desc">Диагностика. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="19" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Алгоритм настройки подключённого принтера или монитора" data-search="алгоритм настройки подключённого принтера или монитора обслуживание и ремонт компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-20">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм настройки подключённого принтера или монитора
+                                <span class="works-desc">Обслуживание и ремонт. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="20" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Перечень основных операций профилактического обслуживания персонального компьютера" data-search="перечень основных операций профилактического обслуживания персонального компьютера обслуживание и ремонт компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-21">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Перечень основных операций профилактического обслуживания персонального компьютера
+                                <span class="works-desc">Обслуживание и ремонт. Формат: список</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="21" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Алгоритм первичной диагностики неисправного периферийного устройства" data-search="алгоритм первичной диагностики неисправного периферийного устройства диагностика компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-22">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм первичной диагностики неисправного периферийного устройства
+                                <span class="works-desc">Диагностика. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="22" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Таблица неисправностей монитора, их признаков и возможных причин возникновения" data-search="таблица неисправностей монитора, их признаков и возможных причин возникновения обслуживание и ремонт компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-23">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Таблица неисправностей монитора, их признаков и возможных причин возникновения
+                                <span class="works-desc">Обслуживание и ремонт. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="23" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Перечень типовых неисправностей микрофона, колонок и гарнитуры" data-search="перечень типовых неисправностей микрофона, колонок и гарнитуры обслуживание и ремонт компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-24">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Перечень типовых неисправностей микрофона, колонок и гарнитуры
+                                <span class="works-desc">Обслуживание и ремонт. Формат: список</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="24" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Перечень типовых неисправностей веб-камер и способов их устранения" data-search="перечень типовых неисправностей веб-камер и способов их устранения обслуживание и ремонт компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-25">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Перечень типовых неисправностей веб-камер и способов их устранения
+                                <span class="works-desc">Обслуживание и ремонт. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="25" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Комплексный алгоритм выявления неисправности, проведения ремонта и проверки работоспособности периферийного устройства" data-search="комплексный алгоритм выявления неисправности, проведения ремонта и проверки работоспособности периферийного устройства обслуживание и ремонт компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-26">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Комплексный алгоритм выявления неисправности, проведения ремонта и проверки работоспособности периферийного устройства
+                                <span class="works-desc">Обслуживание и ремонт. Формат: таблица, пошаговый алгоритм и список</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="26" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Сравнительная таблица основных операционных систем" data-search="сравнительная таблица основных операционных систем операционные системы операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-27">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сравнительная таблица основных операционных систем
+                                <span class="works-desc">Операционные системы. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="27" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Схема основных функций операционной системы" data-search="схема основных функций операционной системы операционные системы операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-28">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Схема основных функций операционной системы
+                                <span class="works-desc">Операционные системы. Формат: схема и таблица</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="28" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Таблица системных требований современных операционных систем" data-search="таблица системных требований современных операционных систем операционные системы операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-29">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Таблица системных требований современных операционных систем
+                                <span class="works-desc">Операционные системы. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="29" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Алгоритм подготовки персонального компьютера к установке операционной системы" data-search="алгоритм подготовки персонального компьютера к установке операционной системы установка и настройка ос операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-30">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм подготовки персонального компьютера к установке операционной системы
+                                <span class="works-desc">Установка и настройка ОС. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="30" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Сравнительная характеристика способов установки операционных систем" data-search="сравнительная характеристика способов установки операционных систем установка и настройка ос операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-31">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сравнительная характеристика способов установки операционных систем
+                                <span class="works-desc">Установка и настройка ОС. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="31" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Инструкция по созданию загрузочного USB-накопителя" data-search="инструкция по созданию загрузочного usb-накопителя установка и настройка ос операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-32">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Инструкция по созданию загрузочного USB-накопителя
+                                <span class="works-desc">Установка и настройка ОС. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="32" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Перечень основных параметров BIOS и UEFI, используемых при установке операционной системы" data-search="перечень основных параметров bios и uefi, используемых при установке операционной системы установка и настройка ос операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-33">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Перечень основных параметров BIOS и UEFI, используемых при установке операционной системы
+                                <span class="works-desc">Установка и настройка ОС. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="33" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Схема возможной структуры разделов системного накопителя" data-search="схема возможной структуры разделов системного накопителя установка и настройка ос операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-34">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Схема возможной структуры разделов системного накопителя
+                                <span class="works-desc">Установка и настройка ОС. Формат: схема</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="34" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Сравнительная характеристика основных файловых систем" data-search="сравнительная характеристика основных файловых систем операционные системы операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-35">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сравнительная характеристика основных файловых систем
+                                <span class="works-desc">Операционные системы. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="35" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Пошаговый алгоритм установки операционной системы Windows" data-search="пошаговый алгоритм установки операционной системы windows установка и настройка ос операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-36">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Пошаговый алгоритм установки операционной системы Windows
+                                <span class="works-desc">Установка и настройка ОС. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="36" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Сравнительная характеристика двух дистрибутивов Linux" data-search="сравнительная характеристика двух дистрибутивов linux операционные системы операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-37">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сравнительная характеристика двух дистрибутивов Linux
+                                <span class="works-desc">Операционные системы. Для сравнения выбраны Ubuntu и Linux Mint: оба подходят новичкам</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="37" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Последовательность первоначальной настройки установленной операционной системы" data-search="последовательность первоначальной настройки установленной операционной системы установка и настройка ос операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-38">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Последовательность первоначальной настройки установленной операционной системы
+                                <span class="works-desc">Установка и настройка ОС. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="38" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Алгоритм создания и настройки учётной записи пользователя" data-search="алгоритм создания и настройки учётной записи пользователя установка и настройка ос операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-39">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм создания и настройки учётной записи пользователя
+                                <span class="works-desc">Установка и настройка ОС. Пример для Windows 11</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="39" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Перечень основных драйверов, необходимых после установки операционной системы" data-search="перечень основных драйверов, необходимых после установки операционной системы установка и настройка ос операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-40">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Перечень основных драйверов, необходимых после установки операционной системы
+                                <span class="works-desc">Установка и настройка ОС. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="40" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Сравнительная характеристика основных функций антивирусных программ" data-search="сравнительная характеристика основных функций антивирусных программ антивирусы и защита информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-41">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сравнительная характеристика основных функций антивирусных программ
+                                <span class="works-desc">Антивирусы и защита. Набор функций зависит от производителя, версии и тарифа, поэтому ниже описаны типовые функции и то, чем отличаются бесплатные…</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="41" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Последовательность действий при восстановлении некорректно работающего приложения" data-search="последовательность действий при восстановлении некорректно работающего приложения прикладные программы операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-42">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Последовательность действий при восстановлении некорректно работающего приложения
+                                <span class="works-desc">Прикладные программы. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="42" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Таблица типичных ошибок установки операционной системы и прикладных программ" data-search="таблица типичных ошибок установки операционной системы и прикладных программ установка и настройка ос операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-43">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Таблица типичных ошибок установки операционной системы и прикладных программ
+                                <span class="works-desc">Установка и настройка ОС. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="43" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Алгоритм подготовки операционной системы к установке офисного пакета" data-search="алгоритм подготовки операционной системы к установке офисного пакета прикладные программы операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-44">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм подготовки операционной системы к установке офисного пакета
+                                <span class="works-desc">Прикладные программы. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="44" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Сравнительная характеристика программ для работы с PDF-документами" data-search="сравнительная характеристика программ для работы с pdf-документами прикладные программы операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-45">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сравнительная характеристика программ для работы с PDF-документами
+                                <span class="works-desc">Прикладные программы. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="45" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Сравнительная характеристика современных программ для видеоконференций" data-search="сравнительная характеристика современных программ для видеоконференций прикладные программы операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-46">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сравнительная характеристика современных программ для видеоконференций
+                                <span class="works-desc">Прикладные программы. Ограничения бесплатных тарифов у сервисов меняются, поэтому актуальные цифры нужно смотреть на официальных сайтах</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="46" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Перечень современных программ для работы с аудио и видео" data-search="перечень современных программ для работы с аудио и видео прикладные программы операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-47">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Перечень современных программ для работы с аудио и видео
+                                <span class="works-desc">Прикладные программы. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="47" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Перечень современных программ для резервного копирования данных" data-search="перечень современных программ для резервного копирования данных резервное копирование информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-48">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Перечень современных программ для резервного копирования данных
+                                <span class="works-desc">Резервное копирование. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="48" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Последовательность комплексной установки, настройки и проверки работоспособности Microsoft Office и современных прикладных программ" data-search="последовательность комплексной установки, настройки и проверки работоспособности microsoft office и современных прикладных программ прикладные программы операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-49">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Последовательность комплексной установки, настройки и проверки работоспособности Microsoft Office и современных прикладных программ
+                                <span class="works-desc">Прикладные программы. Формат: таблица и пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="49" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Схема основных способов защиты персонального компьютера от вредоносного программного обеспечения" data-search="схема основных способов защиты персонального компьютера от вредоносного программного обеспечения антивирусы и защита информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-50">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Схема основных способов защиты персонального компьютера от вредоносного программного обеспечения
+                                <span class="works-desc">Антивирусы и защита. Формат: схема и таблица</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="50" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Сравнительный анализ двух антивирусных программ по основным функциональным возможностям" data-search="сравнительный анализ двух антивирусных программ по основным функциональным возможностям антивирусы и защита информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-51">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сравнительный анализ двух антивирусных программ по основным функциональным возможностям
+                                <span class="works-desc">Антивирусы и защита. Для сравнения выбраны встроенный Microsoft Defender (Безопасность Windows) и платный ESET. Состав функций зависит от версии…</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="51" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Алгоритм установки антивирусной программы и проверки корректности её запуска" data-search="алгоритм установки антивирусной программы и проверки корректности её запуска антивирусы и защита информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-52">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм установки антивирусной программы и проверки корректности её запуска
+                                <span class="works-desc">Антивирусы и защита. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="52" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Перечень основных параметров настройки антивирусной программы" data-search="перечень основных параметров настройки антивирусной программы антивирусы и защита информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-53">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Перечень основных параметров настройки антивирусной программы
+                                <span class="works-desc">Антивирусы и защита. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="53" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Таблица различий между лицензионным и нелицензионным программным обеспечением" data-search="таблица различий между лицензионным и нелицензионным программным обеспечением лицензирование и обновления операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-54">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Таблица различий между лицензионным и нелицензионным программным обеспечением
+                                <span class="works-desc">Лицензирование и обновления. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="54" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Алгоритм установки и активации лицензионного программного обеспечения с официального источника" data-search="алгоритм установки и активации лицензионного программного обеспечения с официального источника лицензирование и обновления операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-55">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм установки и активации лицензионного программного обеспечения с официального источника
+                                <span class="works-desc">Лицензирование и обновления. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="55" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Алгоритм установки и активации нелицензионного программного обеспечения" data-search="алгоритм установки и активации нелицензионного программного обеспечения лицензирование и обновления операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-56">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм установки и активации нелицензионного программного обеспечения
+                                <span class="works-desc">Лицензирование и обновления. Формат: пошаговый алгоритм и список</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="56" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Перечень основных причин регулярного обновления лицензионного программного обеспечения" data-search="перечень основных причин регулярного обновления лицензионного программного обеспечения лицензирование и обновления операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-57">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Перечень основных причин регулярного обновления лицензионного программного обеспечения
+                                <span class="works-desc">Лицензирование и обновления. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="57" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Классификация основных угроз информационной безопасности" data-search="классификация основных угроз информационной безопасности защита информации информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-58">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Классификация основных угроз информационной безопасности
+                                <span class="works-desc">Защита информации. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="58" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Схема основных направлений комплексной защиты информации" data-search="схема основных направлений комплексной защиты информации защита информации информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-59">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Схема основных направлений комплексной защиты информации
+                                <span class="works-desc">Защита информации. Формат: схема</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="59" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Комплекс мероприятий по защите персонального компьютера от вредоносного программного обеспечения" data-search="комплекс мероприятий по защите персонального компьютера от вредоносного программного обеспечения антивирусы и защита информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-60">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Комплекс мероприятий по защите персонального компьютера от вредоносного программного обеспечения
+                                <span class="works-desc">Антивирусы и защита. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="60" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Рекомендации по защите учётных записей и персональных данных" data-search="рекомендации по защите учётных записей и персональных данных защита информации информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-61">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Рекомендации по защите учётных записей и персональных данных
+                                <span class="works-desc">Защита информации. Формат: список</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="61" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Алгоритм настройки многофакторной аутентификации для пользовательской учётной записи" data-search="алгоритм настройки многофакторной аутентификации для пользовательской учётной записи защита информации информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-62">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм настройки многофакторной аутентификации для пользовательской учётной записи
+                                <span class="works-desc">Защита информации. Пример для учётной записи Microsoft или Google. Названия пунктов меню могут немного отличаться</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="62" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="План резервного копирования пользовательских данных" data-search="план резервного копирования пользовательских данных резервное копирование информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-63">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                План резервного копирования пользовательских данных
+                                <span class="works-desc">Резервное копирование. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="63" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Сравнительная таблица носителей и хранилищ резервных копий" data-search="сравнительная таблица носителей и хранилищ резервных копий резервное копирование информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-64">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сравнительная таблица носителей и хранилищ резервных копий
+                                <span class="works-desc">Резервное копирование. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="64" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Обзор методов восстановления удалённых и повреждённых данных" data-search="обзор методов восстановления удалённых и повреждённых данных резервное копирование информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-65">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Обзор методов восстановления удалённых и повреждённых данных
+                                <span class="works-desc">Резервное копирование. Формат: таблица</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="65" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Алгоритм восстановления операционной системы с использованием точки восстановления или резервной копии" data-search="алгоритм восстановления операционной системы с использованием точки восстановления или резервной копии резервное копирование информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-66">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм восстановления операционной системы с использованием точки восстановления или резервной копии
+                                <span class="works-desc">Резервное копирование. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="66" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Рекомендации по безопасному хранению и синхронизации данных в облачном хранилище" data-search="рекомендации по безопасному хранению и синхронизации данных в облачном хранилище защита информации информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-67">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Рекомендации по безопасному хранению и синхронизации данных в облачном хранилище
+                                <span class="works-desc">Защита информации. Формат: список</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="67" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Алгоритм действий при потере или повреждении важных пользовательских данных" data-search="алгоритм действий при потере или повреждении важных пользовательских данных резервное копирование информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-68">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Алгоритм действий при потере или повреждении важных пользовательских данных
+                                <span class="works-desc">Резервное копирование. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="68" data-theme="infosec" data-theme-name="Информационная безопасность" data-title="Комплексный алгоритм защиты, резервного копирования и восстановления информации" data-search="комплексный алгоритм защиты, резервного копирования и восстановления информации резервное копирование информационная безопасность">
+                        <a class="works-link" href="works-infosec.html#work-69">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Комплексный алгоритм защиты, резервного копирования и восстановления информации
+                                <span class="works-desc">Резервное копирование. Формат: пошаговый алгоритм</span>
+                            </span>
+                            <span class="works-theme">Информационная безопасность</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="69" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Сборка комплекта ПК для трёх пользователей: студент, бухгалтер, веб-разработчик" data-search="сборка комплекта пк для трёх пользователей: студент, бухгалтер, веб-разработчик сборка пк компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-70">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Сборка комплекта ПК для трёх пользователей: студент, бухгалтер, веб-разработчик
+                                <span class="works-desc">Сборка ПК. Формат: таблица, пошаговый алгоритм и список</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="70" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Диагностика ПК или ноутбука: таблица устройств, драйверов, конфигураций и приложений" data-search="диагностика пк или ноутбука: таблица устройств, драйверов, конфигураций и приложений диагностика компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-71">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Диагностика ПК или ноутбука: таблица устройств, драйверов, конфигураций и приложений
+                                <span class="works-desc">Диагностика. Я не могу запустить диагностику на вашем компьютере, поэтому ниже дана готовая таблица. В столбце «Свойства» после слов «Моё…</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="71" data-theme="hardware" data-theme-name="Компьютерное оборудование и периферийные устройства" data-title="Тест периферии: клавиатура и мышь" data-search="тест периферии: клавиатура и мышь диагностика компьютерное оборудование и периферийные устройства">
+                        <a class="works-link" href="works-hardware.html#work-72">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Тест периферии: клавиатура и мышь
+                                <span class="works-desc">Диагностика. Результаты тестов нужно получить на вашем компьютере, поэтому ниже дан порядок проведения и протокол для заполнения. Я не…</span>
+                            </span>
+                            <span class="works-theme">Компьютерное оборудование и периферийные устройства</span>
+                        </a>
+                    </li>
+                    <li class="works-item" data-order="72" data-theme="os" data-theme-name="Операционные системы и программное обеспечение" data-title="Пошаговая инструкция по установке операционной системы на виртуальной машине" data-search="пошаговая инструкция по установке операционной системы на виртуальной машине виртуальные машины операционные системы и программное обеспечение">
+                        <a class="works-link" href="works-os.html#work-73">
+                            <span class="works-index" aria-hidden="true">✦</span>
+                            <span class="works-name">
+                                Пошаговая инструкция по установке операционной системы на виртуальной машине
+                                <span class="works-desc">Виртуальные машины. Установка Ubuntu в программе VirtualBox: пошаговая инструкция из 16 шагов</span>
+                            </span>
+                            <span class="works-theme">Операционные системы и программное обеспечение</span>
+                        </a>
+                    </li>
+                </ul>
+                <p class="empty-state" id="works-empty" hidden>Ничего не найдено. Попробуйте другое слово или сбросьте фильтр.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+</body>
+</html>

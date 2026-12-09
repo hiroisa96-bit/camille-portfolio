@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMILLE — персональное портфолио веб-дизайнера</title>
+    <meta name="description" content="CAMILLE: персональное портфолио Камиля Ахметова, веб-дизайнера. Сайты, интерфейсы Figma, 3D-модели Blender и учебные работы.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&subset=cyrillic&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/theme-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a class="logo" href="index.html" aria-label="CAMILLE — на главную">
+                <span class="logo-name">CAMILLE</span>
+                <span class="logo-sub">personal portfolio</span>
+            </a>
+
+            <nav class="nav" id="site-nav" aria-label="Основная навигация">
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="index.html" aria-current="page">Главная</a></li>
+                    <li><a class="nav-link" href="about.html">Обо мне</a></li>
+                    <li class="nav-item">
+                        <button class="nav-toggle-sub" type="button" aria-expanded="false" aria-haspopup="true">Работы ▾</button>
+                        <ul class="nav-sub">
+                            <li><a href="works.html">Учебные работы</a></li>
+                            <li><a href="blender.html">Blender</a></li>
+                            <li><a href="figma.html">Figma</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-toggle-sub" type="button" aria-expanded="false" aria-haspopup="true">Технологии ▾</button>
+                        <ul class="nav-sub">
+                            <li><a href="ux-ui.html">UX/UI</a></li>
+                            <li><a href="html-css.html">HTML и CSS</a></li>
+                            <li><a href="javascript.html">JavaScript</a></li>
+                            <li><a href="data.html">Данные и интерактивность</a></li>
+                        </ul>
+                    </li>
+                    <li><a class="nav-link" href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-tools">
+                <button class="icon-button" id="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false">☾</button>
+                <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero">
+            <div class="container">
+                <span class="hero-greeting">Saluti da</span>
+                <h1 class="hero-title">CAMILLE</h1>
+
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <span class="eyebrow">Personal portfolio / Web designer</span>
+                        <span class="hero-script">создаю цифровые проекты, где красота работает на удобство</span>
+
+                        <p class="hero-text">
+                            Меня зовут Камиль Ахметов. Я изучаю веб-дизайн: создаю сайты, интернет-магазины
+                            и интерфейсы, а ещё моделирую трёхмерные сцены.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a class="button" href="works.html">Смотреть работы →</a>
+                            <a class="button button-outline" href="about.html">Обо мне</a>
+                        </div>
+
+                        <ul class="hero-meta">
+                            <li>Web Design</li>
+                            <li>Группа WEB-135</li>
+                            <li>2 курс</li>
+                        </ul>
+                    </div>
+
+                    <div class="hero-visual">
+                        <span class="hero-star" aria-hidden="true" data-parallax="0.15">✦</span>
+                        <div class="hero-postmark" aria-hidden="true" data-parallax="0.08"></div>
+                        <!-- МЕСТО ПОД ФОТО: главный портрет. Файл: assets/images/profile/camille-portrait.jpg (или .png / .jpeg). Расширение указано в js/photo-slots.js -->
+                        <figure class="portrait" data-photo-slot="profile">
+                            <div class="portrait-placeholder">
+                                <span class="portrait-monogram">К</span>
+                                <span class="portrait-hint">Здесь будет фото</span>
+                            </div>
+                        </figure>
+                        <div class="hero-stamp stamp" aria-hidden="true" data-parallax="-0.1">
+                            <div class="stamp-inner">
+                                <picture>
+                                    <source srcset="assets/images/design/stamp-rome.webp" type="image/webp">
+                                    <img src="assets/images/design/stamp-rome.jpg" alt="Почтовая марка с видом на Колизей" width="560" height="580">
+                                </picture>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span class="marquee-item">Web design</span>
+                <span class="marquee-item">Figma</span>
+                <span class="marquee-item">Blender</span>
+                <span class="marquee-item">HTML</span>
+                <span class="marquee-item">CSS</span>
+                <span class="marquee-item">JavaScript</span>
+                <span class="marquee-item">UI/UX</span>
+                <span class="marquee-item">Saluti da CAMILLE</span>
+                <span class="marquee-item">Web design</span>
+                <span class="marquee-item">Figma</span>
+                <span class="marquee-item">Blender</span>
+                <span class="marquee-item">HTML</span>
+                <span class="marquee-item">CSS</span>
+                <span class="marquee-item">JavaScript</span>
+                <span class="marquee-item">UI/UX</span>
+                <span class="marquee-item">Saluti da CAMILLE</span>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="container split">
+                <div class="reveal">
+                    <span class="eyebrow">I. Обо мне</span>
+                    <h2>Дизайн, который <em>понятен</em></h2>
+                    <div class="stamp about-stamp">
+                        <div class="stamp-inner duotone">
+                            <picture>
+                                <source srcset="assets/images/design/david-sky.webp" type="image/webp">
+                                <img src="assets/images/design/david-sky.jpg" alt="Статуя Давида на фоне синего неба" width="400" height="801" loading="lazy">
+                            </picture>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text reveal">
+                    <p class="lead">
+                        Мне нравится работать с визуальной частью проектов, продумывать удобство
+                        взаимодействия и воплощать собственные идеи в жизнь.
+                    </p>
+                    <p>
+                        Для меня важно не просто создавать красивые работы, но и понимать, как они устроены,
+                        как работают и какую пользу приносят человеку.
+                    </p>
+                    <a class="button button-outline" href="about.html">Читать полностью</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="awning" aria-hidden="true"></div>
+
+        <section class="section section-tint">
+            <div class="container split split-reverse">
+                <div class="reveal">
+                    <ul class="skills-list">
+                        <li>
+                            <span>
+                                <span class="skill-name">HTML</span>
+                                <span class="skill-note">Структура и семантика страниц этого портфолио</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span>
+                                <span class="skill-name">CSS</span>
+                                <span class="skill-note">Сетки, адаптивность, светлая и тёмная темы</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span>
+                                <span class="skill-name">JavaScript</span>
+                                <span class="skill-note">Поиск, фильтры, галерея, работа с базой данных</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span>
+                                <span class="skill-name">Figma</span>
+                                <span class="skill-note">Два интерактивных прототипа сайтов</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span>
+                                <span class="skill-name">Blender</span>
+                                <span class="skill-note">3D-сцена «Музыкальная студия»</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span>
+                                <span class="skill-name">UI/UX Design</span>
+                                <span class="skill-note">Принципы, применённые в проектах и на этом сайте</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span>
+                                <span class="skill-name">Создание сайтов</span>
+                                <span class="skill-note">От макета и вёрстки до публикации</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span>
+                                <span class="skill-name">Проектирование интернет-магазинов</span>
+                                <span class="skill-note">Направление, которое я изучаю по специальности</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span>
+                                <span class="skill-name">Визуальная композиция</span>
+                                <span class="skill-note">Типографика, палитра, ритм и пространство</span>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="reveal">
+                    <span class="eyebrow">II. Навыки</span>
+                    <h2>Чем я <em>занимаюсь</em></h2>
+                    <p>
+                        Список направлений, в которых я учусь и работаю. Здесь нет процентов и оценок:
+                        подтверждением служат работы в разделах сайта.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <span class="eyebrow">III. Избранное</span>
+                <h2>Проекты <em>и модели</em></h2>
+
+                <div class="feature-row">
+                    <a class="feature feature-a reveal" href="blender.html">
+                        <div class="feature-media stamp">
+                            <div class="stamp-inner">
+                                <picture>
+                                    <source srcset="assets/images/blender/music-studio-render.webp" type="image/webp">
+                                    <img src="assets/images/blender/music-studio-render.png" alt="3D-сцена музыкальной студии в Blender: рабочая зона с компьютером и кабина для записи" width="1030" height="590" loading="lazy">
+                                </picture>
+                            </div>
+                        </div>
+                        <span class="feature-number">Blender · 3D-сцена</span>
+                        <h3 class="feature-title">Музыкальная студия</h3>
+                        <p class="feature-text">Рабочая зона с мебелью и аппаратурой и отдельная кабина для записи вокала.</p>
+                    </a>
+
+                    <a class="feature feature-b reveal" href="figma.html#project-01">
+                        <div class="feature-media stamp">
+                            <div class="stamp-inner">
+                                <picture>
+                                    <source srcset="assets/images/figma/nota-home.webp" type="image/webp">
+                                    <img src="assets/images/figma/nota-home.png" alt="Главный экран музыкальной библиотеки «Нота» в Figma" width="1437" height="890" loading="lazy">
+                                </picture>
+                            </div>
+                        </div>
+                        <span class="feature-number">Figma · Проект 01</span>
+                        <h3 class="feature-title">«Нота»</h3>
+                        <p class="feature-text">Независимая музыкальная библиотека.</p>
+                    </a>
+
+                    <a class="feature feature-c reveal" href="figma.html#project-02">
+                        <div class="feature-media stamp">
+                            <div class="stamp-inner">
+                                <picture>
+                                    <source srcset="assets/images/figma/teplyi-dom-home.webp" type="image/webp">
+                                    <img src="assets/images/figma/teplyi-dom-home.png" alt="Главный экран приюта для животных «Тёплый дом» в Figma" width="1436" height="888" loading="lazy">
+                                </picture>
+                            </div>
+                        </div>
+                        <span class="feature-number">Figma · Проект 02</span>
+                        <h3 class="feature-title">«Тёплый дом»</h3>
+                        <p class="feature-text">Приют для животных: фото поверх крупного заголовка.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-tint">
+            <div class="container split">
+                <div class="reveal">
+                    <span class="eyebrow">IV. Учебные работы</span>
+                    <h2>Практика <em>по темам</em></h2>
+                    <p>
+                        Все выполненные практические работы собраны по четырём направлениям: от техники
+                        безопасности до информационной безопасности.
+                    </p>
+                </div>
+                <div class="reveal">
+                    <ul class="theme-links">
+                        <li>
+                            <a href="works-safety.html">
+                                <span class="num">I</span>
+                                <span class="name">Техника безопасности и охрана труда</span>
+                                <span class="count">9 работ</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="works-os.html">
+                                <span class="num">II</span>
+                                <span class="name">Операционные системы и программное обеспечение</span>
+                                <span class="count">28 работ</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="works-hardware.html">
+                                <span class="num">III</span>
+                                <span class="name">Компьютерное оборудование и периферийные устройства</span>
+                                <span class="count">17 работ</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="works-infosec.html">
+                                <span class="num">IV</span>
+                                <span class="name">Информационная безопасность</span>
+                                <span class="count">19 работ</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <figure class="mood-card card reveal">
+                    <picture>
+                        <source srcset="assets/images/design/moodboard-camille.webp" type="image/webp">
+                        <img class="zoomable" src="assets/images/design/moodboard-camille.jpg" alt="Мудборд Mediterraneo: античная статуя, почтовые марки, синяя плитка, балконы и голубая дверь" width="2400" height="1700" loading="lazy">
+                    </picture>
+                    <figcaption>Mediterraneo · moodboard: настроение этого портфолио.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="quote-band">
+            <div class="container reveal">
+                <span class="star" aria-hidden="true">✦</span>
+                <p>Стать сильным специалистом и разбираться в своём деле на самом высоком уровне</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container split">
+                <div class="reveal">
+                    <h2>Есть <em>вопрос</em> или идея?</h2>
+                </div>
+                <div class="reveal">
+                    <p class="lead">Напишите мне через форму: сообщение попадёт напрямую владельцу портфолио.</p>
+                    <a class="button" href="contacts.html">Написать →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-tiles" aria-hidden="true"></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <p class="footer-saluti">Saluti da</p>
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-sub">personal portfolio / web designer</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Разделы</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные и интерактивность</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Принципы UX/UI — CAMILLE</title>
+    <meta name="description" content="Восемь принципов UX/UI, применённых в портфолио и проектах Figma.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="README.md">Guide</a>
+            <a href="#" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-ux-ui">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">UX/UI</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">UX/UI</p>
+                    <h1>Принципы <em>дизайна</em></h1>
+                    <p class="hall-hero-lead">
+                        Восемь принципов, которые применены в этом портфолио и в Figma-
+                        проектах: что они значат, зачем нужны и где их можно увидеть.
+                    </p>
+                    <div class="hall-hero-actions">
+                        <a class="button" href="#principle-1">Восемь принципов →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <nav class="columns-nav" aria-label="Восемь принципов">
+                    <a class="column-link" href="#principle-1"><span class="column-shape" aria-hidden="true"></span><span class="column-num">I</span><span class="column-name">Иерархия</span></a>
+                    <a class="column-link" href="#principle-2"><span class="column-shape" aria-hidden="true"></span><span class="column-num">II</span><span class="column-name">Контраст</span></a>
+                    <a class="column-link" href="#principle-3"><span class="column-shape" aria-hidden="true"></span><span class="column-num">III</span><span class="column-name">Единство</span></a>
+                    <a class="column-link" href="#principle-4"><span class="column-shape" aria-hidden="true"></span><span class="column-num">IV</span><span class="column-name">Навигация</span></a>
+                    <a class="column-link" href="#principle-5"><span class="column-shape" aria-hidden="true"></span><span class="column-num">V</span><span class="column-name">Читаемость</span></a>
+                    <a class="column-link" href="#principle-6"><span class="column-shape" aria-hidden="true"></span><span class="column-num">VI</span><span class="column-name">Отклик</span></a>
+                    <a class="column-link" href="#principle-7"><span class="column-shape" aria-hidden="true"></span><span class="column-num">VII</span><span class="column-name">Адаптивность</span></a>
+                    <a class="column-link" href="#principle-8"><span class="column-shape" aria-hidden="true"></span><span class="column-num">VIII</span><span class="column-name">Группировка</span></a>
+                </nav>
+                <article class="principle reveal" id="principle-1">
+                    <div>
+                        <span class="principle-number">I</span>
+                        <h2>Визуальная иерархия</h2>
+                    </div>
+                    <div>
+                        <dl>
+                            <dt>Что это значит</dt>
+                            <dd>Расстановка акцентов размером, весом, цветом и положением элементов, чтобы взгляд шёл от главного к второстепенному.</dd>
+                            <dt>Зачем нужен</dt>
+                            <dd>Человек решает, читать ли страницу, за несколько секунд. Иерархия показывает, с чего начать и куда нажать.</dd>
+                            <dt>Как применён в портфолио</dt>
+                            <dd>На главном экране самый крупный элемент — слово CAMILLE шрифтом Playfair Display. Над ним курсивное «Saluti da», под ним мелкая надпись прописными буквами и курсивная строка кирпичного цвета, затем абзац и две кнопки: заполненная лимонная (главное действие) и контурная (второстепенное).</dd>
+                            <dt>Пример</dt>
+                            <dd>Главный экран этого сайта. В Figma-проекте «Нота» та же идея: заголовок, пояснение и единственная заметная кнопка.</dd>
+                        </dl>
+
+                        <figure class="media-frame">
+                            <picture>
+                                <source srcset="assets/images/ui/ux-hierarchy.webp" type="image/webp">
+                                <img class="zoomable" src="assets/images/ui/ux-hierarchy.png" alt="Главный экран портфолио CAMILLE: крупное название, курсивная строка, кнопки" width="1440" height="860" loading="lazy">
+                            </picture>
+                            <figcaption>Главный экран: от названия к кнопкам.</figcaption>
+                        </figure>
+                    </div>
+                </article>
+                <article class="principle reveal" id="principle-2">
+                    <div>
+                        <span class="principle-number">II</span>
+                        <h2>Контрастность</h2>
+                    </div>
+                    <div>
+                        <dl>
+                            <dt>Что это значит</dt>
+                            <dd>Заметное различие между текстом и фоном, а также между главными и второстепенными элементами.</dd>
+                            <dt>Зачем нужен</dt>
+                            <dd>Достаточный контраст делает текст читаемым при любом освещении и помогает людям со слабым зрением.</dd>
+                            <dt>Как применён в портфолио</dt>
+                            <dd>Основной текст тёмно-синий на тёплой бумаге, заголовки и ссылки кобальтовые. Лимонный цвет используется только как заливка кнопок с кобальтовым текстом, а кирпичный — для редких акцентов. В тёмной теме фон становится ночным синим, а заголовки светлеют, контраст сохраняется.</dd>
+                            <dt>Пример</dt>
+                            <dd>Пары цветов ниже: числа посчитаны по формуле WCAG (для обычного текста рекомендуется не менее 4.5).</dd>
+                        </dl>
+                        <div class="demo-box">
+                            <div class="demo-contrast">
+                                <div class="demo-swatch swatch-ink">Текст на бумаге: 13.5</div>
+                                <div class="demo-swatch swatch-cobalt">Кобальт на бумаге: 7.7</div>
+                                <div class="demo-swatch swatch-muted">Приглушённый текст: 6.7</div>
+                                <div class="demo-swatch swatch-brick">Кирпичный акцент: 7.2</div>
+                                <div class="demo-swatch swatch-lemon">Кнопка: 6.5</div>
+                                <div class="demo-swatch swatch-dark">Тёмная тема: 14.7</div>
+                            </div>
+                        </div>
+                        <figure class="media-frame">
+                            <picture>
+                                <source srcset="assets/images/ui/ux-theme.webp" type="image/webp">
+                                <img class="zoomable" src="assets/images/ui/ux-theme.png" alt="Главный экран портфолио в тёмной теме" width="1440" height="860" loading="lazy">
+                            </picture>
+                            <figcaption>Тёмная тема: палитра и типографика сохраняются.</figcaption>
+                        </figure>
+                    </div>
+                </article>
+                <article class="principle reveal" id="principle-3">
+                    <div>
+                        <span class="principle-number">III</span>
+                        <h2>Единообразие элементов</h2>
+                    </div>
+                    <div>
+                        <dl>
+                            <dt>Что это значит</dt>
+                            <dd>Одинаковые по смыслу элементы выглядят и работают одинаково на всех страницах.</dd>
+                            <dt>Зачем нужен</dt>
+                            <dd>Привычка переносится с одной страницы на другую, и человеку не нужно учиться заново.</dd>
+                            <dt>Как применён в портфолио</dt>
+                            <dd>Все кнопки используют один класс button, все фильтры — chip, у каждой страницы одинаковый заголовок с мелкой надписью и курсивным акцентом. Страницы разделяет один и тот же полосатый тент, а повторяющийся значок — звезда ✦.</dd>
+                            <dt>Пример</dt>
+                            <dd>Кнопки и фильтры ниже одинаковы на страницах работ, Figma, контактов и админ-панели.</dd>
+                        </dl>
+                        <div class="demo-box">
+                            <div class="chip-row">
+                                <a class="button button-small" href="works.html">Основная</a>
+                                <a class="button button-outline button-small" href="about.html">Второстепенная</a>
+                                <span class="chip is-active">Фильтр выбран</span>
+                                <span class="chip">Фильтр</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </article>
+                <article class="principle reveal" id="principle-4">
+                    <div>
+                        <span class="principle-number">IV</span>
+                        <h2>Удобная навигация</h2>
+                    </div>
+                    <div>
+                        <dl>
+                            <dt>Что это значит</dt>
+                            <dd>Структура меню и ссылок, по которой легко понять, где ты находишься и как попасть в нужный раздел.</dd>
+                            <dt>Зачем нужен</dt>
+                            <dd>Если нужное место не найти за пару секунд, человек уходит с сайта.</dd>
+                            <dt>Как применён в портфолио</dt>
+                            <dd>Десять разделов сгруппированы в выпадающие списки «Работы» и «Технологии». Текущая страница подчёркнута и помечена атрибутом aria-current. На телефоне меню открывается на весь экран, есть ссылка «Перейти к содержимому», а внизу тематических страниц — переход к соседней теме.</dd>
+                            <dt>Пример</dt>
+                            <dd>Шапка сайта с открытым списком «Технологии».</dd>
+                        </dl>
+
+                        <figure class="media-frame">
+                            <picture>
+                                <source srcset="assets/images/ui/ux-navigation.webp" type="image/webp">
+                                <img class="zoomable" src="assets/images/ui/ux-navigation.png" alt="Шапка сайта с открытым выпадающим меню Технологии" width="1440" height="330" loading="lazy">
+                            </picture>
+                            <figcaption>Выпадающий список: текущий раздел отмечен.</figcaption>
+                        </figure>
+                    </div>
+                </article>
+                <article class="principle reveal" id="principle-5">
+                    <div>
+                        <span class="principle-number">V</span>
+                        <h2>Читаемость текста</h2>
+                    </div>
+                    <div>
+                        <dl>
+                            <dt>Что это значит</dt>
+                            <dd>Удобный размер шрифта, длина строки и межстрочный интервал.</dd>
+                            <dt>Зачем нужен</dt>
+                            <dd>Длинные строки и мелкий текст быстро утомляют, и читать перестают.</dd>
+                            <dt>Как применён в портфолио</dt>
+                            <dd>Основной текст набран шрифтом Inter размером около 17 пикселей с межстрочным интервалом 1.7. Ширина абзаца ограничена значением 62ch (около 62 символов). Заголовки набраны антиквой Playfair Display, что создаёт контраст с основным текстом, а код — моноширинным JetBrains Mono.</dd>
+                            <dt>Пример</dt>
+                            <dd>Блок «Обо мне».</dd>
+                        </dl>
+
+                        <figure class="media-frame">
+                            <picture>
+                                <source srcset="assets/images/ui/ux-readability.webp" type="image/webp">
+                                <img class="zoomable" src="assets/images/ui/ux-readability.png" alt="Текст раздела Обо мне с ограниченной шириной строки" width="693" height="874" loading="lazy">
+                            </picture>
+                            <figcaption>Короткая строка и просторный интервал.</figcaption>
+                        </figure>
+                    </div>
+                </article>
+                <article class="principle reveal" id="principle-6">
+                    <div>
+                        <span class="principle-number">VI</span>
+                        <h2>Обратная связь</h2>
+                    </div>
+                    <div>
+                        <dl>
+                            <dt>Что это значит</dt>
+                            <dd>Интерфейс сообщает человеку, что его действие замечено и что произошло.</dd>
+                            <dt>Зачем нужен</dt>
+                            <dd>Без отклика непонятно, сработала ли кнопка, и человек нажимает повторно или уходит.</dd>
+                            <dt>Как применён в портфолио</dt>
+                            <dd>Кнопки и строки списков меняются при наведении. Форма проверяет поля и подсвечивает ошибки, во время отправки кнопка показывает «Отправка…», затем появляется сообщение об успехе или ошибке. Кнопка копирования кода меняет подпись на «Скопировано». При загрузке данных выводятся статусы.</dd>
+                            <dt>Пример</dt>
+                            <dd>Форма на странице «Контакты» с ошибками проверки.</dd>
+                        </dl>
+
+                        <figure class="media-frame">
+                            <picture>
+                                <source srcset="assets/images/ui/ux-feedback.webp" type="image/webp">
+                                <img class="zoomable" src="assets/images/ui/ux-feedback.png" alt="Форма обратной связи с подсвеченными полями и сообщениями об ошибках" width="603" height="717" loading="lazy">
+                            </picture>
+                            <figcaption>Ошибки показаны рядом с полями.</figcaption>
+                        </figure>
+                    </div>
+                </article>
+                <article class="principle reveal" id="principle-7">
+                    <div>
+                        <span class="principle-number">VII</span>
+                        <h2>Адаптивность</h2>
+                    </div>
+                    <div>
+                        <dl>
+                            <dt>Что это значит</dt>
+                            <dd>Страница подстраивается под размер экрана и способ управления.</dd>
+                            <dt>Зачем нужен</dt>
+                            <dd>Большая часть посетителей открывает сайты на телефоне.</dd>
+                            <dt>Как применён в портфолио</dt>
+                            <dd>Для четырёх групп экранов написаны отдельные правила. На телефоне главная перестраивается: фото переходит наверх, колонки становятся одной, меню превращается в панель, а широкие таблицы прокручиваются внутри своей рамки, не создавая горизонтальную прокрутку страницы.</dd>
+                            <dt>Пример</dt>
+                            <dd>Главная страница на экране шириной 390 пикселей.</dd>
+                        </dl>
+
+                        <figure class="media-frame">
+                            <picture>
+                                <source srcset="assets/images/ui/ux-responsive.webp" type="image/webp">
+                                <img class="zoomable" src="assets/images/ui/ux-responsive.png" alt="Главная страница портфолио на экране смартфона" width="390" height="844" loading="lazy">
+                            </picture>
+                            <figcaption>Композиция на телефоне перестроена.</figcaption>
+                        </figure>
+                    </div>
+                </article>
+                <article class="principle reveal" id="principle-8">
+                    <div>
+                        <span class="principle-number">VIII</span>
+                        <h2>Логическая группировка информации</h2>
+                    </div>
+                    <div>
+                        <dl>
+                            <dt>Что это значит</dt>
+                            <dd>Связанные по смыслу данные собираются вместе, несвязанные разделяются.</dd>
+                            <dt>Зачем нужен</dt>
+                            <dd>Сгруппированный материал проще просматривать и запоминать.</dd>
+                            <dt>Как применён в портфолио</dt>
+                            <dd>73 учебные работы разложены по четырём темам. На странице работ можно искать по названию, фильтровать по теме и сортировать. Внутри темы каждая работа раскрывается отдельно, а сложные материалы разбиты на заголовки, таблицы и списки.</dd>
+                            <dt>Пример</dt>
+                            <dd>Панель поиска и фильтров на странице «Учебные работы».</dd>
+                        </dl>
+
+                        <figure class="media-frame">
+                            <picture>
+                                <source srcset="assets/images/ui/ux-grouping.webp" type="image/webp">
+                                <img class="zoomable" src="assets/images/ui/ux-grouping.png" alt="Панель поиска, сортировки и фильтров по темам на странице учебных работ" width="1440" height="640" loading="lazy">
+                            </picture>
+                            <figcaption>Поиск, сортировка и фильтры по темам.</figcaption>
+                        </figure>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/photo-slots.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+</body>
+</html>
