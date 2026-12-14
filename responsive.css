@@ -1,0 +1,349 @@
+/* ============================================================
+   CAMILLE: адаптивность
+   1600px: большие мониторы
+   1100px: небольшие ноутбуки
+   960px:  планшеты, включается мобильное меню
+   640px:  смартфоны
+   400px:  самые узкие смартфоны (360 px)
+   ============================================================ */
+
+@media (min-width: 1600px) {
+    :root {
+        --container: 1420px;
+    }
+
+    body {
+        font-size: 1.125rem;
+    }
+}
+
+@media (max-width: 1100px) {
+    .nav-list {
+        gap: 16px;
+    }
+
+    .nav-link,
+    .nav-toggle-sub {
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+    }
+
+    .spec-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .columns-nav {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 960px) {
+    :root {
+        --header-height: 68px;
+    }
+
+    .menu-button {
+        display: inline-flex;
+    }
+
+    /* backdrop-filter делает шапку «контейнером» для fixed-меню и схлопывает его, поэтому здесь он отключён */
+    .header {
+        background: var(--bg);
+        backdrop-filter: none;
+    }
+
+    .nav {
+        position: fixed;
+        top: var(--header-height);
+        right: 0;
+        bottom: 0;
+        left: 0;
+        padding: 24px 6% 48px;
+        overflow-y: auto;
+        background: var(--bg);
+        opacity: 0;
+        transform: translateY(-12px);
+        visibility: hidden;
+        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    }
+
+    .nav.is-open {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-item,
+    .nav-list > li {
+        border-bottom: 1px solid var(--line-soft);
+    }
+
+    .nav-link,
+    .nav-toggle-sub {
+        display: block;
+        width: 100%;
+        padding: 18px 0;
+        font-family: var(--font-display);
+        font-size: 1.7rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        text-align: left;
+        text-transform: none;
+        border-bottom: 0;
+    }
+
+    .nav-sub {
+        position: static;
+        display: none;
+        min-width: 0;
+        padding: 0 0 14px 14px;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .nav-item.is-open .nav-sub {
+        display: block;
+    }
+
+    .nav-item:hover .nav-sub {
+        display: none;
+    }
+
+    .nav-item.is-open:hover .nav-sub {
+        display: block;
+    }
+
+    .nav-sub a {
+        padding: 10px 0;
+        font-size: 1.05rem;
+    }
+
+    .hero-grid,
+    .split,
+    .split-reverse,
+    .page-title-grid,
+    .postcard,
+    .door-login {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        position: relative;
+        top: auto;
+        right: auto;
+        order: -1;
+        width: min(72%, 340px);
+        margin: 0 auto 28px;
+    }
+
+    .hero-copy {
+        max-width: none;
+        text-align: center;
+    }
+
+    .hero-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions,
+    .hero-meta {
+        justify-content: center;
+    }
+
+    .hero-stamp {
+        left: -14%;
+    }
+
+    .hero-postmark {
+        right: -10%;
+    }
+
+    .feature-a,
+    .feature-b,
+    .feature-c {
+        grid-column: 1 / -1;
+        margin-top: 0;
+    }
+
+    .principle,
+    .tech-entry {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .works-link {
+        grid-template-columns: 36px 1fr;
+    }
+
+    .works-theme {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .data-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title-plate {
+        max-width: 280px;
+    }
+
+    .door-image {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .postcard-stamps {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .lead-columns {
+        columns: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        font-size: 1rem;
+    }
+
+    .logo-name {
+        font-size: 1.5rem;
+        letter-spacing: 0.14em;
+    }
+
+    .logo-sub {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 17vw, 5.4rem);
+    }
+
+    .button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-actions {
+        width: 100%;
+    }
+
+    .work > summary {
+        grid-template-columns: 28px 1fr 24px;
+        gap: 10px;
+    }
+
+    .work-meta,
+    .work-body {
+        margin-left: 0;
+    }
+
+    .schema-grid.cols-2,
+    .schema-grid.cols-3,
+    .form-row,
+    .requirements,
+    .spec-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-list li,
+    .stage-list li,
+    .theme-links a {
+        grid-template-columns: 40px 1fr;
+    }
+
+    .theme-links .count {
+        grid-column: 2;
+    }
+
+    .data-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-tiles {
+        height: 60px;
+    }
+
+    .works-toolbar {
+        position: static;
+    }
+
+    .columns-nav {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lightbox-prev {
+        left: 8px;
+    }
+
+    .lightbox-next {
+        right: 8px;
+    }
+
+    .lightbox-button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .table-wrap table {
+        font-size: 0.88rem;
+    }
+
+    .arch-frame {
+        padding: 10px;
+        border-radius: 90px 90px 0 0;
+    }
+
+    .arch-frame img {
+        border-radius: 80px 80px 0 0;
+    }
+
+    .rule,
+    .awning {
+        height: 24px;
+    }
+
+    .page-title h1 {
+        font-size: clamp(2.2rem, 10vw, 4rem);
+    }
+}
+
+@media (max-width: 400px) {
+    .container {
+        width: 90%;
+    }
+
+    .hero-visual {
+        width: min(78%, 300px);
+    }
+
+    .marquee-item {
+        padding: 0 16px;
+    }
+}
